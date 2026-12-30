@@ -1,6 +1,283 @@
 {
-  "version": 1,
-  "modelId": null,
-  "generatedAt": null,
-  "items": {}
+ "version": 1,
+ "modelId": null,
+ "generatedAt": null,
+ "items": {
+  "cafe_con_leche": {
+   "imageUrl": "pictures/cafe_con_leche.webp",
+   "author": "Eaeeae",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kahvesi_-_Bakir_Cezve.jpg"
+  },
+  "caliente": {
+   "imageUrl": "pictures/caliente.webp",
+   "author": "Jeffrey Wegrzyn jeffreymwegrzyn",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_at_Christmas_(Unsplash).jpg"
+  },
+  "leche_condensada": {
+   "imageUrl": "pictures/leche_condensada.webp",
+   "author": "NIAID",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"
+  },
+  "con_hielo": {
+   "imageUrl": "pictures/con_hielo.webp",
+   "author": "Darren Hester",
+   "licence": "CC BY-SA 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Ice_cubes_openphoto.jpg"
+  },
+  "sin_azucar": {
+   "imageUrl": "pictures/sin_azucar.webp",
+   "author": "Lemone",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg"
+  },
+  "canela": {
+   "imageUrl": "pictures/canela.webp",
+   "author": "Simon A. Eugster",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg"
+  },
+  "para_llevar": {
+   "imageUrl": "pictures/para_llevar.webp",
+   "author": "Nirzar",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee-cup-sleeve.jpg"
+  },
+  "para_tomar_aqui": {
+   "imageUrl": "pictures/para_tomar_aqui.webp",
+   "author": "Florival fr",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaios-Kafenio.JPG"
+  },
+  "cuanto_cuesta": {
+   "imageUrl": "pictures/cuanto_cuesta.webp",
+   "author": "GeoTrinity",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pullietikett.jpg"
+  },
+  "hola_como_estas": {
+   "imageUrl": "pictures/hola_como_estas.webp",
+   "author": "Rufino",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hermandad_-_friendship.jpg"
+  },
+  "que_buen_dia": {
+   "imageUrl": "pictures/que_buen_dia.webp",
+   "author": "Nick Harris",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Spring_Lake,_New_Jersey_Beach_at_Sunrise.jpg"
+  },
+  "hasta_luego": {
+   "imageUrl": "pictures/hasta_luego.webp",
+   "author": "Augustus Binu/ www.dreamsparrow.net/ facebook",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Evening_in_Parambikkulam,_Kerala,_India.jpg"
+  },
+  "hasta_manana": {
+   "imageUrl": "pictures/hasta_manana.webp",
+   "author": "Benh LIEU SONG",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Savault_Chapel_Under_Milky_Way_BLS.jpg"
+  },
+  "donde_esta_el_bano": {
+   "imageUrl": "pictures/donde_esta_el_bano.webp",
+   "author": "Amin",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Toilet_photo.jpg"
+  },
+  "necesito_ayuda": {
+   "imageUrl": "pictures/necesito_ayuda.webp",
+   "author": "Workman",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ring_buoy_with_light.jpg"
+  },
+  "a_que_hora_abre": {
+   "imageUrl": "pictures/a_que_hora_abre.webp",
+   "author": "Aaron Pruzaniec",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Neon_Open_Sign.jpg"
+  },
+  "hoy": {
+   "imageUrl": "pictures/hoy.webp",
+   "author": "Claudio Elias",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:WallCalendar.jpg"
+  },
+  "aceptan_tarjeta": {
+   "imageUrl": "pictures/aceptan_tarjeta.webp",
+   "author": "Basile Morin",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Credit_card_terminal_in_Laos.jpg"
+  },
+  "en_efectivo": {
+   "imageUrl": "pictures/en_efectivo.webp",
+   "author": "Bericht",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
+  },
+  "quisiera_comprar_esto": {
+   "imageUrl": "pictures/quisiera_comprar_esto.webp",
+   "author": "Philippe49730",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puces_de_Montsoreau.jpg"
+  },
+  "estacion": {
+   "imageUrl": "pictures/estacion.webp",
+   "author": "http://www.ipernity.com/home/777361",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:20140622-Anthoupoli-62D304_(7872).jpg"
+  },
+  "aeropuerto": {
+   "imageUrl": "pictures/aeropuerto.webp",
+   "author": "Apaleutos25",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Athens_International_Airport_%22Eleftherios_Venizelos%22.jpg"
+  },
+  "autobus": {
+   "imageUrl": "pictures/autobus.webp",
+   "author": "Aubrey Morandarte from Guildford or Coventry, England",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:London_General_bus_LT274_(LTZ_1274),_route_453,_19_December_2014.jpg"
+  },
+  "mapa": {
+   "imageUrl": "pictures/mapa.webp",
+   "author": "Gerard van Schagen",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:World_Map_1689.JPG"
+  },
+  "esta_cerca": {
+   "imageUrl": "pictures/esta_cerca.webp",
+   "author": "Antonio Fajardo i López",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Anafiotika.JPG"
+  },
+  "reserva": {
+   "imageUrl": "pictures/reserva.webp",
+   "author": "Evan Bench from paris, france",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Receptionists.jpg"
+  },
+  "medico": {
+   "imageUrl": "pictures/medico.webp",
+   "author": "this version: Sonarpulse. origenal:Huji",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png"
+  },
+  "ciudad": {
+   "imageUrl": "pictures/ciudad.webp",
+   "author": "Andrew Parlette",
+   "licence": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_at_Daybreak.jpg"
+  },
+  "nacion": {
+   "imageUrl": "pictures/nacion.webp",
+   "author": "Unknown authorUnknown author",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
+  },
+  "musica": {
+   "imageUrl": "pictures/musica.webp",
+   "author": "Unknown author",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Bouzouki_tetrachordo.jpg"
+  },
+  "telefono": {
+   "imageUrl": "pictures/telefono.webp",
+   "author": "Sage Ross",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg"
+  },
+  "perfectamente": {
+   "imageUrl": "pictures/perfectamente.webp",
+   "author": "Pinerineks",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jempol_Ngadep_Atas_(cropped).jpg"
+  },
+  "problema": {
+   "imageUrl": "pictures/problema.webp",
+   "author": "Solasly",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_broken_down_truck,_A_cart_pusher,_A_tricycle_and_a_bus_in_Lagos.jpg"
+  },
+  "verb_quiero": {
+   "imageUrl": "pictures/verb_quiero.webp",
+   "author": "Sakaman",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Baklava(1).png"
+  },
+  "verb_tengo": {
+   "imageUrl": "pictures/verb_tengo.webp",
+   "author": "Trougnouf",
+   "licence": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg"
+  },
+  "verb_voy_a": {
+   "imageUrl": "pictures/verb_voy_a.webp",
+   "author": "Alex Proimos from Sydney, Australia",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CrossWalk_(5465840138).jpg"
+  },
+  "unit_a1": {
+   "imageUrl": "pictures/unit_a1.webp",
+   "author": "Jeffrey Wegrzyn jeffreymwegrzyn",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_at_Christmas_(Unsplash).jpg"
+  },
+  "unit_a2": {
+   "imageUrl": "pictures/unit_a2.webp",
+   "author": "Rufino",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hermandad_-_friendship.jpg"
+  },
+  "unit_a3": {
+   "imageUrl": "pictures/unit_a3.webp",
+   "author": "Workman",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ring_buoy_with_light.jpg"
+  },
+  "unit_a4": {
+   "imageUrl": "pictures/unit_a4.webp",
+   "author": "George E. Koronaios",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Monastiraki_Square_on_June_6,_2020.jpg"
+  },
+  "unit_a5": {
+   "imageUrl": "pictures/unit_a5.webp",
+   "author": "TomasEE",
+   "licence": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg"
+  },
+  "unit_a6": {
+   "imageUrl": "pictures/unit_a6.webp",
+   "author": "Trougnouf",
+   "licence": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg"
+  },
+  "unit_sound": {
+   "imageUrl": "pictures/unit_sound.webp",
+   "author": "Unknown author",
+   "licence": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Bouzouki_tetrachordo.jpg"
+  },
+  "scene_cafe": {
+   "imageUrl": "pictures/scene_cafe.webp",
+   "author": "Florival fr",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaios-Kafenio.JPG"
+  },
+  "scene_meet_friend": {
+   "imageUrl": "pictures/scene_meet_friend.webp",
+   "author": "Berthold Werner",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tessaloniki_BW_2017-10-05_18-22-47.jpg"
+  },
+  "scene_help_street": {
+   "imageUrl": "pictures/scene_help_street.webp",
+   "author": "Joanbanjo",
+   "licence": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Carrer_del_barri_de_Plaka,_Atenes.JPG"
+  }
+ }
 }

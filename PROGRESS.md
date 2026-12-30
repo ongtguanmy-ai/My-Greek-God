@@ -125,3 +125,9 @@ The `a1` café cards raised no flags.
 - Phone layout: compact unit rows; app name no longer shown twice; "on" toggles are a soft tint.
 - Left on purpose: GFS Didot headings (Greek inscription face), coloured edge on Build blocks (marks the word's role), the hand-drawn SVG illustrations.
 - Tests after the change: Node 22/22, Python 18/18, Greek end-to-end 26/26.
+
+## Speaking practice and photos — Done
+- `js/talk.js` + `js/speak.js`: 25 lines and 21 replies; new route `#/speak`; progress in `mgg1-speak`, included in backup and reset.
+- 46 recordings added (your lines male voice, her replies female), with slow versions. Speech recognition flagged five; three were re-recorded and now match, two were same-sounding spellings. Not checked by ear or by a Greek speaker.
+- Photos for 46 word, unit and scene pictures; the rest keep drawings.
+- Tests: Node 26/26, Python 18/18, Greek end-to-end 26/26, plus a browser run of the practice screens in day and night views.

@@ -11,6 +11,7 @@ import {
 import { initAudio, unlockAudio, playClip, stopAudio, playSfx } from './audio.js';
 import { isMicSupported, startRecording, playLastEcho, stopAll as stopMic } from './record.js';
 import { renderArt, loadPicturesManifest, attachArtFallbacks } from './art.js';
+import { renderSpeak, handleSpeakClick, planSpeak, readSpeak, today, SPEAK_KEY } from './speak.js';
 
 const app = document.getElementById('app');
 const root = document.body;
@@ -129,6 +130,7 @@ function parseRoute() {
   if (parts[0] === TRACK) parts.shift(); // #/adult/... is the same as #/...
   if (!parts.length) return { view: 'hub', track: TRACK };
   const track = TRACK;
+  if (parts[0] === 'speak') return { view: 'speak', track, sub: parts[1] || null };
   if (parts[0] === 'sound') {
     return parts[1] === 'match'
       ? { view: 'unit', track, unitId: 'sound', mode: 'match' }
@@ -153,6 +155,7 @@ function route() {
   renderHeaderControls(track);
   if (r.view === 'hub') renderHub(r.track);
   else if (r.view === 'sound') renderSoundLab(r.track);
+  else if (r.view === 'speak') renderSpeak(app, r.sub);
   else renderUnit(r);
   attachArtFallbacks(app);
   const h = app.querySelector('h1, h2');
@@ -186,6 +189,7 @@ function renderHub(track) {
         <h1 class="visually-hidden">My Greek God</h1>
         <p class="hub-summary tabular">${s.ready} of ${s.total} words ready, ${s.practiced} practised, ${s.heard} heard</p>
       </header>
+      ${talkCard()}
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/sound">
           <div class="unit-art">${art('unit_sound')}</div>
@@ -199,6 +203,14 @@ function renderHub(track) {
         ${cards}
       </div></div>
     </section>`;
+}
+
+function talkCard() {
+  let raw = null;
+  try { raw = localStorage.getItem(SPEAK_KEY); } catch { /* storage blocked */ }
+  const n = planSpeak(readSpeak(raw), today()).length;
+  return `<a class="talk-card" href="#/speak"><h2>Talk to your colleague</h2>
+    <p>${n ? `${n} lines to say out loud today` : 'Today is done. Rehearse a chat any time.'}</p></a>`;
 }
 
 /* ---------- unit shell ---------- */
@@ -716,6 +728,7 @@ app.addEventListener('click', (e) => {
     default: break;
   }
 });
+app.addEventListener('click', handleSpeakClick);
 document.querySelector('.site-header').addEventListener('click', (e) => {
   if (e.target.closest('[data-action="toggle-chimes"]')) {
     setPrefs({ ...prefs, chimes: !prefs.chimes });

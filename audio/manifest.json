@@ -15,8 +15,8 @@
       "tier": "explicit_override"
     }
   },
-  "generatedAt": "2026-12-30T17:57:29Z",
-  "totalCharacterCost": 2293,
+  "generatedAt": "2026-12-30T20:11:03Z",
+  "totalCharacterCost": 3068,
   "clips": {
     "a1_kafes": {
       "hash": "43c688b95c0711e9489d7a2e999944d066e59865b5ee31c6b80ea701729d32b3",
@@ -1697,6 +1697,466 @@
       "bytes": 10493,
       "characterCost": 14,
       "requestId": "b2RNkCOO16v4GIzmEBcn"
+    },
+    "tk_hi": {
+      "hash": "39c79607e5c976119d6b680f69dee2d2c4279afbe14d55326aad1efd9bb32411",
+      "text": "Γεια σου! Τι κάνεις;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_hi.mp3",
+      "slowUrl": "audio/tk_hi_slow.mp3",
+      "bytes": 16135,
+      "characterCost": 20,
+      "requestId": "PSABXn17ymKaJUVVJ9Eo"
+    },
+    "tk_hi_r": {
+      "hash": "f50615c194c6bc250a0b1da5fa897e9eb5714cbebec522fea1b0d8ec575e6138",
+      "text": "Καλά, ευχαριστώ. Εσύ;",
+      "voice": "adult",
+      "audioUrl": "audio/tk_hi_r.mp3",
+      "slowUrl": "audio/tk_hi_r_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 21,
+      "requestId": "KtxG2LFTPzTIkSP3Rdqw"
+    },
+    "tk_well": {
+      "hash": "3cf7e6f456c9350d3147bf5c7751021c2f33326a2f6b9d3baa9387f885c7f9d8",
+      "text": "Καλά, ευχαριστώ.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_well.mp3",
+      "slowUrl": "audio/tk_well_slow.mp3",
+      "bytes": 14672,
+      "characterCost": 16,
+      "requestId": "xPz19WvJcid6tc1KxzBi"
+    },
+    "tk_learning": {
+      "hash": "79ec940391b93dbc15a53a44677aefd1c2c8eb112be567d2cd838510cdd0d2ea",
+      "text": "Μαθαίνω λίγα ελληνικά.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_learning.mp3",
+      "slowUrl": "audio/tk_learning_slow.mp3",
+      "bytes": 13209,
+      "characterCost": 22,
+      "requestId": "mwEWiUt2BHrWDeR3z7Jx"
+    },
+    "tk_learning_r": {
+      "hash": "85e513ad893d78a973fb16e66fe1e09a5b8d56bfef61b5816f743192b34043c0",
+      "text": "Αλήθεια; Μπράβο!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_learning_r.mp3",
+      "slowUrl": "audio/tk_learning_r_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 16,
+      "requestId": "xTUcKRzxi13F8P7ISBRF"
+    },
+    "tk_mistake": {
+      "hash": "3164d2c5008e7078e9294fa520a514e3b5f7230a18163047f17cc8b85ad19283",
+      "text": "Πες μου αν κάνω λάθος.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_mistake.mp3",
+      "slowUrl": "audio/tk_mistake_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 22,
+      "requestId": "tH93SSIwBd6ixJVPerG9"
+    },
+    "tk_mistake_r": {
+      "hash": "368673f77c6640a3e82c87fcfa84f7dae740b718e18ecb61537170ea412299c1",
+      "text": "Εντάξει, θα σου πω.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_mistake_r.mp3",
+      "slowUrl": "audio/tk_mistake_r_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 19,
+      "requestId": "a89NhejppkW9iQc6ittS"
+    },
+    "tk_slower": {
+      "hash": "e87500840e33a24a1f82f9aa15236be6d7d7f536ad02a38055fc31b3823ded6a",
+      "text": "Πιο αργά, σε παρακαλώ.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_slower.mp3",
+      "slowUrl": "audio/tk_slower_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 22,
+      "requestId": "Ebuktw8Y0Sn9nvLvMXs4"
+    },
+    "tk_slower_r": {
+      "hash": "db7bfb6e180e9a8bb96ed79eabf6444d8cd10ef757a3c568ca996e0df424d593",
+      "text": "Ναι, βέβαια.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_slower_r.mp3",
+      "slowUrl": "audio/tk_slower_r_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 12,
+      "requestId": "u2LpZ9osuJoenhKM9fls"
+    },
+    "tk_say": {
+      "hash": "37de54a7440c3d39b91e8ae54b56beb1cdd3db27c671acf5fb3a8dfd79600fc9",
+      "text": "Πώς το λένε στα ελληνικά;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_say.mp3",
+      "slowUrl": "audio/tk_say_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 25,
+      "requestId": "J8twFWzGDLzrIj09xSEZ"
+    },
+    "tk_again": {
+      "hash": "ac1da18a961c5f965c13f23ea888e8d6942d7297a2668515066f2c05c52311e8",
+      "text": "Δεν κατάλαβα. Το λες ξανά;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_again.mp3",
+      "slowUrl": "audio/tk_again_slow.mp3",
+      "bytes": 16971,
+      "characterCost": 26,
+      "requestId": "5n06h8o2uMbOlr5BR628"
+    },
+    "tk_job": {
+      "hash": "c7c39a19adc6e9cfbc577a8b41fec1682582f8170b97d15b1c6b7a69186403ca",
+      "text": "Πώς πάει η δουλειά;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_job.mp3",
+      "slowUrl": "audio/tk_job_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 19,
+      "requestId": "21eNzdPTxnRAHpTWyvee"
+    },
+    "tk_job_r": {
+      "hash": "230243ac5ecece4c7424e31ff2aa712c5177041cf74a2e62942776164bcd8550",
+      "text": "Καλά, αλλά έχω πολλή δουλειά.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_job_r.mp3",
+      "slowUrl": "audio/tk_job_r_slow.mp3",
+      "bytes": 14254,
+      "characterCost": 29,
+      "requestId": "NSSrmn1AubmQw47ecqk4"
+    },
+    "tk_busy": {
+      "hash": "6283a6747c1cb52f3e3e6d95cd7fd6066f1cc61324c8e75de2ac90763924d24c",
+      "text": "Έχω πολλή δουλειά σήμερα.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_busy.mp3",
+      "slowUrl": "audio/tk_busy_slow.mp3",
+      "bytes": 13209,
+      "characterCost": 25,
+      "requestId": "8e0zJPO9ICtoYbOGCU3U"
+    },
+    "tk_busy_r": {
+      "hash": "639ce43a1566934b7e955617b200d3dd35f542e7ae73301b42ec7c5e65db4d0e",
+      "text": "Κι εγώ!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_busy_r.mp3",
+      "slowUrl": "audio/tk_busy_r_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 7,
+      "requestId": "wXIRDJY1Ph8gGEFR8QTE"
+    },
+    "tk_tired": {
+      "hash": "c22ecc88703c9e07805a69b05abbc944fbb5cced2d9f3a5e4faff25445db4f46",
+      "text": "Είμαι κουρασμένος.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_tired.mp3",
+      "slowUrl": "audio/tk_tired_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 18,
+      "requestId": "artJd4E5UNIfruSHAW77"
+    },
+    "tk_tired_r": {
+      "hash": "b72ccee81a7ec03273ddfb2906427e5eac1fb3ef5129215b8b49d43f9d5e9383",
+      "text": "Ναι, φαίνεσαι!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_tired_r.mp3",
+      "slowUrl": "audio/tk_tired_r_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 14,
+      "requestId": "qb4x5INKmHEcbP3mmAeR"
+    },
+    "tk_help": {
+      "hash": "9dd160e633c4f024636fb6f66b345527387cc0081536e4ebc1eb6210f4d957d6",
+      "text": "Χρειάζεσαι βοήθεια;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_help.mp3",
+      "slowUrl": "audio/tk_help_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 19,
+      "requestId": "7p7SXxpOc3jXp8giGV97"
+    },
+    "tk_help_r": {
+      "hash": "4cbc5e70532a7b82a04bbf9ce36e8ea09f27bd5f5f95338fc114d5530f3e0b32",
+      "text": "Όχι, ευχαριστώ.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_help_r.mp3",
+      "slowUrl": "audio/tk_help_r_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 15,
+      "requestId": "Dc0EJiFFiMISr2DjWpdr"
+    },
+    "tk_finish": {
+      "hash": "c7ad28da0f6fcbfeface27cab6dbfd47b0286a7741f7e70236f5bdf3e7f49d9b",
+      "text": "Τι ώρα τελειώνεις;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_finish.mp3",
+      "slowUrl": "audio/tk_finish_slow.mp3",
+      "bytes": 12373,
+      "characterCost": 18,
+      "requestId": "d8lP7ZuvdhZgWQdgl5FQ"
+    },
+    "tk_finish_r": {
+      "hash": "58584293f15e79ab346ab071fb3f4b0abda90c3aa0290262a7f7500209345ca2",
+      "text": "Στις πέντε.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_finish_r.mp3",
+      "slowUrl": "audio/tk_finish_r_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 11,
+      "requestId": "G8wsPJ0MmXPwmnBLDqjB"
+    },
+    "tk_strength": {
+      "hash": "b090e8bd4803e2c99cc916ed28a7d8be426bc74e87941a004a5ba278e06ddbdf",
+      "text": "Καλή δύναμη!",
+      "voice": "barista",
+      "audioUrl": "audio/tk_strength.mp3",
+      "slowUrl": "audio/tk_strength_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 12,
+      "requestId": "2i0NT88JWMRN1B8SD4gP"
+    },
+    "tk_strength_r": {
+      "hash": "7c95d672027b22a74645193cd3a4773efe4571ac389f989e7ac20bcd96e134bb",
+      "text": "Ευχαριστώ, επίσης!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_strength_r.mp3",
+      "slowUrl": "audio/tk_strength_r_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 18,
+      "requestId": "12V7LVd01NBjKSc5zTae"
+    },
+    "tk_tomorrow": {
+      "hash": "249045abb0a7d42126ec614a71db019960529be371a387c7aadbf7ffa98bdb39",
+      "text": "Τα λέμε αύριο.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_tomorrow.mp3",
+      "slowUrl": "audio/tk_tomorrow_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 14,
+      "requestId": "hrW8viS84ZrDbVLLEBkI"
+    },
+    "tk_tomorrow_r": {
+      "hash": "01905472a146c8767f157e9143ffdd13e17f46fbf9dd9539c0225384d1ef20dd",
+      "text": "Τα λέμε!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_tomorrow_r.mp3",
+      "slowUrl": "audio/tk_tomorrow_r_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 8,
+      "requestId": "tfClj8u7z4HHq9JjBbrW"
+    },
+    "tk_coffee": {
+      "hash": "9638a32fbd8dd8c00321fa56fd5ff783412e7f0a2767562f528391edbe361ad3",
+      "text": "Θέλεις καφέ;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_coffee.mp3",
+      "slowUrl": "audio/tk_coffee_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "gh3Ucm6zWClDxqee2XQN"
+    },
+    "tk_coffee_r": {
+      "hash": "cd80a81e25fb12c4e21cf75093fc842c13bec8fab8bce7a9e8edac332a8aff57",
+      "text": "Ναι, ευχαριστώ!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_coffee_r.mp3",
+      "slowUrl": "audio/tk_coffee_r_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 15,
+      "requestId": "twhCGJ4KsWD0CLyL19RL"
+    },
+    "tk_how": {
+      "hash": "6105307afd5664b7b0ad285a199116f54ec991dcae1eb370a6766c13ac3a70f3",
+      "text": "Πώς τον πίνεις;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_how.mp3",
+      "slowUrl": "audio/tk_how_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 15,
+      "requestId": "8Gq2xcGDDWLLzK41GwlK"
+    },
+    "tk_how_r": {
+      "hash": "079d3d8db0ce719448c253d3348cb90e9abc7e16eefc840a47ed6058b6da361a",
+      "text": "Σκέτο, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_how_r.mp3",
+      "slowUrl": "audio/tk_how_r_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 16,
+      "requestId": "3HxbWeggbsHSyQ35bft3"
+    },
+    "tk_lunch": {
+      "hash": "6158bbe5f2eaa58e46ae54e6d3d54239ec258c7069aa548483e57a144337202e",
+      "text": "Πάμε για φαγητό;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_lunch.mp3",
+      "slowUrl": "audio/tk_lunch_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 16,
+      "requestId": "TMcGyRgnNTISzZLDI4bS"
+    },
+    "tk_lunch_r": {
+      "hash": "578843d2466de33409ca152fefee93fc48067cc24af262df5171b1e34d594fb4",
+      "text": "Πάμε!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_lunch_r.mp3",
+      "slowUrl": "audio/tk_lunch_r_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 5,
+      "requestId": "7OjRtapdPAR50sHJW8QJ"
+    },
+    "tk_eating": {
+      "hash": "351be52c7a5874374b3d495c3a0ff4f2713dbaec0740f3437ab7bc2974a4f17c",
+      "text": "Τι τρως;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_eating.mp3",
+      "slowUrl": "audio/tk_eating_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 8,
+      "requestId": "vl9J87OOpDQOGKtOeuib"
+    },
+    "tk_eating_r": {
+      "hash": "4a052e6a85534531bb494531407f2cf835e07504c3c85a770ed84757938648d8",
+      "text": "Μια σαλάτα.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_eating_r.mp3",
+      "slowUrl": "audio/tk_eating_r_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 11,
+      "requestId": "cpEQ51nUW45vDkheXFxX"
+    },
+    "tk_enjoy": {
+      "hash": "d892886099fb7722b30af15b5ea49ea4e83452bfacb4e70bd2cfdc1738143551",
+      "text": "Καλή όρεξη!",
+      "voice": "barista",
+      "audioUrl": "audio/tk_enjoy.mp3",
+      "slowUrl": "audio/tk_enjoy_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 11,
+      "requestId": "faGoXDNquIAgX2CUGv3D"
+    },
+    "tk_enjoy_r": {
+      "hash": "cdfb38451a1e82b4e19aee59b2b5e8c7389c930c961c1894af6cc3f1d9200206",
+      "text": "Ευχαριστώ!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_enjoy_r.mp3",
+      "slowUrl": "audio/tk_enjoy_r_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 10,
+      "requestId": "QeMmuc0ZuGjmseCcDBgy"
+    },
+    "tk_tasty": {
+      "hash": "9d86a5315eae7f56ffa9fd879e56dd056fe90832cf77b6dfe12ab79b4143afaa",
+      "text": "Είναι πολύ νόστιμο.",
+      "voice": "barista",
+      "audioUrl": "audio/tk_tasty.mp3",
+      "slowUrl": "audio/tk_tasty_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 19,
+      "requestId": "jw8HVZvXvj82hLsTpi1w"
+    },
+    "tk_from": {
+      "hash": "75f9259d884741977fd1ef44d74c226a323109c38b1b7e26c7a2fffc1c898f41",
+      "text": "Από πού είσαι στην Ελλάδα;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_from.mp3",
+      "slowUrl": "audio/tk_from_slow.mp3",
+      "bytes": 13836,
+      "characterCost": 26,
+      "requestId": "Ua206tvwnViIb8JiNw4P"
+    },
+    "tk_from_r": {
+      "hash": "17e43b6f353a69b7448649d75f5b076c15f367b366d604d867f8f087b58e5565",
+      "text": "Από τη Θεσσαλονίκη.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_from_r.mp3",
+      "slowUrl": "audio/tk_from_r_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 19,
+      "requestId": "SNP3hT43mIIFsBVrfK5d"
+    },
+    "tk_miss": {
+      "hash": "bf78682722f3a75bb938e825806a2ab05c581536bf7a9411532c658d7ee7246f",
+      "text": "Σου λείπει η Ελλάδα;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_miss.mp3",
+      "slowUrl": "audio/tk_miss_slow.mp3",
+      "bytes": 12373,
+      "characterCost": 20,
+      "requestId": "mFehY1oC7VEFMv4EEugB"
+    },
+    "tk_miss_r": {
+      "hash": "4261351cc19d62a105704dd9afbeec95196e66000a77b435f4022535f3d59128",
+      "text": "Ναι, πάρα πολύ.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_miss_r.mp3",
+      "slowUrl": "audio/tk_miss_r_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 15,
+      "requestId": "0sg35QrArN4B0c4tbUXz"
+    },
+    "tk_go": {
+      "hash": "867e7e5e37cf1e871133265a11ebe16a69cf2a8f20b44199192c29000a0cd8e0",
+      "text": "Πότε θα πας στην Ελλάδα;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_go.mp3",
+      "slowUrl": "audio/tk_go_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 24,
+      "requestId": "pYoAhTxBm5PGxGv9UUrL"
+    },
+    "tk_go_r": {
+      "hash": "72fb96340a1b1c79aa88297f2adeb467a4f62a1252e81b0dcc777a177e14474d",
+      "text": "Το καλοκαίρι.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_go_r.mp3",
+      "slowUrl": "audio/tk_go_r_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 13,
+      "requestId": "rgV0PO9ytlYrXzy3fdAp"
+    },
+    "tk_plans": {
+      "hash": "dff442e86a69d04eb96303dc1fc5f8f45a31bb44cfdbd09042c123fc861af602",
+      "text": "Τι θα κάνεις το Σαββατοκύριακο;",
+      "voice": "barista",
+      "audioUrl": "audio/tk_plans.mp3",
+      "slowUrl": "audio/tk_plans_slow.mp3",
+      "bytes": 16553,
+      "characterCost": 31,
+      "requestId": "ftr75VVDS11O13B2BeCe"
+    },
+    "tk_plans_r": {
+      "hash": "7f3e0d53973bc223b85c031a7b3e8a985bd97a71e083b22694e21e4378fa4ee7",
+      "text": "Θα ξεκουραστώ.",
+      "voice": "adult",
+      "audioUrl": "audio/tk_plans_r.mp3",
+      "slowUrl": "audio/tk_plans_r_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 14,
+      "requestId": "zTP3Oel7UgksGx9VCm6p"
+    },
+    "tk_weekend": {
+      "hash": "a105c9a8fd5560aaca98f16b261a09db48a14f1121485c448406bb93b61d78b2",
+      "text": "Καλό Σαββατοκύριακο!",
+      "voice": "barista",
+      "audioUrl": "audio/tk_weekend.mp3",
+      "slowUrl": "audio/tk_weekend_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 20,
+      "requestId": "CZ5AmgZDi3mFFxfv7HPo"
+    },
+    "tk_weekend_r": {
+      "hash": "b9837a77dbb5c9e55010603893f65750c0e60348f7f4cbdce9271214cafa8128",
+      "text": "Επίσης!",
+      "voice": "adult",
+      "audioUrl": "audio/tk_weekend_r.mp3",
+      "slowUrl": "audio/tk_weekend_r_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 7,
+      "requestId": "YZFImAyvQsjT0AA5MZ5p"
     }
   }
 }

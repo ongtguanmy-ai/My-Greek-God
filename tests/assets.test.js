@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { CARDS, UNITS, PHRASES, DIALOGUES, MINIMAL_PAIRS } from '../js/words.js';
+import { TALK_LINES } from '../js/talk.js';
 import { listKnownArtIds, renderArt } from '../js/art.js';
 
 const root = new URL('../', import.meta.url);
@@ -36,6 +37,7 @@ test('manifest recordings are valid and no stray audio files exist', () => {
     add(t.audioId, t.promptEl);
     t.choices.forEach((c) => { add(c.audioId, c.textEl); if (c.replyEl) add(c.replyAudioId, c.replyEl); });
   }));
+  TALK_LINES.forEach((l) => { add(l.id, l.el); if (l.reply) add(l.reply.id, l.reply.el); });
   const clipIds = Object.keys(clips).sort();
   if (clipIds.length > 0) {
     assert.deepEqual(clipIds, [...lines.keys()].sort());

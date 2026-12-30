@@ -61,14 +61,14 @@ def make_http_error(url: str, code: int, body: str, headers: dict | None = None)
 
 
 class TestGenerateAudio(unittest.TestCase):
-    def test_extract_curriculum_clips_all_168_nfc_unique(self):
+    def test_extract_curriculum_clips_all_214_nfc_unique(self):
         locale, clips = generate_audio.extract_curriculum_clips(REPO_ROOT)
         self.assertEqual(locale, "el-GR")
-        self.assertEqual(len(clips), 168)
+        self.assertEqual(len(clips), 214)
         ids = [c["id"] for c in clips]
         self.assertEqual(len(ids), len(set(ids)))
         total_chars = sum(len(c["text"]) for c in clips)
-        self.assertEqual(total_chars, 2495)
+        self.assertEqual(total_chars, 3270)
         by_kind: dict[str, int] = {}
         for c in clips:
             by_kind[c["kind"]] = by_kind.get(c["kind"], 0) + 1

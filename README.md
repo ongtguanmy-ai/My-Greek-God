@@ -13,7 +13,9 @@ An adults-only, offline-ready Modern Greek (`el-GR`) learning web app (PWA) desi
 - **Card format**: Monotonic Modern Greek (`lang="el"`) with gender colour cues (`ο` blue, `η` rose, `το` green), syllable colours, a simple pronunciation guide with the stressed syllable in CAPS, and British English.
 - **Sound Lab (`#/sound`)**: All 24 Greek alphabet letters (`Αα`–`Ωω`) plus 9 key letter pairs (`ου, αι, ει, οι, μπ, ντ, γκ, τσ, τζ`), 6 minimal pairs, and a letter-matching game (`#/sound/match`).
 - **Practice modes**: Discover, Listen & Tap, Match Pairs, Phrase Build (8 exercises), Dialogues (3 conversations), and Pattern Notes (6 grammar notes).
-- **Audio**: 168 ElevenLabs recordings in Greek, each with a slow version (`audio/`), saved for offline use once played. If a recording cannot play, the device's Greek voice (`el-GR` -> `el`) is used. The recordings have not yet been checked by ear; see PROGRESS.md.
+- **Talk to your colleague**: 25 lines for a real chat (hello, work, coffee and food, Greece), with her likely replies. You see the English, say it aloud, then check. Five new lines a day, and lines come back after 1, 2, 4 and 7 days. Written for a man speaking informally to a woman.
+- **Photos**: openly licensed photos from Wikimedia Commons (`pictures/`), credited on the Progress & audio page. Words no photo can show keep a drawing.
+- **Audio**: 214 ElevenLabs recordings in Greek, each with a slow version (`audio/`), saved for offline use once played. If a recording cannot play, the device's Greek voice (`el-GR` -> `el`) is used. The recordings have not yet been checked by ear; see PROGRESS.md.
 - **Typography**: Self-hosted **Noto Sans** (OFL) with `latin`, `latin-ext`, and `greek` subsets (weights 400 and 700). Andika was replaced because it lacks Greek glyphs.
 - **Offline & isolation**: Service worker (`sw.js`) caches under `my-greek-god-<version>` and only cleans up its own stale caches. Storage keys are `mgg1-adult` and `mgg1-prefs`; backups use prefix `MGG1.`. Subpath `/My-Greek-God/` is supported.
 

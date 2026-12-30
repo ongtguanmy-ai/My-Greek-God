@@ -24,6 +24,8 @@ EXPECTED_FILES = [
     "js/art.js",
     "js/app.js",
     "js/theme.js",
+    "js/talk.js",
+    "js/speak.js",
     "js/check.js",
     "audio/manifest.json",
     "pictures/manifest.json",
@@ -89,6 +91,7 @@ def collect_precache_files(root: Path) -> list[str]:
         ("js", {".js"}),
         ("fonts", {".woff2", ".txt"}),
         ("icons", {".png", ".svg"}),
+        ("pictures", {".webp"}),
     ):
         base = root / folder
         if base.is_dir():

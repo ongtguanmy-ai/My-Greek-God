@@ -68,6 +68,7 @@ NATIVE_GREEK_TIERS = ("native_el_GR", "native_el")
 EXTRACT_JS = r"""
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 
 const wordsPath = path.resolve(process.argv[1], 'js', 'words.js');
 const mod = await import(pathToFileURL(wordsPath).href);
@@ -150,6 +151,16 @@ for (const d of DIALOGUES) {
         });
       }
     }
+  }
+}
+
+// Speaking practice: your lines use the male voice, her replies the female one.
+const talkPath = path.resolve(process.argv[1], 'js', 'talk.js');
+if (existsSync(talkPath)) {
+  const { TALK_LINES } = await import(pathToFileURL(talkPath).href);
+  for (const l of TALK_LINES) {
+    pushItem({ id: l.id, text: l.el, voice: 'barista', unitId: 'talk', kind: 'talk_line' });
+    if (l.reply) pushItem({ id: l.reply.id, text: l.reply.el, voice: 'adult', unitId: 'talk', kind: 'talk_reply' });
   }
 }
 

@@ -601,12 +601,14 @@ function validateBackupPrefsStrict(obj) {
 /**
  * Encodes adult state and preferences as a portable UTF-8 NFC MGG1. string.
  */
-export function encodeBackup(stateAdult, prefs) {
+export function encodeBackup(stateAdult, prefs, speakRaw = null) {
   const payload = {
     v: 1,
     adult: readState(stateAdult, 'adult'),
     prefs: readPrefs(prefs),
   };
+  // Speaking practice is optional in a backup; js/speak.js validates it again when it loads.
+  if (typeof speakRaw === 'string' && speakRaw) payload.speak = speakRaw.normalize('NFC');
   const json = JSON.stringify(payload).normalize('NFC');
   const bytes = new TextEncoder().encode(json);
   return BACKUP_PREFIX + bytesToBase64(bytes);
@@ -654,6 +656,7 @@ export function decodeBackup(code) {
     ok: true,
     adult: readState(payload.adult, 'adult'),
     prefs: readPrefs(payload.prefs),
+    speak: typeof payload.speak === 'string' ? payload.speak : null,
   };
 }
 

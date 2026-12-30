@@ -1,5 +1,6 @@
 // Progress & audio check: progress, clip QA, microphone test, backup, reset.
 import { CARDS, PHRASES, DIALOGUES, MINIMAL_PAIRS } from './words.js';
+import { TALK_LINES } from './talk.js';
 import {
   loadTrackState, saveTrackState, loadPrefs, savePrefs, trackSummary, encodeBackup,
   decodeBackup, defaultState, defaultPrefs,
@@ -29,6 +30,7 @@ function progressSection() {
 
 /** Every other recorded line: Spot the difference words, phrases and conversations. */
 const LINES = [
+  ...TALK_LINES.flatMap((l) => [{ id: l.id, el: l.el, en: l.cue }, ...(l.reply ? [{ id: l.reply.id, el: l.reply.el, en: l.reply.en }] : [])]),
   ...MINIMAL_PAIRS.flatMap((m) => [{ id: m.audioIdA, el: m.a, en: m.aEn }, { id: m.audioIdB, el: m.b, en: m.bEn }]),
   ...PHRASES.map((p) => ({ id: p.audioId, el: p.el, en: p.en })),
   ...DIALOGUES.flatMap((d) => d.turns.flatMap((t) => [
@@ -60,7 +62,7 @@ function audioSection() {
   return `<p>Recorded clips found: <strong class="tabular">${st.mp3Count}</strong>. Browser voice: <strong>${esc(st.selectedVoiceName || 'none found')}</strong>${st.selectedVoiceLang ? ' ' + esc(st.selectedVoiceLang) : ''}.
     Where there is no recorded clip, the browser voice speaks Modern Greek (el-GR) instead.</p>
     ${clipTable(`All ${CARDS.length} cards`, CARDS)}
-    ${clipTable(`Phrases, conversations and similar-sounding words (${LINES.length})`, LINES)}
+    ${clipTable(`Speaking practice, phrases, conversations and similar-sounding words (${LINES.length})`, LINES)}
     <div class="qa-actions"><textarea class="code-textarea" id="wrong-list" rows="3" readonly aria-label="Clips that sound wrong" placeholder="Clips you mark as 'Sounds wrong' appear here to copy.">${esc(wrongText())}</textarea>
     <button type="button" class="btn btn-quiet" data-copy="wrong-list">Copy list</button></div>`;
 }
@@ -100,11 +102,13 @@ function render() {
     <section class="check-section"><h2>Progress</h2><div class="check-summary-grid">${progressSection()}</div></section>
     <section class="check-section"><h2>Audio clips</h2>${audioSection()}</section>
     <section class="check-section"><h2>Microphone test</h2>${micSection()}</section>
+    <section class="check-section" id="photo-credits"><h2>Photo credits</h2><ul id="credit-list"></ul></section>
     <section class="check-section"><h2>Back up or restore</h2>${backupSection()}</section>
     <section class="check-section"><h2>Practise with an AI voice chat</h2>${promptSection()}</section>
     <section class="check-section"><h2>Reset</h2>${resetSection()}</section>
     <section class="check-section"><h2>Offline</h2><p>${'serviceWorker' in navigator && navigator.serviceWorker.controller
     ? 'Offline copy is active.' : 'Offline copy is not active yet. Open the app once on a secure address (https) and it will save itself.'}</p></section>`;
+  showCredits();
 }
 
 out.addEventListener('click', async (e) => {
@@ -125,7 +129,7 @@ out.addEventListener('click', async (e) => {
     const text = t.dataset.copyText || document.getElementById(t.dataset.copy).value;
     try { await navigator.clipboard.writeText(text); say('Copied.'); } catch { say('Copy failed. Select the text and copy it by hand.'); }
   } else if (t.id === 'backup-make') {
-    document.getElementById('backup-out').value = encodeBackup(loadTrackState('adult'), prefs);
+    document.getElementById('backup-out').value = encodeBackup(loadTrackState('adult'), prefs, localStorage.getItem('mgg1-speak'));
   } else if (t.id === 'backup-restore') {
     const msg = document.getElementById('backup-msg');
     const r = decodeBackup(document.getElementById('backup-in').value.trim());
@@ -135,6 +139,7 @@ out.addEventListener('click', async (e) => {
     }
     saveTrackState(r.adult, { replace: true });
     prefs = r.prefs; savePrefs(prefs);
+    if (r.speak) localStorage.setItem('mgg1-speak', r.speak); // js/speak.js checks it on load
     render();
     document.getElementById('backup-msg').textContent = 'Restored.';
   } else if (t.id === 'mic-btn') {
@@ -159,6 +164,7 @@ out.addEventListener('click', async (e) => {
       setTimeout(() => { resetArmed[k] = false; t.textContent = 'Reset progress'; }, 4000);
     } else {
       saveTrackState(defaultState(k), { replace: true });
+      localStorage.removeItem('mgg1-speak');
       resetArmed[k] = false; say('Progress reset.'); render();
     }
   }
@@ -170,3 +176,15 @@ out.addEventListener('change', (e) => {
 });
 
 (async () => { await initAudio(); render(); out.dataset.route = location.hash || '#/'; })();
+
+// Credit each photograph, as its licence asks.
+async function showCredits() {
+  const list = document.getElementById('credit-list');
+  if (!list) return;
+  try {
+    const { items } = await (await fetch('pictures/manifest.json')).json();
+    const seen = new Set();
+    list.innerHTML = Object.values(items).filter((p) => !seen.has(p.source) && seen.add(p.source))
+      .map((p) => `<li><a href="${esc(p.source)}">${esc(p.author)}</a>, ${esc(p.licence)}</li>`).join('');
+  } catch { list.innerHTML = '<li>Connect to the internet to load the credits.</li>'; }
+}
