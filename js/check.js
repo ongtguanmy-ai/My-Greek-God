@@ -19,7 +19,7 @@ function progressSection() {
   return ['adult'].map((t) => {
     const s = trackSummary(loadTrackState(t), t);
     const rows = s.units.map((u) => `<tr><th scope="row">${esc(u.titleEn)}</th>
-      <td class="tabular">${u.heard}</td><td class="tabular">${u.practiced}</td><td class="tabular">${u.ready}</td><td class="tabular">${u.total}</td></tr>`).join('');
+      <td class="tabular" data-label="Heard">${u.heard}</td><td class="tabular" data-label="Practised">${u.practiced}</td><td class="tabular" data-label="Ready">${u.ready}</td><td class="tabular" data-label="Total">${u.total}</td></tr>`).join('');
     return `<div><h3>${s.ready} of ${s.total} ready</h3>
       <div class="table-wrapper"><table class="qa-table"><caption>Cards by stage (each stage includes the earlier ones)</caption>
       <thead><tr><th scope="col">Unit</th><th scope="col">Heard</th><th scope="col">Practised</th><th scope="col">Ready</th><th scope="col">Total</th></tr></thead>
@@ -45,8 +45,8 @@ const wrongText = () => [...wrong].map((id) => `${id}: ${CLIP_BY_ID[id].el}`).jo
 
 function clipTable(caption, clips) {
   const rows = clips.map((c) => `<tr data-clip-id="${c.id}">
-    <th scope="row" lang="el">${esc(c.el)}</th><td>${esc(c.en)}</td>
-    <td>${getClipSource(c.id) === 'mp3' ? 'Recorded (MP3)' : 'Browser voice'}</td>
+    <th scope="row" lang="el">${esc(c.el)}</th><td data-label="English">${esc(c.en)}</td>
+    <td data-label="Source">${getClipSource(c.id) === 'mp3' ? 'Recorded (MP3)' : 'Browser voice'}</td>
     <td><button type="button" class="btn btn-quiet" data-play="${c.id}">Play</button>
     <button type="button" class="btn btn-quiet" data-slow="${c.id}">Slow</button>
     <button type="button" class="btn btn-quiet btn-toggle" data-wrong="${c.id}" aria-pressed="${wrong.has(c.id)}">Sounds wrong</button></td></tr>`).join('');
