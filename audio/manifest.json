@@ -3,8 +3,1700 @@
   "locale": "el-GR",
   "modelId": "eleven_multilingual_v2",
   "outputFormat": "mp3_44100_64",
-  "voices": {},
-  "generatedAt": null,
-  "totalCharacterCost": 0,
-  "clips": {}
+  "voices": {
+    "adult": {
+      "voiceId": "iD1CdT9HdIBnt5baHaQ0",
+      "name": "Alexandra",
+      "tier": "explicit_override"
+    },
+    "barista": {
+      "voiceId": "3NIJOdpOh5ailCXf4Qmi",
+      "name": "Stavros",
+      "tier": "explicit_override"
+    }
+  },
+  "generatedAt": "2026-12-30T15:52:15Z",
+  "totalCharacterCost": 2293,
+  "clips": {
+    "a1_kafes": {
+      "hash": "43c688b95c0711e9489d7a2e999944d066e59865b5ee31c6b80ea701729d32b3",
+      "text": "ένας καφές",
+      "voice": "adult",
+      "audioUrl": "audio/a1_kafes.mp3",
+      "slowUrl": "audio/a1_kafes_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 10,
+      "requestId": "GDmvWdM6N9cstsJugj7W"
+    },
+    "a1_gala": {
+      "hash": "6e9d65f2b242c82b9b9a55df91116926bd8d9b0db7bb0909f477bddcb68e43f8",
+      "text": "το γάλα",
+      "voice": "adult",
+      "audioUrl": "audio/a1_gala.mp3",
+      "slowUrl": "audio/a1_gala_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 7,
+      "requestId": "tb0HTHNjkvhrlO9jqsZJ"
+    },
+    "a1_pagos": {
+      "hash": "85d37eebe81dcc0492056fa7f51ae566409470cd1aa9acb475dda85c30428ff2",
+      "text": "με πάγο",
+      "voice": "adult",
+      "audioUrl": "audio/a1_pagos.mp3",
+      "slowUrl": "audio/a1_pagos_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 7,
+      "requestId": "hehPPDHP2w9CKLTgFFP8"
+    },
+    "a1_zesto": {
+      "hash": "f3de9279e500e4b9e54bbb65cb3537fca664a076e30be22b72ffca6aadfb0712",
+      "text": "ζεστός",
+      "voice": "adult",
+      "audioUrl": "audio/a1_zesto.mp3",
+      "slowUrl": "audio/a1_zesto_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "yFcragpdxlKr1zBvkCk1"
+    },
+    "a1_xoris_zahari": {
+      "hash": "30e47089caa7826e29d9eb024f57b0fa77c2840fddc9ebc23419146b61f2bd4c",
+      "text": "χωρίς ζάχαρη",
+      "voice": "adult",
+      "audioUrl": "audio/a1_xoris_zahari.mp3",
+      "slowUrl": "audio/a1_xoris_zahari_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 12,
+      "requestId": "Fs9GJtJ3FbsL1mZYNljP"
+    },
+    "a1_kanela": {
+      "hash": "0e06527ba9f62e4aa84e8f196ae0e091d88a0580e5f593ad285bc0cbd0996ae7",
+      "text": "λίγη κανέλα",
+      "voice": "adult",
+      "audioUrl": "audio/a1_kanela.mp3",
+      "slowUrl": "audio/a1_kanela_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 11,
+      "requestId": "DDVtzQbwj1fh8N9VQeMV"
+    },
+    "a1_gia_exo": {
+      "hash": "670464ddc1cbbffe107baf69d61d0ab73b37afb0f50163f127e3a6b9d6e062e7",
+      "text": "για έξω",
+      "voice": "adult",
+      "audioUrl": "audio/a1_gia_exo.mp3",
+      "slowUrl": "audio/a1_gia_exo_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 7,
+      "requestId": "IKcNuBE1EWsF7rQcBm2a"
+    },
+    "a1_gia_edo": {
+      "hash": "ac1e110f1793e476700d0f99727304887b16f295ef11709b674f4f49cfbd07b7",
+      "text": "για εδώ",
+      "voice": "adult",
+      "audioUrl": "audio/a1_gia_edo.mp3",
+      "slowUrl": "audio/a1_gia_edo_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 7,
+      "requestId": "7emhSba8u1SiXgokXh5S"
+    },
+    "a1_poso_kanei": {
+      "hash": "9fe5085ac65630f412ba49ee206778a1bff91ba192dfdd43bc719465358d2a7a",
+      "text": "Πόσο κάνει;",
+      "voice": "adult",
+      "audioUrl": "audio/a1_poso_kanei.mp3",
+      "slowUrl": "audio/a1_poso_kanei_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 11,
+      "requestId": "Evw1H2dB0bS88Lkk2NDY"
+    },
+    "a1_logariasmos": {
+      "hash": "dc6239ad7133119d4298d0c065157b3421fd08418ca9cdd997826da4723d7a8b",
+      "text": "ο λογαριασμός",
+      "voice": "adult",
+      "audioUrl": "audio/a1_logariasmos.mp3",
+      "slowUrl": "audio/a1_logariasmos_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 13,
+      "requestId": "aGzNj7sYREy0dvse90ou"
+    },
+    "a2_geia_sou": {
+      "hash": "cf7c741950da7648c2eaeabd4dd54e8d68500d435c520334079b5aa0849e7159",
+      "text": "Γεια σου!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_geia_sou.mp3",
+      "slowUrl": "audio/a2_geia_sou_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 9,
+      "requestId": "XerjnxQFyiYvU9rcE0Bz"
+    },
+    "a2_kalimera": {
+      "hash": "54820e02271ea2b06e0ecb4e5d93d9d6d5b9f1a67c86a2ffaef61069b8e96ae7",
+      "text": "Καλημέρα!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_kalimera.mp3",
+      "slowUrl": "audio/a2_kalimera_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 9,
+      "requestId": "wHJFrKDpaeQSg9OBWSVf"
+    },
+    "a2_kalispera": {
+      "hash": "56b22145427bbabcb1d5eff710535b44285f792d5ce641cf50f2b47376db0440",
+      "text": "Καλησπέρα!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_kalispera.mp3",
+      "slowUrl": "audio/a2_kalispera_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 10,
+      "requestId": "MO3kpXw8vAjjs05tdeHS"
+    },
+    "a2_me_lene": {
+      "hash": "9344f96c081f599eced3a378bf0a0a6aed9e6996ee62d8e8641343b7fe2146fc",
+      "text": "Με λένε Άλεξ.",
+      "voice": "adult",
+      "audioUrl": "audio/a2_me_lene.mp3",
+      "slowUrl": "audio/a2_me_lene_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 13,
+      "requestId": "zQPuLl8spCogGMHKvACK"
+    },
+    "a2_apo_pou_eisai": {
+      "hash": "ffcfed45c2d6333d219bfb2fc770735d8a0b323362c4717cdda043b60167c050",
+      "text": "Από πού είσαι;",
+      "voice": "adult",
+      "audioUrl": "audio/a2_apo_pou_eisai.mp3",
+      "slowUrl": "audio/a2_apo_pou_eisai_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 14,
+      "requestId": "zZqZUY3Gm7RoNF395GBk"
+    },
+    "a2_ta_leme_avrio": {
+      "hash": "8bd59ba9f887ec8bb6dc7e907c490edb8e176cddb83fa87addafb662b7737964",
+      "text": "Τα λέμε αύριο!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_ta_leme_avrio.mp3",
+      "slowUrl": "audio/a2_ta_leme_avrio_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 14,
+      "requestId": "H05TueeSHvbJyhXeDj03"
+    },
+    "a2_ta_leme": {
+      "hash": "01905472a146c8767f157e9143ffdd13e17f46fbf9dd9539c0225384d1ef20dd",
+      "text": "Τα λέμε!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_ta_leme.mp3",
+      "slowUrl": "audio/a2_ta_leme_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 8,
+      "requestId": "k9zpDSJYrD7TEFtKNome"
+    },
+    "a2_sygnomi": {
+      "hash": "549e59160748ac6a4b9a39d91c2b2f3449bd15008888351150fd23c0cf1383f2",
+      "text": "Συγγνώμη",
+      "voice": "adult",
+      "audioUrl": "audio/a2_sygnomi.mp3",
+      "slowUrl": "audio/a2_sygnomi_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "Cdo9qNZ1kQnQLEOVWi6a"
+    },
+    "a2_efharisto": {
+      "hash": "99bab7a77a278a44cc4aecd00d7805ba8ac585cb751495bcdcbf6acb6f633ba8",
+      "text": "Ευχαριστώ",
+      "voice": "adult",
+      "audioUrl": "audio/a2_efharisto.mp3",
+      "slowUrl": "audio/a2_efharisto_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 9,
+      "requestId": "hp8KzeZqzc1qegMC3B6R"
+    },
+    "a2_kali_mera": {
+      "hash": "0578549d3c7f1c6eb966fb9db749a5b2585eaa474e91b3623007d5c9297bf86d",
+      "text": "Παρακαλώ",
+      "voice": "adult",
+      "audioUrl": "audio/a2_kali_mera.mp3",
+      "slowUrl": "audio/a2_kali_mera_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 8,
+      "requestId": "LpdoSCGtN1MVY6FpWGUc"
+    },
+    "a3_den_katalavaino": {
+      "hash": "695028d9ae847347aea6ccbab2f2b531c8008bcc17a698d1f410b8343f3d97fa",
+      "text": "Δεν καταλαβαίνω",
+      "voice": "adult",
+      "audioUrl": "audio/a3_den_katalavaino.mp3",
+      "slowUrl": "audio/a3_den_katalavaino_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 15,
+      "requestId": "xhQ8AlGsCVXUZbPi7JHK"
+    },
+    "a3_pio_arga": {
+      "hash": "0f5b435c992cbbea53af543bdbeb7f1dc1df8d8548cfd75330a0dad5c374e59c",
+      "text": "Πιο αργά, παρακαλώ",
+      "voice": "adult",
+      "audioUrl": "audio/a3_pio_arga.mp3",
+      "slowUrl": "audio/a3_pio_arga_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 18,
+      "requestId": "9t9v8WvCW33QxDYklnSw"
+    },
+    "a3_boreite_na_to_xanapeite": {
+      "hash": "34c92e15fac3878b49932523d0e6296fd12575cf86caa62f7c7e9669c3e24fe3",
+      "text": "Μπορείτε να επαναλάβετε;",
+      "voice": "adult",
+      "audioUrl": "audio/a3_boreite_na_to_xanapeite.mp3",
+      "slowUrl": "audio/a3_boreite_na_to_xanapeite_slow.mp3",
+      "bytes": 13209,
+      "characterCost": 24,
+      "requestId": "MyQJgLNPTXxVsc0nWfBq"
+    },
+    "a3_pos_legetai": {
+      "hash": "eef73a92d7f2dc81753de256536a7775de35a1af4a71d59abf89287768601e62",
+      "text": "Πώς λέγεται αυτό;",
+      "voice": "adult",
+      "audioUrl": "audio/a3_pos_legetai.mp3",
+      "slowUrl": "audio/a3_pos_legetai_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 17,
+      "requestId": "w8N0ZdC0rU4y8fNOWe6m"
+    },
+    "a3_pou_einai_i_toualeta": {
+      "hash": "5a3f0bb9d49456aeaf8f4c3da84e42e43affbb3b3b5369d299929b9a8433b453",
+      "text": "Πού είναι η τουαλέτα;",
+      "voice": "adult",
+      "audioUrl": "audio/a3_pou_einai_i_toualeta.mp3",
+      "slowUrl": "audio/a3_pou_einai_i_toualeta_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 21,
+      "requestId": "IMMQKEd4dTDdcG8b052E"
+    },
+    "a3_hreiazomai_voitheia": {
+      "hash": "9fe81d01dcc6789f0b8aecc6b34077cd11a8ad00661cea18a0bcdd592a7ce6bd",
+      "text": "Χρειάζομαι βοήθεια",
+      "voice": "adult",
+      "audioUrl": "audio/a3_hreiazomai_voitheia.mp3",
+      "slowUrl": "audio/a3_hreiazomai_voitheia_slow.mp3",
+      "bytes": 12373,
+      "characterCost": 18,
+      "requestId": "RmVatXILuyNCwlAArEgU"
+    },
+    "a3_ena_lepto": {
+      "hash": "de5150a9e35def7575e15ef826b725fee41a3bc6a1b1bd59de8b58a4fc0b7a16",
+      "text": "Ένα λεπτό",
+      "voice": "adult",
+      "audioUrl": "audio/a3_ena_lepto.mp3",
+      "slowUrl": "audio/a3_ena_lepto_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 9,
+      "requestId": "K9AZmGAatXsNYmiy1ejx"
+    },
+    "a3_entaxei": {
+      "hash": "b42010198c1547cdeb70081998a8839bb7bb74bbf9c7d82f76e437e27312471d",
+      "text": "Εντάξει",
+      "voice": "adult",
+      "audioUrl": "audio/a3_entaxei.mp3",
+      "slowUrl": "audio/a3_entaxei_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 7,
+      "requestId": "KPGUKCCkvYWgytcvc5t1"
+    },
+    "a3_lypamai": {
+      "hash": "88825c303705e8110e7cf14c8a57e997428fc8962c75bc86ad7844538949361a",
+      "text": "Λυπάμαι",
+      "voice": "adult",
+      "audioUrl": "audio/a3_lypamai.mp3",
+      "slowUrl": "audio/a3_lypamai_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 7,
+      "requestId": "gcoNxMb7fIQgaOj7De9l"
+    },
+    "a3_vevaia": {
+      "hash": "4eee88afdc7749c65c12943a4467dff29bd3b593cccd59fc1c9d0483491d3853",
+      "text": "Βέβαια!",
+      "voice": "adult",
+      "audioUrl": "audio/a3_vevaia.mp3",
+      "slowUrl": "audio/a3_vevaia_slow.mp3",
+      "bytes": 7567,
+      "characterCost": 7,
+      "requestId": "JjOTIdRrGv3iiphZOFEM"
+    },
+    "a4_eikosi": {
+      "hash": "736e92b32bf225c777000dcd7aeff7b880e28fbda2db06b42d51bf0152ee95db",
+      "text": "είκοσι",
+      "voice": "adult",
+      "audioUrl": "audio/a4_eikosi.mp3",
+      "slowUrl": "audio/a4_eikosi_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "SHFa3gVDpsrkwADz6umS"
+    },
+    "a4_peninta": {
+      "hash": "a1a3b6868853182cf630bbbc4d52c265b0cb3ec672be8ee47fa4fc113881e611",
+      "text": "πενήντα",
+      "voice": "adult",
+      "audioUrl": "audio/a4_peninta.mp3",
+      "slowUrl": "audio/a4_peninta_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 7,
+      "requestId": "uuDmvQt4XbuWhPggyqBo"
+    },
+    "a4_ekato": {
+      "hash": "8aca64c5e1552054e09efcda01285e316199ec77bdf672b937abed9e57cd0f7f",
+      "text": "εκατό",
+      "voice": "adult",
+      "audioUrl": "audio/a4_ekato.mp3",
+      "slowUrl": "audio/a4_ekato_slow.mp3",
+      "bytes": 7567,
+      "characterCost": 5,
+      "requestId": "Kqneb9MBXjcybce2sUyW"
+    },
+    "a4_ti_ora_anoigei": {
+      "hash": "dacb688d4b979693f1fcab942ff64ec234afd4a1e717e25a329f9059be430cd7",
+      "text": "Τι ώρα ανοίγει;",
+      "voice": "adult",
+      "audioUrl": "audio/a4_ti_ora_anoigei.mp3",
+      "slowUrl": "audio/a4_ti_ora_anoigei_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 15,
+      "requestId": "d4TPQW47QdYXDBZFNH3i"
+    },
+    "a4_simera": {
+      "hash": "2251a907169ae7f84a2d2cc741517e3b130b5e3820d3d5e116a98fa86dd4e8b4",
+      "text": "σήμερα",
+      "voice": "adult",
+      "audioUrl": "audio/a4_simera.mp3",
+      "slowUrl": "audio/a4_simera_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 6,
+      "requestId": "WMsdKrmjgWIQ5jcvgEqC"
+    },
+    "a4_avrio": {
+      "hash": "1dc8065af90e7df640c4139375b273660b11e5faba16eadb1f661432445f30e9",
+      "text": "αύριο",
+      "voice": "adult",
+      "audioUrl": "audio/a4_avrio.mp3",
+      "slowUrl": "audio/a4_avrio_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "lkyObbM05ISkk0GEaoX6"
+    },
+    "a4_dehaste_karta": {
+      "hash": "fbb85353d45dddf5c5fb0a618e7beb4aa7f77b97b03d18bd9818ec0f4c89d99c",
+      "text": "Δέχεστε κάρτα;",
+      "voice": "adult",
+      "audioUrl": "audio/a4_dehaste_karta.mp3",
+      "slowUrl": "audio/a4_dehaste_karta_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 14,
+      "requestId": "mZS44zE4Yd4d97F36Bqp"
+    },
+    "a4_me_metrita": {
+      "hash": "97f27547504297f66a07d288fb341ec0ae22f5f94c6471d7f1ffaa0a1706abff",
+      "text": "με μετρητά",
+      "voice": "adult",
+      "audioUrl": "audio/a4_me_metrita.mp3",
+      "slowUrl": "audio/a4_me_metrita_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 10,
+      "requestId": "ZNix5NZKHS6tHZYn13GI"
+    },
+    "a4_pio_megalo": {
+      "hash": "a25e86b77ee99a063c563cbe93324fc08b57e21f474173377bafa7ddeb722dd8",
+      "text": "Έχετε πιο μεγάλο;",
+      "voice": "adult",
+      "audioUrl": "audio/a4_pio_megalo.mp3",
+      "slowUrl": "audio/a4_pio_megalo_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 17,
+      "requestId": "ZHILX77Hk2AaxRF7RTKx"
+    },
+    "a4_tha_ithela_afto": {
+      "hash": "c7ad852e8e8ac16ec8627b14849ac42011cd25b096d86d1e1ad34043666ba45f",
+      "text": "Θα ήθελα αυτό",
+      "voice": "adult",
+      "audioUrl": "audio/a4_tha_ithela_afto.mp3",
+      "slowUrl": "audio/a4_tha_ithela_afto_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 13,
+      "requestId": "kpQwW0Z7lXuhLbA0izvu"
+    },
+    "a5_stathmos": {
+      "hash": "603f65c5d13238e449d72f3aa52cf6dfe4ac4f8fd0aeebcbd76486f3906edb76",
+      "text": "ο σταθμός",
+      "voice": "adult",
+      "audioUrl": "audio/a5_stathmos.mp3",
+      "slowUrl": "audio/a5_stathmos_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 9,
+      "requestId": "2Rx5WhEIuv1vu1OhjJxB"
+    },
+    "a5_aerodromio": {
+      "hash": "91b8c15ca849a667f8591347aa4a2ea4fa665ec118973dee0b762241e9df34b9",
+      "text": "το αεροδρόμιο",
+      "voice": "adult",
+      "audioUrl": "audio/a5_aerodromio.mp3",
+      "slowUrl": "audio/a5_aerodromio_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 13,
+      "requestId": "LvqF0O0U5rcbdY16uvUe"
+    },
+    "a5_leoforeio": {
+      "hash": "a9863b3e67c8868e48d2621fcf71a0c83b0415a36bfe46269fa6bd4df4dcdca6",
+      "text": "το λεωφορείο",
+      "voice": "adult",
+      "audioUrl": "audio/a5_leoforeio.mp3",
+      "slowUrl": "audio/a5_leoforeio_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "81Y8maTMW6GczWoCH0iQ"
+    },
+    "a5_hartis": {
+      "hash": "215b9e19c9c7d3743e4b5316592c96dd5b11dbeb86662ae5b8cc3bdbfd84261e",
+      "text": "ο χάρτης",
+      "voice": "adult",
+      "audioUrl": "audio/a5_hartis.mp3",
+      "slowUrl": "audio/a5_hartis_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "7h367RLZH74rVCJFLrtQ"
+    },
+    "a5_dexia": {
+      "hash": "c306edb73ba52f2c5c8129fe70f9f6de22892cd92ca740cdc44e23dc0dd68a78",
+      "text": "δεξιά",
+      "voice": "adult",
+      "audioUrl": "audio/a5_dexia.mp3",
+      "slowUrl": "audio/a5_dexia_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "uKuSvF2L7aeoGWyBe5un"
+    },
+    "a5_aristera": {
+      "hash": "641576ca89e82daf353f4ac870eab5b6d7d644008ce101f9111c60061da740e3",
+      "text": "αριστερά",
+      "voice": "adult",
+      "audioUrl": "audio/a5_aristera.mp3",
+      "slowUrl": "audio/a5_aristera_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 8,
+      "requestId": "k1bx74zm1Aj8vAEBTNGw"
+    },
+    "a5_efthia": {
+      "hash": "d5008387d519205963c9cf614c1e61a9bf96c33b315f927bd334094c8204af7d",
+      "text": "ευθεία",
+      "voice": "adult",
+      "audioUrl": "audio/a5_efthia.mp3",
+      "slowUrl": "audio/a5_efthia_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "gm83koZz7z8m1uwADd4h"
+    },
+    "a5_einai_konta": {
+      "hash": "5093f17428530c603605db5c684811c6923a3c40cefdfc10e2453dc81fcb4590",
+      "text": "Είναι κοντά;",
+      "voice": "adult",
+      "audioUrl": "audio/a5_einai_konta.mp3",
+      "slowUrl": "audio/a5_einai_konta_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 12,
+      "requestId": "x6U8Hctqr5Xx9c9Zj0ud"
+    },
+    "a5_eho_kratisi": {
+      "hash": "afc8799988bad311adde6b9e983bc5b2b8c5bf4ea3d60067521dbc92eb11329e",
+      "text": "Έχω κράτηση",
+      "voice": "adult",
+      "audioUrl": "audio/a5_eho_kratisi.mp3",
+      "slowUrl": "audio/a5_eho_kratisi_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 11,
+      "requestId": "jKNUwAXAWJqMQYKnu5jU"
+    },
+    "a5_giatros": {
+      "hash": "e286c3a9eccc718b8615ed99b033bcf4b715235c4115ad989dc1bb11648bb2ee",
+      "text": "ο γιατρός",
+      "voice": "adult",
+      "audioUrl": "audio/a5_giatros.mp3",
+      "slowUrl": "audio/a5_giatros_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 9,
+      "requestId": "SFtJYYMaO6GrT8TnNwh5"
+    },
+    "a6_thelo": {
+      "hash": "15d71016ecd1cb3c03ebe3a4bc3f020ac91196bfef7f6897d83998b0c07994d1",
+      "text": "θέλω",
+      "voice": "adult",
+      "audioUrl": "audio/a6_thelo.mp3",
+      "slowUrl": "audio/a6_thelo_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "bllFRvt2n3DYlge5osPp"
+    },
+    "a6_eho": {
+      "hash": "724dc282dc50f16e68cd3512b91767eb5e68ef8a28d3b3560ea61b153e82d3b8",
+      "text": "έχω",
+      "voice": "adult",
+      "audioUrl": "audio/a6_eho.mp3",
+      "slowUrl": "audio/a6_eho_slow.mp3",
+      "bytes": 6522,
+      "characterCost": 3,
+      "requestId": "kQzIpQb8OKttgmbOV2Sm"
+    },
+    "a6_pao": {
+      "hash": "be3fe2bc7f9ad0a088f4b1a194145d3f87a398c7b25176f3207d66d43c72b4bb",
+      "text": "πάω",
+      "voice": "adult",
+      "audioUrl": "audio/a6_pao.mp3",
+      "slowUrl": "audio/a6_pao_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "9JFYzKKs3LG4bv9oHbqc"
+    },
+    "a6_boro": {
+      "hash": "f8e0577461785c63f040afb5acbb8529fecb52d015fac9714c8b7108619a4df6",
+      "text": "μπορώ",
+      "voice": "adult",
+      "audioUrl": "audio/a6_boro.mp3",
+      "slowUrl": "audio/a6_boro_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 5,
+      "requestId": "XNVD2krWVxZKQSBfkjOj"
+    },
+    "a6_polli": {
+      "hash": "5057036fd60557c2fd0f798e66c38425b8d8f87e5990b816a332f6a4b8990752",
+      "text": "η πόλη",
+      "voice": "adult",
+      "audioUrl": "audio/a6_polli.mp3",
+      "slowUrl": "audio/a6_polli_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "oFdPM3bNFtZSfvYcJnWm"
+    },
+    "a6_hora": {
+      "hash": "513db496b7f8b52019c6390fad7545b9f4c169cb2bca10a1397b8353538c0d7a",
+      "text": "η χώρα",
+      "voice": "adult",
+      "audioUrl": "audio/a6_hora.mp3",
+      "slowUrl": "audio/a6_hora_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "SsCVNCshcvx7uO5PbX47"
+    },
+    "a6_mousiki": {
+      "hash": "f302be350327f4183e30568f0ef4f92102063be486a1b9bd1f6e5aeeab599cec",
+      "text": "η μουσική",
+      "voice": "adult",
+      "audioUrl": "audio/a6_mousiki.mp3",
+      "slowUrl": "audio/a6_mousiki_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 9,
+      "requestId": "jU4X2kVZFkUNhqStbODG"
+    },
+    "a6_tilefono": {
+      "hash": "0ffd4ec5e2b833d913b2360b3c60eb226391a9945a970910389d42d767fd6039",
+      "text": "το τηλέφωνο",
+      "voice": "adult",
+      "audioUrl": "audio/a6_tilefono.mp3",
+      "slowUrl": "audio/a6_tilefono_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 11,
+      "requestId": "5MZBDqKXSWPlYO5Ysc7n"
+    },
+    "a6_provlima": {
+      "hash": "cb02b6cccf81e6fdf618e306999546182108c92e1c71751ad66618c6a7e04136",
+      "text": "το πρόβλημα",
+      "voice": "adult",
+      "audioUrl": "audio/a6_provlima.mp3",
+      "slowUrl": "audio/a6_provlima_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 11,
+      "requestId": "eVbzg2w6QTLIwmNH1BbC"
+    },
+    "a6_teleia": {
+      "hash": "b1d2e2a66bc13c4bc2222bb6da2b7bc6d1732e03f2a437eb17f821ed694f2931",
+      "text": "τέλεια",
+      "voice": "adult",
+      "audioUrl": "audio/a6_teleia.mp3",
+      "slowUrl": "audio/a6_teleia_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 6,
+      "requestId": "3WtiSP8StrAKnnbWQYml"
+    },
+    "ph_alpha": {
+      "hash": "63c714a147d295d94805616229262f10d0e9cbd9aec49c4d6acf682a8b8d1d26",
+      "text": "άλφα, αγάπη",
+      "voice": "adult",
+      "audioUrl": "audio/ph_alpha.mp3",
+      "slowUrl": "audio/ph_alpha_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 11,
+      "requestId": "vIqzwWarSTLMZNFjUqoM"
+    },
+    "ph_beta": {
+      "hash": "61ed9b3c6ec06ebf89477352a5b5028c189e3e8bc3099ecc0bd453b9fa1dea3c",
+      "text": "βήτα, βέβαια",
+      "voice": "adult",
+      "audioUrl": "audio/ph_beta.mp3",
+      "slowUrl": "audio/ph_beta_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "rI9bbqBCzKVsM6FQDoqm"
+    },
+    "ph_gamma": {
+      "hash": "10a7d8c88649bccc3da6e85932dabfa341a8fccb195d4c89b347cd1158afc6d0",
+      "text": "γάμα, γάλα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_gamma.mp3",
+      "slowUrl": "audio/ph_gamma_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 10,
+      "requestId": "ZdD7OXa6vJLW6eKTaXKo"
+    },
+    "ph_delta": {
+      "hash": "05747c29b8d60416ae35139a8815f29fc2b3a28816325e1b6671aff45db1ee6d",
+      "text": "δέλτα, δεξιά",
+      "voice": "adult",
+      "audioUrl": "audio/ph_delta.mp3",
+      "slowUrl": "audio/ph_delta_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 12,
+      "requestId": "jz0oig3IrRkFuZGL8dxo"
+    },
+    "ph_epsilon": {
+      "hash": "a910e58799e46c7d876de83686e190d33328d97f8b78f6a3d420aecba510d6cf",
+      "text": "έψιλον, έλα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_epsilon.mp3",
+      "slowUrl": "audio/ph_epsilon_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 11,
+      "requestId": "LDQAtiUIiL83EB3XItp4"
+    },
+    "ph_zeta": {
+      "hash": "6ec2ef68bab0b47c5e957b0a40daf0dbfd7cc9778f365f09f45781cca8ff51dd",
+      "text": "ζήτα, ζάχαρη",
+      "voice": "adult",
+      "audioUrl": "audio/ph_zeta.mp3",
+      "slowUrl": "audio/ph_zeta_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "HDNGEaZzauaNsCWmFo8o"
+    },
+    "ph_eta": {
+      "hash": "3504f8c8da7a7ce82dc110b7a14d7c0449ae8a426edbd46a462ce903231ed013",
+      "text": "ήτα, ήλιος",
+      "voice": "adult",
+      "audioUrl": "audio/ph_eta.mp3",
+      "slowUrl": "audio/ph_eta_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 10,
+      "requestId": "uHl3rFmyasTdQEM5GrlF"
+    },
+    "ph_theta": {
+      "hash": "2ad3da7821764a65dfb1408c469544155e30a96950066a02d463c82aa77029f7",
+      "text": "θήτα, θέλω",
+      "voice": "adult",
+      "audioUrl": "audio/ph_theta.mp3",
+      "slowUrl": "audio/ph_theta_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 10,
+      "requestId": "730tzUmpFwR6MwNa31MA"
+    },
+    "ph_iota": {
+      "hash": "3dfd70ce7e05b5a90d620148edf0732fd2b20ad8f5f8183cb878f24d869b15d3",
+      "text": "γιώτα, ιδέα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_iota.mp3",
+      "slowUrl": "audio/ph_iota_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 11,
+      "requestId": "pGllrLFr7BS1OYo20GcC"
+    },
+    "ph_kappa": {
+      "hash": "281d93162b9d675975f7ea6af79917d5624c4efb563fe2b60067e62fad080cd7",
+      "text": "κάπα, καφές",
+      "voice": "adult",
+      "audioUrl": "audio/ph_kappa.mp3",
+      "slowUrl": "audio/ph_kappa_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 11,
+      "requestId": "0KSN69oIkoFY9YSVPYC8"
+    },
+    "ph_lambda": {
+      "hash": "f4e57dd2e63155fd1f9650aa87071f721b4b8d51162abf6ff82e287b69c5d38b",
+      "text": "λάμδα, λέξη",
+      "voice": "adult",
+      "audioUrl": "audio/ph_lambda.mp3",
+      "slowUrl": "audio/ph_lambda_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 11,
+      "requestId": "hYeoyk9sJQ3bFHYyf465"
+    },
+    "ph_mu": {
+      "hash": "c26b3af28f7d58dbde6f28bf208a480efa0802fa6015441c77e6ca7678508a03",
+      "text": "μι, με",
+      "voice": "adult",
+      "audioUrl": "audio/ph_mu.mp3",
+      "slowUrl": "audio/ph_mu_slow.mp3",
+      "bytes": 6940,
+      "characterCost": 6,
+      "requestId": "MbYEgpAyeqb3KvkKcnCA"
+    },
+    "ph_nu": {
+      "hash": "84591a92e629489674f14565ebcc327ee7c3c2de3fd41703cc460400ae8f3c71",
+      "text": "νι, ναι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_nu.mp3",
+      "slowUrl": "audio/ph_nu_slow.mp3",
+      "bytes": 6940,
+      "characterCost": 7,
+      "requestId": "AHTyJ5GgBJWZroYaHAnQ"
+    },
+    "ph_xi": {
+      "hash": "9a87a3926326367e2c1d6a6ce116fea1bddb2cdf467ede5b8caddd2bc1a72136",
+      "text": "ξι, έξω",
+      "voice": "adult",
+      "audioUrl": "audio/ph_xi.mp3",
+      "slowUrl": "audio/ph_xi_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 7,
+      "requestId": "Zl1C0dRToBOwrVAVcHYY"
+    },
+    "ph_omicron": {
+      "hash": "0bbdaef69584eaebbe6ad013ec258be405df4d4db3bfbd30496e3371f2db73c6",
+      "text": "όμικρον, όχι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_omicron.mp3",
+      "slowUrl": "audio/ph_omicron_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "rAUUipy0ln5nM7LhifDq"
+    },
+    "ph_pi": {
+      "hash": "288336cb05abe9d12e2e3d49e2c76588cf8ab055a4f26b4ef2c6bc27ced3a918",
+      "text": "πι, πάγο",
+      "voice": "adult",
+      "audioUrl": "audio/ph_pi.mp3",
+      "slowUrl": "audio/ph_pi_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "tDOEpOabWDGzdH8nIU4i"
+    },
+    "ph_rho": {
+      "hash": "d42f470fb379fdfcefa025aad366c63d625bbc6ac2f5af4038816f0e777148a5",
+      "text": "ρο, ρόδι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_rho.mp3",
+      "slowUrl": "audio/ph_rho_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 8,
+      "requestId": "KwgFEJx7TCQgbElxv78z"
+    },
+    "ph_sigma": {
+      "hash": "bab525744d47d35737186cf8442864acf625a83560294a08b6dd95231a904b64",
+      "text": "σίγμα, σήμερα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_sigma.mp3",
+      "slowUrl": "audio/ph_sigma_slow.mp3",
+      "bytes": 10910,
+      "characterCost": 13,
+      "requestId": "lDRiBPlZbYSzJrnyKJ9L"
+    },
+    "ph_tau": {
+      "hash": "da7ce8933da15e6893374b3a759d192221d48ddcb9e01e15f741f16795f48f6a",
+      "text": "ταυ, τώρα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_tau.mp3",
+      "slowUrl": "audio/ph_tau_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 9,
+      "requestId": "x0DIY1Qy98E97Y6cyG6c"
+    },
+    "ph_upsilon": {
+      "hash": "b472a7da69c2307b5f5678bb7fe0e318d9081fb61dfdbdcb79b46862662d1276",
+      "text": "ύψιλον, ύστερα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_upsilon.mp3",
+      "slowUrl": "audio/ph_upsilon_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 14,
+      "requestId": "J7LspGTZOpWzuhhjzAUz"
+    },
+    "ph_phi": {
+      "hash": "6891ebeb21880fb9f93605385a853d1d8b458ffa4abe873977b1bd6ebfc02791",
+      "text": "φι, φίλος",
+      "voice": "adult",
+      "audioUrl": "audio/ph_phi.mp3",
+      "slowUrl": "audio/ph_phi_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 9,
+      "requestId": "sQS2zET2kvzCdNQPY8kf"
+    },
+    "ph_chi": {
+      "hash": "05e1e30ec9814970c9c518fa425f134722fec5fb9574583a6efce6ddee3b7c18",
+      "text": "χι, χώρα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_chi.mp3",
+      "slowUrl": "audio/ph_chi_slow.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "MyiqT21kBOk9rurhOl8j"
+    },
+    "ph_psi": {
+      "hash": "c3bfa4c5aabf1c5ad7d0795d2dde6d0a8a1390951abff3304c9cd149fb177532",
+      "text": "ψι, ψωμί",
+      "voice": "adult",
+      "audioUrl": "audio/ph_psi.mp3",
+      "slowUrl": "audio/ph_psi_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "ltzkUt57wZ6aghpfKepU"
+    },
+    "ph_omega": {
+      "hash": "e9cf74c90e9dbe752f5f3f39a5ccfab17b2e562a8da3ad46c611f1cf3a61c971",
+      "text": "ωμέγα, ώρα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_omega.mp3",
+      "slowUrl": "audio/ph_omega_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 10,
+      "requestId": "3ji3xL5WoqYF0UrlfjL2"
+    },
+    "ph_ou": {
+      "hash": "897adeaddea299085ae1d8eba6ce1adf941c86e22f55337671d9211c1d089af0",
+      "text": "ου, μουσική, πού",
+      "voice": "adult",
+      "audioUrl": "audio/ph_ou.mp3",
+      "slowUrl": "audio/ph_ou_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 16,
+      "requestId": "s3Qt7yiF4NzHWBmYr3xD"
+    },
+    "ph_ai": {
+      "hash": "8101876bc0a041c71667899026084312170e76b3855f12d2e3059be6e0f7bf20",
+      "text": "αι, ναι, είναι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_ai.mp3",
+      "slowUrl": "audio/ph_ai_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 14,
+      "requestId": "Wyi2ji57FaHkZtfLTEYF"
+    },
+    "ph_ei": {
+      "hash": "bad7a3c58ad58acde838937cd2f017d50084d823b05ece7a30e9b74886ab6fd6",
+      "text": "ει, είκοσι, είναι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_ei.mp3",
+      "slowUrl": "audio/ph_ei_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 17,
+      "requestId": "jjYNslO1a3E8Dhih5OWh"
+    },
+    "ph_oi": {
+      "hash": "c84aaafc2afc6c5dba61d0b987d38aa0e3ae952cb7c0a69299a6e10eb3953608",
+      "text": "οι, ανοίγει",
+      "voice": "adult",
+      "audioUrl": "audio/ph_oi.mp3",
+      "slowUrl": "audio/ph_oi_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 11,
+      "requestId": "7VYuq4EaRs8aco7JwDC4"
+    },
+    "ph_mp": {
+      "hash": "482f3749bbdbb231e5a650906254f783aa1c0c2d2dbb1a65e812640505944bb2",
+      "text": "μπ, μπορώ, μπάλα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_mp.mp3",
+      "slowUrl": "audio/ph_mp_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 16,
+      "requestId": "ysQ5iiq6L3ao3ifKzjHF"
+    },
+    "ph_nt": {
+      "hash": "5f6c58fc489629b920b339a7b930ec3ce7e5965ac17797f09923cce505d7cef5",
+      "text": "ντ, εντάξει, ντάμα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_nt.mp3",
+      "slowUrl": "audio/ph_nt_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 18,
+      "requestId": "hI9khoZYVzLrrOs3aJsL"
+    },
+    "ph_gk": {
+      "hash": "d9b81b0666afcfcf289e83477fbbf6dec3cddf0833b7c6be96b25c846c2c19fa",
+      "text": "γκ, γκολ, αγκαλιά",
+      "voice": "adult",
+      "audioUrl": "audio/ph_gk.mp3",
+      "slowUrl": "audio/ph_gk_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 17,
+      "requestId": "xGSq1Zq3oRePDEPlNBXG"
+    },
+    "ph_ts": {
+      "hash": "8913d17f8b57fedfb134ae60f19a843dacc885528e251a10d5a279572c8e0931",
+      "text": "τσ, τσάι, τσάντα",
+      "voice": "adult",
+      "audioUrl": "audio/ph_ts.mp3",
+      "slowUrl": "audio/ph_ts_slow.mp3",
+      "bytes": 12373,
+      "characterCost": 16,
+      "requestId": "jsTBbxKVhAkgxIGSoYAe"
+    },
+    "ph_tz": {
+      "hash": "3e24e47ddffe53119ba7cfd712824465b86be4b1ddc1cb7f3883ddbb99f52d34",
+      "text": "τζ, τζατζίκι",
+      "voice": "adult",
+      "audioUrl": "audio/ph_tz.mp3",
+      "slowUrl": "audio/ph_tz_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 12,
+      "requestId": "OKaFUjPR1TkOiOE0b4tf"
+    },
+    "mp_mpala": {
+      "hash": "4b66b0c8199766a596ea50bc0685e12f1b5d3d6fabe3759baa0f232fa2177df9",
+      "text": "μπάλα",
+      "voice": "adult",
+      "audioUrl": "audio/mp_mpala.mp3",
+      "slowUrl": "audio/mp_mpala_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 5,
+      "requestId": "MVr8JN0cIwICFBnet0ur"
+    },
+    "mp_pala": {
+      "hash": "ea6b18cfe8fce3b36f16b4e9c39f49d8e3de8c9156996fdc366bbebdc9201854",
+      "text": "πάλα",
+      "voice": "adult",
+      "audioUrl": "audio/mp_pala.mp3",
+      "slowUrl": "audio/mp_pala_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "d8DPjBPWTlo0GQ5Ob8GF"
+    },
+    "mp_ntama": {
+      "hash": "d6a47c2c4ba3244b2fb7f2146eb52236ce370640fd3a3ff0ef29bb0b61b8e08d",
+      "text": "ντάμα",
+      "voice": "adult",
+      "audioUrl": "audio/mp_ntama.mp3",
+      "slowUrl": "audio/mp_ntama_slow.mp3",
+      "bytes": 7567,
+      "characterCost": 5,
+      "requestId": "ZJiIDg9c0Ucp3yZISBKT"
+    },
+    "mp_tama": {
+      "hash": "a2448e9562b5bc87449116ab8ed41a93c00a343731294c827f92b7ec546b431a",
+      "text": "τάμα",
+      "voice": "adult",
+      "audioUrl": "audio/mp_tama.mp3",
+      "slowUrl": "audio/mp_tama_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "fbWtHbYjbbeLoKLfah4F"
+    },
+    "mp_nomos_a": {
+      "hash": "f1b7dd97ba8dfa7021e85e3f69cbd736c308814e946ad714c3d8091f6d31bebe",
+      "text": "νόμος",
+      "voice": "adult",
+      "audioUrl": "audio/mp_nomos_a.mp3",
+      "slowUrl": "audio/mp_nomos_a_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 5,
+      "requestId": "PzaE8LJnGAEND19HCSfY"
+    },
+    "mp_nomos_b": {
+      "hash": "85664f36ff8629a3256b1de570bc58b31d5475b4d2455c66cb89667c5b2dcd3b",
+      "text": "νομός",
+      "voice": "adult",
+      "audioUrl": "audio/mp_nomos_b.mp3",
+      "slowUrl": "audio/mp_nomos_b_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "AyVAzdTmBHz6kIVN1Wh4"
+    },
+    "mp_poli": {
+      "hash": "401113e833d9be010e0c2e7b6811261e0c8201131aae858f2d98f8bd7d76aac2",
+      "text": "πόλη",
+      "voice": "adult",
+      "audioUrl": "audio/mp_poli.mp3",
+      "slowUrl": "audio/mp_poli_slow.mp3",
+      "bytes": 7567,
+      "characterCost": 4,
+      "requestId": "5GQBcMEIsdG0EVomEvAY"
+    },
+    "mp_poly": {
+      "hash": "35bb7e36c3c816d5c8cff718319d69d4c32532f0ea13bb8da6418e032eafcfcf",
+      "text": "πολύ",
+      "voice": "adult",
+      "audioUrl": "audio/mp_poly.mp3",
+      "slowUrl": "audio/mp_poly_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "DH0JPIFfeSmpNICu4HRk"
+    },
+    "mp_kori": {
+      "hash": "3f9bdc562ffc72de5ce24806c2a88950d5f28b6b39605f17d7da0e191416d38c",
+      "text": "κόρη",
+      "voice": "adult",
+      "audioUrl": "audio/mp_kori.mp3",
+      "slowUrl": "audio/mp_kori_slow.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "UcWKiNkMHsz590RyaE7Q"
+    },
+    "mp_koura": {
+      "hash": "22ff194f432b5d0b329aa3b4c8b387b30906233cd1fc393c7cddaf8dc206b717",
+      "text": "κούρα",
+      "voice": "adult",
+      "audioUrl": "audio/mp_koura.mp3",
+      "slowUrl": "audio/mp_koura_slow.mp3",
+      "bytes": 7567,
+      "characterCost": 5,
+      "requestId": "dxwkxWmgJXjdeokccoIv"
+    },
+    "mp_horis": {
+      "hash": "bdf2c41d479cc9fa01091ea17a33411bc4736792bb1427a4fbc8a5b854bfe929",
+      "text": "χωρίς",
+      "voice": "adult",
+      "audioUrl": "audio/mp_horis.mp3",
+      "slowUrl": "audio/mp_horis_slow.mp3",
+      "bytes": 6940,
+      "characterCost": 5,
+      "requestId": "lbRdhBKJoZm22Hhq3k9x"
+    },
+    "mp_horos": {
+      "hash": "fe525da187d326f8018e8d45ae62d63b14bda160aac5c955d928a60a3cda5cfc",
+      "text": "χορός",
+      "voice": "adult",
+      "audioUrl": "audio/mp_horos.mp3",
+      "slowUrl": "audio/mp_horos_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "JVgXhSZJwa8I9SpwPbOD"
+    },
+    "phr_a1_coffee": {
+      "hash": "fa4e915d1863f221c516f1dd02df137f9c75b3706a3d51d212ac3352674aec0d",
+      "text": "Έναν καφέ με πάγο, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a1_coffee.mp3",
+      "slowUrl": "audio/phr_a1_coffee_slow.mp3",
+      "bytes": 14254,
+      "characterCost": 28,
+      "requestId": "uX02Q1qSk3E83iInht8i"
+    },
+    "phr_a1_bill": {
+      "hash": "0804401743ba53b06792f02b86e428b69c94542465320f70ae65ce9d6f78c040",
+      "text": "Τον λογαριασμό, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a1_bill.mp3",
+      "slowUrl": "audio/phr_a1_bill_slow.mp3",
+      "bytes": 15090,
+      "characterCost": 25,
+      "requestId": "jHgriSptItGcEY8no0bq"
+    },
+    "phr_a2_hello": {
+      "hash": "3bf1e2e3b672a0bb13aa071cd211c4c25dda298877610dd82fae17a35433d654",
+      "text": "Καλημέρα, ευχαριστώ πολύ.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a2_hello.mp3",
+      "slowUrl": "audio/phr_a2_hello_slow.mp3",
+      "bytes": 15090,
+      "characterCost": 25,
+      "requestId": "IvPouv7Yl1bapIviY5an"
+    },
+    "phr_a3_slow": {
+      "hash": "b9099b01fd34bca1bda892ac062af26e22121f1fca7e9d5ff1803a655c8be6c1",
+      "text": "Δεν καταλαβαίνω. Πιο αργά, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a3_slow.mp3",
+      "slowUrl": "audio/phr_a3_slow_slow.mp3",
+      "bytes": 21359,
+      "characterCost": 36,
+      "requestId": "dq3NEGvdgiB9XLLrUg0e"
+    },
+    "phr_a4_card": {
+      "hash": "fbb85353d45dddf5c5fb0a618e7beb4aa7f77b97b03d18bd9818ec0f4c89d99c",
+      "text": "Δέχεστε κάρτα;",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a4_card.mp3",
+      "slowUrl": "audio/phr_a4_card_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 0,
+      "requestId": "mZS44zE4Yd4d97F36Bqp"
+    },
+    "phr_a5_station": {
+      "hash": "1197afb1cab90805fbadb01c5e6e106e41d4aa5a4745486c7527db689c9ab2c5",
+      "text": "Πού είναι ο σταθμός;",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a5_station.mp3",
+      "slowUrl": "audio/phr_a5_station_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 20,
+      "requestId": "S5EVekZM8redvFeAavxn"
+    },
+    "phr_a6_want": {
+      "hash": "d897f4781079eeb3392b80407d4a87faf8af11be1453464fe8c876aa99096e8a",
+      "text": "Θέλω να πάω στην πόλη.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a6_want.mp3",
+      "slowUrl": "audio/phr_a6_want_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 22,
+      "requestId": "zpdRZFE1WWgcg4xoIlz6"
+    },
+    "phr_a6_can_pay": {
+      "hash": "614a4564e4590602c5901dc43ab507b92d8bb495f4ffb2d8fd2ab7cb770671c7",
+      "text": "Μπορώ να πληρώσω με μετρητά;",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a6_can_pay.mp3",
+      "slowUrl": "audio/phr_a6_can_pay_slow.mp3",
+      "bytes": 14672,
+      "characterCost": 28,
+      "requestId": "fvoonBgrs4Yjjvry4pYY"
+    },
+    "dlg_a1_t1": {
+      "hash": "dc06071a2816156cce669649573a7a7861706c00b77e6da8547617fa9222ef1d",
+      "text": "Καλημέρα! Τι θα θέλατε σήμερα;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t1.mp3",
+      "slowUrl": "audio/dlg_a1_t1_slow.mp3",
+      "bytes": 25539,
+      "characterCost": 30,
+      "requestId": "gnYw489MyxEPHOLiWoaZ"
+    },
+    "dlg_a1_t1_ok": {
+      "hash": "fa4e915d1863f221c516f1dd02df137f9c75b3706a3d51d212ac3352674aec0d",
+      "text": "Έναν καφέ με πάγο, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_ok.mp3",
+      "slowUrl": "audio/dlg_a1_t1_ok_slow.mp3",
+      "bytes": 14254,
+      "characterCost": 0,
+      "requestId": "uX02Q1qSk3E83iInht8i"
+    },
+    "dlg_a1_t1_reply": {
+      "hash": "be282ebdc3519ac699d2805807713065a49b66b84bff39a0407d7f2cff694c76",
+      "text": "Τέλεια! Με ζάχαρη ή χωρίς ζάχαρη;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t1_reply.mp3",
+      "slowUrl": "audio/dlg_a1_t1_reply_slow.mp3",
+      "bytes": 20315,
+      "characterCost": 33,
+      "requestId": "9KzHGGrWKBRpxPJWxsSr"
+    },
+    "dlg_a1_t1_no1": {
+      "hash": "00109687dca6b99ab178563d3bb38c3566e4fa4a2d6315551fcc8de0e8b880a4",
+      "text": "Συγγνώμη, πού είναι ο σταθμός;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_no1.mp3",
+      "slowUrl": "audio/dlg_a1_t1_no1_slow.mp3",
+      "bytes": 15717,
+      "characterCost": 30,
+      "requestId": "sLXqcJpMbKtnwEODw4bm"
+    },
+    "dlg_a1_t1_no2": {
+      "hash": "a7bb38c41f96eea99cd43ed3d8856f35e3f5d967aa680a5544c476387e1d589b",
+      "text": "Τα λέμε αύριο, ευχαριστώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_no2.mp3",
+      "slowUrl": "audio/dlg_a1_t1_no2_slow.mp3",
+      "bytes": 13836,
+      "characterCost": 25,
+      "requestId": "SZr4ZUhhMTHWb0gpuB8j"
+    },
+    "dlg_a1_t2": {
+      "hash": "e8291c20da82d7c9fce16742a8711babaf0a6cbf3c0a2c9640f6acf404503f28",
+      "text": "Με ζάχαρη ή χωρίς ζάχαρη;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t2.mp3",
+      "slowUrl": "audio/dlg_a1_t2_slow.mp3",
+      "bytes": 15717,
+      "characterCost": 25,
+      "requestId": "ucKgSIhgF6oomenO24WZ"
+    },
+    "dlg_a1_t2_ok": {
+      "hash": "5d2edee02c430595e454a4730e5d411e9297bf7d7ddf9ace1663eacef12efd2c",
+      "text": "Χωρίς ζάχαρη, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_ok.mp3",
+      "slowUrl": "audio/dlg_a1_t2_ok_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 23,
+      "requestId": "FpVMekDQg1zifjypW0ar"
+    },
+    "dlg_a1_t2_reply": {
+      "hash": "ed1f8d27c6709cf3e9300c061913fa4524d34550e72921d33e656acf16a62ccb",
+      "text": "Εντάξει! Για εδώ ή για έξω;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t2_reply.mp3",
+      "slowUrl": "audio/dlg_a1_t2_reply_slow.mp3",
+      "bytes": 16135,
+      "characterCost": 27,
+      "requestId": "JW3RbLJt0ra5wzzavSEs"
+    },
+    "dlg_a1_t2_no1": {
+      "hash": "cef91840e0f3db09de9340dcba0e30c2a5a987d9b1db8146dab797a7eff49d06",
+      "text": "Έχω κράτηση.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_no1.mp3",
+      "slowUrl": "audio/dlg_a1_t2_no1_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 12,
+      "requestId": "R0UUDyDOZ62y6XLYIRuI"
+    },
+    "dlg_a1_t2_no2": {
+      "hash": "df856b00c94f4a5b8a3bab9df1fa34b2aece5967cada3152266cd26a1efbc8f2",
+      "text": "Δεν καταλαβαίνω τίποτα.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_no2.mp3",
+      "slowUrl": "audio/dlg_a1_t2_no2_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 23,
+      "requestId": "f3LD4fUke347uJneKhIO"
+    },
+    "dlg_a1_t3": {
+      "hash": "b12d588f1e36aaec61ef6e3159280ee1131caa1b192adcad565f192c9bf5c2e5",
+      "text": "Για εδώ ή για έξω;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t3.mp3",
+      "slowUrl": "audio/dlg_a1_t3_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 18,
+      "requestId": "eCgmB6mEoJ0UBOUCsS7V"
+    },
+    "dlg_a1_t3_ok": {
+      "hash": "caa4d306d439dea422b307173f125a49425ae8025296f37ff905df528c57cfa6",
+      "text": "Για έξω, παρακαλώ. Πόσο κάνει;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_ok.mp3",
+      "slowUrl": "audio/dlg_a1_t3_ok_slow.mp3",
+      "bytes": 16553,
+      "characterCost": 30,
+      "requestId": "7hXOnWOIp4eTbgvmRt3m"
+    },
+    "dlg_a1_t3_reply": {
+      "hash": "552592232b2c9d71f5bd5228230a586ec98dd5a7f6473e59f842bf13e1289648",
+      "text": "Δύο ευρώ. Με κάρτα ή με μετρητά;",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t3_reply.mp3",
+      "slowUrl": "audio/dlg_a1_t3_reply_slow.mp3",
+      "bytes": 22195,
+      "characterCost": 32,
+      "requestId": "hscEEIPuUYpmf6CEmExm"
+    },
+    "dlg_a1_t3_no1": {
+      "hash": "ffcfed45c2d6333d219bfb2fc770735d8a0b323362c4717cdda043b60167c050",
+      "text": "Από πού είσαι;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_no1.mp3",
+      "slowUrl": "audio/dlg_a1_t3_no1_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 0,
+      "requestId": "zZqZUY3Gm7RoNF395GBk"
+    },
+    "dlg_a1_t3_no2": {
+      "hash": "4372edd598b7c4180454526c0c336e4f5111ce5d9b7862b3be95b79e4a9a909b",
+      "text": "Πιο αργά, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_no2.mp3",
+      "slowUrl": "audio/dlg_a1_t3_no2_slow.mp3",
+      "bytes": 12791,
+      "characterCost": 19,
+      "requestId": "vI7Uax3ImfhXUE2k6mey"
+    },
+    "dlg_a1_t4": {
+      "hash": "2d94977848cacbf45177cfef5fea1f0b15662e44f2c634ce14d5b5290f5b547b",
+      "text": "Ορίστε ο καφές σας!",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t4.mp3",
+      "slowUrl": "audio/dlg_a1_t4_slow.mp3",
+      "bytes": 13209,
+      "characterCost": 19,
+      "requestId": "eRoMlRx8nGLazl72dNiy"
+    },
+    "dlg_a1_t4_ok": {
+      "hash": "623665b88514d5c83965a3c7fb441216f3be6617ca7a6fc3728f20846da282d1",
+      "text": "Ευχαριστώ πολύ! Καλημέρα!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_ok.mp3",
+      "slowUrl": "audio/dlg_a1_t4_ok_slow.mp3",
+      "bytes": 15508,
+      "characterCost": 25,
+      "requestId": "YI326ENwTsdrp5NeUsA2"
+    },
+    "dlg_a1_t4_reply": {
+      "hash": "b9f6e259c495481f7f9b3d7207e1ad039684ecfe496eb31ada2b9914c0d44c74",
+      "text": "Παρακαλώ! Να είστε καλά!",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t4_reply.mp3",
+      "slowUrl": "audio/dlg_a1_t4_reply_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 24,
+      "requestId": "zcMi0U6W29QNC5NAop2f"
+    },
+    "dlg_a1_t4_no1": {
+      "hash": "8710a8dc565c0013975403f18f568aea7c976d5c8e39154b1e50aed8546d6453",
+      "text": "Τι ώρα ανοίγει αύριο;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_no1.mp3",
+      "slowUrl": "audio/dlg_a1_t4_no1_slow.mp3",
+      "bytes": 13209,
+      "characterCost": 21,
+      "requestId": "6o5T0ORxRbThCptqRWFT"
+    },
+    "dlg_a1_t4_no2": {
+      "hash": "5a3f0bb9d49456aeaf8f4c3da84e42e43affbb3b3b5369d299929b9a8433b453",
+      "text": "Πού είναι η τουαλέτα;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_no2.mp3",
+      "slowUrl": "audio/dlg_a1_t4_no2_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 0,
+      "requestId": "IMMQKEd4dTDdcG8b052E"
+    },
+    "dlg_a2_t1": {
+      "hash": "ae0fedfa017dbd345dc9afa362c04e15756e7b2a3b5b3d0ee50b37a93763cb1b",
+      "text": "Γεια σου! Τι κάνεις;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1.mp3",
+      "slowUrl": "audio/dlg_a2_t1_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 20,
+      "requestId": "C7AbmVLTE3DGP7zDlDXH"
+    },
+    "dlg_a2_t1_ok": {
+      "hash": "2a37dd218f2bdc9faabd3cb18e70944de1210c31a80bbfd6e193ca6b450be621",
+      "text": "Καλά, ευχαριστώ! Εσύ;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_ok.mp3",
+      "slowUrl": "audio/dlg_a2_t1_ok_slow.mp3",
+      "bytes": 13836,
+      "characterCost": 21,
+      "requestId": "gTAzCXDumtww5duEg4S1"
+    },
+    "dlg_a2_t1_reply": {
+      "hash": "1a6a79062e16d01b25a24520cd647f3164906006f29f87a3e09990951ecf2d5b",
+      "text": "Πολύ καλά! Με λένε Ελένη.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_reply.mp3",
+      "slowUrl": "audio/dlg_a2_t1_reply_slow.mp3",
+      "bytes": 15508,
+      "characterCost": 25,
+      "requestId": "zB0xlMtck1LjFnYi1PhO"
+    },
+    "dlg_a2_t1_no1": {
+      "hash": "0804401743ba53b06792f02b86e428b69c94542465320f70ae65ce9d6f78c040",
+      "text": "Τον λογαριασμό, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_no1.mp3",
+      "slowUrl": "audio/dlg_a2_t1_no1_slow.mp3",
+      "bytes": 15090,
+      "characterCost": 0,
+      "requestId": "jHgriSptItGcEY8no0bq"
+    },
+    "dlg_a2_t1_no2": {
+      "hash": "1fb793ce6d2a05bbb18a25bd88ad7dbbe6497e64838c116696a338961d245983",
+      "text": "Χωρίς ζάχαρη.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_no2.mp3",
+      "slowUrl": "audio/dlg_a2_t1_no2_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 13,
+      "requestId": "1McCGKjrrBiBhQG4IrF4"
+    },
+    "dlg_a2_t2": {
+      "hash": "cf76d32cf6c9cff9857eeecedf079736c56119425ae8e0778b704032b91e7ab0",
+      "text": "Πώς σε λένε;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2.mp3",
+      "slowUrl": "audio/dlg_a2_t2_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 12,
+      "requestId": "uwUcmlV8O9w6uIp8MyR8"
+    },
+    "dlg_a2_t2_ok": {
+      "hash": "e84c4081c08486576f33468a84d7b1ea70c3777836dd8e79194f48ca86163ef2",
+      "text": "Με λένε Άλεξ. Χάρηκα!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_ok.mp3",
+      "slowUrl": "audio/dlg_a2_t2_ok_slow.mp3",
+      "bytes": 13836,
+      "characterCost": 21,
+      "requestId": "quevxWE6WR9kx4sNREM5"
+    },
+    "dlg_a2_t2_reply": {
+      "hash": "9ba0ee383094c27255a5abdb39cc824919c79d5804d0a1b78122c1f21412c4c8",
+      "text": "Χάρηκα πολύ! Από πού είσαι;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_reply.mp3",
+      "slowUrl": "audio/dlg_a2_t2_reply_slow.mp3",
+      "bytes": 16553,
+      "characterCost": 27,
+      "requestId": "jXudvwZ2KvC5CJTRjtIO"
+    },
+    "dlg_a2_t2_no1": {
+      "hash": "b84a2a24d9fd350ffa1dca4740bc39d53193a7192288ecffe3ef7bf3d3ed5ae8",
+      "text": "Ευθεία και δεξιά.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_no1.mp3",
+      "slowUrl": "audio/dlg_a2_t2_no1_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 17,
+      "requestId": "THwqjdcBJ7yfHS9vJj5U"
+    },
+    "dlg_a2_t2_no2": {
+      "hash": "01905472a146c8767f157e9143ffdd13e17f46fbf9dd9539c0225384d1ef20dd",
+      "text": "Τα λέμε!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_no2.mp3",
+      "slowUrl": "audio/dlg_a2_t2_no2_slow.mp3",
+      "bytes": 7985,
+      "characterCost": 0,
+      "requestId": "k9zpDSJYrD7TEFtKNome"
+    },
+    "dlg_a2_t3": {
+      "hash": "ffcfed45c2d6333d219bfb2fc770735d8a0b323362c4717cdda043b60167c050",
+      "text": "Από πού είσαι;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3.mp3",
+      "slowUrl": "audio/dlg_a2_t3_slow.mp3",
+      "bytes": 10284,
+      "characterCost": 0,
+      "requestId": "zZqZUY3Gm7RoNF395GBk"
+    },
+    "dlg_a2_t3_ok": {
+      "hash": "63995b9ac73643e77b4d575d2ae16a46ae29126d7a43a1c74d65bb426ca1a95d",
+      "text": "Είμαι από το Λονδίνο και μαθαίνω ελληνικά.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_ok.mp3",
+      "slowUrl": "audio/dlg_a2_t3_ok_slow.mp3",
+      "bytes": 19479,
+      "characterCost": 42,
+      "requestId": "6m9cOXjOIWlbyZUGrlTV"
+    },
+    "dlg_a2_t3_reply": {
+      "hash": "9c7166d5213fba322fcda12a11a03b61069a140d3ae9d49188b9ccd54542bbc2",
+      "text": "Τέλεια! Μιλάς πολύ καλά!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_reply.mp3",
+      "slowUrl": "audio/dlg_a2_t3_reply_slow.mp3",
+      "bytes": 13627,
+      "characterCost": 24,
+      "requestId": "2phdTbVAy0FcyxKWJwIa"
+    },
+    "dlg_a2_t3_no1": {
+      "hash": "fbb85353d45dddf5c5fb0a618e7beb4aa7f77b97b03d18bd9818ec0f4c89d99c",
+      "text": "Δέχεστε κάρτα;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_no1.mp3",
+      "slowUrl": "audio/dlg_a2_t3_no1_slow.mp3",
+      "bytes": 11328,
+      "characterCost": 0,
+      "requestId": "mZS44zE4Yd4d97F36Bqp"
+    },
+    "dlg_a2_t3_no2": {
+      "hash": "afc476102ae6e9ddc6a135fa6f1f69c8cad2cf4809cd7c42c5b35be68cd6a86c",
+      "text": "Έναν καφέ με πάγο.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_no2.mp3",
+      "slowUrl": "audio/dlg_a2_t3_no2_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 18,
+      "requestId": "KDkZEicQInstejFjEdGT"
+    },
+    "dlg_a2_t4": {
+      "hash": "ea1318da81d3b27256c9cdb9e82baefc50e515b4c78eaeebbd8486847591b509",
+      "text": "Φεύγω τώρα. Τα λέμε αύριο!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4.mp3",
+      "slowUrl": "audio/dlg_a2_t4_slow.mp3",
+      "bytes": 16553,
+      "characterCost": 26,
+      "requestId": "kiNfhHJEWS2KOl2xRqlR"
+    },
+    "dlg_a2_t4_ok": {
+      "hash": "ff0034c9439619f19ce8d3cc14190636e5111aa0c80ded5b9635cbf0ac3b9ae2",
+      "text": "Τα λέμε αύριο! Γεια σου!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_ok.mp3",
+      "slowUrl": "audio/dlg_a2_t4_ok_slow.mp3",
+      "bytes": 16971,
+      "characterCost": 24,
+      "requestId": "TwI4cmwPDhajmtXHwP1s"
+    },
+    "dlg_a2_t4_reply": {
+      "hash": "7a1d493590dec4114f02f701f135f0d85c1f24ab0d63c9d38f01ca5309145d7f",
+      "text": "Γεια!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_reply.mp3",
+      "slowUrl": "audio/dlg_a2_t4_reply_slow.mp3",
+      "bytes": 8403,
+      "characterCost": 5,
+      "requestId": "KI3gRdeoAyXLlZRiCaFI"
+    },
+    "dlg_a2_t4_no1": {
+      "hash": "9fe5085ac65630f412ba49ee206778a1bff91ba192dfdd43bc719465358d2a7a",
+      "text": "Πόσο κάνει;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_no1.mp3",
+      "slowUrl": "audio/dlg_a2_t4_no1_slow.mp3",
+      "bytes": 9448,
+      "characterCost": 0,
+      "requestId": "Evw1H2dB0bS88Lkk2NDY"
+    },
+    "dlg_a2_t4_no2": {
+      "hash": "f84d401404fa61c02c947961a654997d696116f5fabb5709cc7668b2b47c588a",
+      "text": "Έχω πρόβλημα.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_no2.mp3",
+      "slowUrl": "audio/dlg_a2_t4_no2_slow.mp3",
+      "bytes": 9866,
+      "characterCost": 13,
+      "requestId": "yqDDgjPvabJ18dbmKr3D"
+    },
+    "dlg_a3_t1": {
+      "hash": "62ee3149291f53e0fb35a35e1cd6a6405ec25400a636637c5bcff0d243885489",
+      "text": "Γεια σας, χρειάζεστε βοήθεια;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1.mp3",
+      "slowUrl": "audio/dlg_a3_t1_slow.mp3",
+      "bytes": 15717,
+      "characterCost": 29,
+      "requestId": "gWYGyPqFAjRljmkemiML"
+    },
+    "dlg_a3_t1_ok": {
+      "hash": "9dc89f222cc8815df02553ce9ad58360aa2dc348d9dd67c81faadf5d024035ef",
+      "text": "Ναι, παρακαλώ. Πού είναι ο σταθμός;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_ok.mp3",
+      "slowUrl": "audio/dlg_a3_t1_ok_slow.mp3",
+      "bytes": 18434,
+      "characterCost": 35,
+      "requestId": "7XkKKfCZxzS4oT3YprcM"
+    },
+    "dlg_a3_t1_reply": {
+      "hash": "e573f9b3bce86fd81cc98dfe85984d8e457e148311eb06dcf7d3f84f7e3c491b",
+      "text": "Πηγαίνετε ευθεία και μετά δεξιά.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_reply.mp3",
+      "slowUrl": "audio/dlg_a3_t1_reply_slow.mp3",
+      "bytes": 18016,
+      "characterCost": 32,
+      "requestId": "b2fPjfsUfE7s7a2LJuMm"
+    },
+    "dlg_a3_t1_no1": {
+      "hash": "20c993bd7b766345c059a95d05eb600ea22913e66cd17d9121088de0a86365f9",
+      "text": "Έναν καφέ για έξω, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_no1.mp3",
+      "slowUrl": "audio/dlg_a3_t1_no1_slow.mp3",
+      "bytes": 15508,
+      "characterCost": 28,
+      "requestId": "0diK7t72F0c1idZlLpMM"
+    },
+    "dlg_a3_t1_no2": {
+      "hash": "080c22e089822ca4b5cbcd4e130ed77206b63f22c0378a7f12260e3193f5ada4",
+      "text": "Καλησπέρα, τα λέμε.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_no2.mp3",
+      "slowUrl": "audio/dlg_a3_t1_no2_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 19,
+      "requestId": "f5XmhIeGFxP4sz3aZbfD"
+    },
+    "dlg_a3_t2": {
+      "hash": "1494e0f696c84be799543ccf39a3d11ab25c16a0c38ce6d5c3c1941126a364fe",
+      "text": "Πηγαίνετε ευθεία και μετά στρίψτε δεξιά δίπλα στην πλατεία.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2.mp3",
+      "slowUrl": "audio/dlg_a3_t2_slow.mp3",
+      "bytes": 27629,
+      "characterCost": 59,
+      "requestId": "6zohLRc7IE3TxbOTwEyr"
+    },
+    "dlg_a3_t2_ok": {
+      "hash": "b9099b01fd34bca1bda892ac062af26e22121f1fca7e9d5ff1803a655c8be6c1",
+      "text": "Δεν καταλαβαίνω. Πιο αργά, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_ok.mp3",
+      "slowUrl": "audio/dlg_a3_t2_ok_slow.mp3",
+      "bytes": 21359,
+      "characterCost": 0,
+      "requestId": "dq3NEGvdgiB9XLLrUg0e"
+    },
+    "dlg_a3_t2_reply": {
+      "hash": "07eb961703bb66055a756a7b0f6f1d6559a27b7755460a3036ca82a23f4d0acb",
+      "text": "Συγγνώμη. Ευθεία, και μετά δεξιά.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_reply.mp3",
+      "slowUrl": "audio/dlg_a3_t2_reply_slow.mp3",
+      "bytes": 23867,
+      "characterCost": 33,
+      "requestId": "V5GHTyfpOK116ZTph2tB"
+    },
+    "dlg_a3_t2_no1": {
+      "hash": "73b915956389e4801eed7691bcd0b787cae36e087c85ff95ac31142b76d74ffc",
+      "text": "Με μετρητά, παρακαλώ.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_no1.mp3",
+      "slowUrl": "audio/dlg_a3_t2_no1_slow.mp3",
+      "bytes": 12164,
+      "characterCost": 21,
+      "requestId": "yyaNvxto1l1j2GaxMkni"
+    },
+    "dlg_a3_t2_no2": {
+      "hash": "a25e86b77ee99a063c563cbe93324fc08b57e21f474173377bafa7ddeb722dd8",
+      "text": "Έχετε πιο μεγάλο;",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_no2.mp3",
+      "slowUrl": "audio/dlg_a3_t2_no2_slow.mp3",
+      "bytes": 11746,
+      "characterCost": 0,
+      "requestId": "ZHILX77Hk2AaxRF7RTKx"
+    },
+    "dlg_a3_t3": {
+      "hash": "322dfa72d808704e96ce4d94137a113e942961411f72f119ced2d4f77e1f2308",
+      "text": "Ευθεία, και μετά δεξιά. Είναι κοντά!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3.mp3",
+      "slowUrl": "audio/dlg_a3_t3_slow.mp3",
+      "bytes": 24285,
+      "characterCost": 36,
+      "requestId": "lEVtxac0DRgkCLceTEZY"
+    },
+    "dlg_a3_t3_ok": {
+      "hash": "65edafea48e83307ebf2f229354da47d471b5e64bdf3f3f082f28987dd1fa73d",
+      "text": "Εντάξει, ευχαριστώ πολύ!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_ok.mp3",
+      "slowUrl": "audio/dlg_a3_t3_ok_slow.mp3",
+      "bytes": 14254,
+      "characterCost": 24,
+      "requestId": "AFw2PCUtVHxC8Gboyidn"
+    },
+    "dlg_a3_t3_reply": {
+      "hash": "d432797f517d0c4de28c793481ef96c24b383b2ee8dc29a956edaab455923c1f",
+      "text": "Παρακαλώ! Καλό ταξίδι!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_reply.mp3",
+      "slowUrl": "audio/dlg_a3_t3_reply_slow.mp3",
+      "bytes": 13836,
+      "characterCost": 22,
+      "requestId": "5GlfwVqn1HtDvf8xR9Bl"
+    },
+    "dlg_a3_t3_no1": {
+      "hash": "8c33b393b3f1f91fab7b20cbf6edfdfcffb7720508e4754f14462416ea08c134",
+      "text": "Ένα λεπτό.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_no1.mp3",
+      "slowUrl": "audio/dlg_a3_t3_no1_slow.mp3",
+      "bytes": 8821,
+      "characterCost": 10,
+      "requestId": "YGUeChD9uDMhFXn32v0v"
+    },
+    "dlg_a3_t3_no2": {
+      "hash": "f9eb62b2266682b34c7f32aed329663340a9b6761087aa5bf60445ca7e79610d",
+      "text": "Θα ήθελα αυτό.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_no2.mp3",
+      "slowUrl": "audio/dlg_a3_t3_no2_slow.mp3",
+      "bytes": 10493,
+      "characterCost": 14,
+      "requestId": "b2RNkCOO16v4GIzmEBcn"
+    }
+  }
 }
