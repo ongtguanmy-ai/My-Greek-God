@@ -75,26 +75,25 @@ function collectObjectKeys(value, out = new Set()) {
   return out;
 }
 
-test('locale, tracks, and curriculum counts match Spain Spanish contract', () => {
+test('locale, tracks, and curriculum counts match Modern Greek contract', () => {
   assert.equal(LOCALE, 'el-GR');
   assert.deepEqual([...TRACKS], ['adult']);
-  assert.equal(UNITS.length, 12);
+  assert.equal(UNITS.length, 6);
   assert.equal(UNITS.filter((u) => u.track === 'adult').length, 6);
-  assert.equal(CARDS.length, 140);
+  assert.equal(CARDS.length, 74);
   assert.equal(CARDS.filter((c) => c.track === 'adult').length, 60);
   assert.equal(CARDS.filter((c) => c.track === 'shared').length, 14);
   assert.equal(PHONICS_IDS.length, 14);
-  assert.equal(DIALOGUES.length, 6);
+  assert.equal(DIALOGUES.length, 3);
 
   const noteIds = new Set(PATTERN_NOTES.map((n) => n.id));
   for (const required of [
-    'gender_o_a',
+    'gender_o_i_to',
     'verb_tiles',
-    'cognate_cion',
-    'cognate_dad',
-    'cognate_mente',
-    'cognate_al',
-    'accent_beat',
+    'tonos_stress',
+    'polite_plural',
+    'greek_questions',
+    'word_pairs_sounds',
   ]) {
     assert.equal(noteIds.has(required), true, `Missing pattern note ${required}`);
   }
@@ -141,8 +140,12 @@ test('every card has exact syllables join match and valid stress indices', () =>
 
   // Leading syllable "la" in "lata" must not be stripped by stripForSyllableCheck.
   assert.equal(stripForSyllableCheck('lata'), 'lata');
-  assert.equal(stripForSyllableCheck('la lata'), 'lata');
-  assert.equal(stripForSyllableCheck('el agua'), 'agua');
+  assert.equal(stripForSyllableCheck('ο καφές'), 'καφέσ');
+  assert.equal(stripForSyllableCheck('η πόλη'), 'πόλη');
+  assert.equal(stripForSyllableCheck('το γάλα'), 'γάλα');
+  assert.equal(stripForSyllableCheck('ένας καφές'), 'καφέσ');
+  assert.equal(stripForSyllableCheck('ένα λεπτό'), 'λεπτό');
+  assert.equal(stripForSyllableCheck('η τουαλέτα'), 'τουαλέτα');
 });
 
 test('zero duplicate IDs and valid unit/card/dialogue/pattern references', () => {
@@ -251,68 +254,49 @@ test('TOO_ALIKE guards are valid and distractor / Match boards are feasible', ()
   assert.equal(phBoard.length, 6);
 });
 
-test('el agua exception and count_1..count_10 exact integers', () => {
-  const agua = CARD_BY_ID.c4_el_agua;
-  assert.ok(agua);
-  assert.equal(agua.article, 'el');
-  assert.equal(agua.gender, 'f');
+test('Greek noun genders use ο/η/το and adult cards contain Greek script', () => {
+  assert.equal(CARD_BY_ID.a1_kafes.gender, 'm');
+  assert.equal(CARD_BY_ID.a1_kafes.article, 'ένας');
+  assert.equal(CARD_BY_ID.a1_logariasmos.gender, 'm');
+  assert.equal(CARD_BY_ID.a1_logariasmos.article, 'ο');
+  assert.equal(CARD_BY_ID.a6_polli.gender, 'f');
+  assert.equal(CARD_BY_ID.a6_polli.article, 'η');
+  assert.equal(CARD_BY_ID.a1_gala.gender, 'n');
+  assert.equal(CARD_BY_ID.a1_gala.article, 'το');
+  assert.equal(CARD_BY_ID.a6_provlima.gender, 'n');
+  assert.equal(CARD_BY_ID.a6_provlima.article, 'το');
 
-  const countCards = CARDS.filter((c) => c.countValue !== null);
-  assert.equal(countCards.length, 10);
-  const seenValues = new Set();
-  for (const card of countCards) {
-    assert.equal(Number.isInteger(card.countValue), true);
-    assert.equal(card.countValue >= 1 && card.countValue <= 10, true);
-    assert.equal(card.artId, `count_${card.countValue}`);
-    assert.equal(seenValues.has(card.countValue), false);
-    seenValues.add(card.countValue);
+  const adultCards = CARDS.filter((c) => c.track === 'adult');
+  assert.equal(adultCards.length, 60);
+  for (const card of adultCards) {
+    assert.match(card.el, /[\u0370-\u03FF]/, `Expected Greek letters in ${card.id}: ${card.el}`);
+    assert.ok(card.phonetic && card.phonetic.length > 0, `Missing phonetic guide for ${card.id}`);
+    assert.match(card.phonetic, /(?:^|[\s-])[A-Z]+(?:$|[\s-.,!?])/, `Expected CAPS stressed syllable in ${card.id}: ${card.phonetic}`);
+    assert.ok(card.en && card.en.length > 0, `Missing English translation for ${card.id}`);
   }
 });
 
-test('Castilian el-GR dialect rules: distinción, yeísmo, Peninsular vocab, zero LatAm defaults', () => {
-  assert.match(CARD_BY_ID.ph_z.phonetic.toLowerCase(), /\bth\b/);
-  assert.match(CARD_BY_ID.ph_c.phonetic.toLowerCase(), /\bth\b/);
-  assert.match(CARD_BY_ID.ph_ll.phonetic.toLowerCase(), /\by\b/);
+test('Modern Greek conventions: question mark semicolon, monosyllabic/tonos, zero Spanish defaults', () => {
+  assert.match(CARD_BY_ID.a1_poso_kanei.el, /;$/);
+  assert.match(CARD_BY_ID.a2_apo_pou_eisai.el, /;$/);
+  assert.match(CARD_BY_ID.a3_pou_einai_i_toualeta.el, /;$/);
+  assert.match(CARD_BY_ID.a4_dehaste_karta.el, /;$/);
+  assert.match(CARD_BY_ID.a5_einai_konta.el, /;$/);
 
-  for (const [id, expected] of [
-    ['c1_gracias', /th/i],
-    ['c2_azul', /th/i],
-    ['c5_cinco', /th/i],
-    ['c5_diez', /th/i],
-    ['a1_sin_azucar', /th/i],
-    ['a5_la_estacion', /th/i],
-    ['a6_la_ciudad', /th/i],
-  ]) {
-    assert.match(CARD_BY_ID[id].phonetic, expected, `Expected distinción th in ${id}`);
+  for (const card of CARDS.filter((c) => c.track === 'adult')) {
+    assert.equal(card.el.includes('?'), false, `Use Greek semicolon ; not ? in ${card.id}`);
+    assert.equal(/¿|¡/.test(card.el), false, `Spanish inverted punctuation found in ${card.id}`);
   }
 
-  const pairIds = new Set(MINIMAL_PAIRS.map((p) => p.id));
-  assert.equal(pairIds.has('mp_casa_caza'), true);
-  assert.equal(pairIds.has('mp_tasa_taza'), true);
-  assert.equal(pairIds.has('mp_siento_ciento'), true);
-
-  // Peninsular vocabulary checks.
-  assert.equal(CARD_BY_ID.c2_marron.el, 'marrón');
-  assert.equal(CARD_BY_ID.a5_todo_recto.el, 'todo recto');
-  assert.match(CARD_BY_ID.a5_tengo_una_reserva.el, /reserva/);
-  assert.match(CARD_BY_ID.a3_esta_bien.el, /Vale/);
-  assert.match(JSON.stringify(DIALOGUES), /¿Qué te pongo/);
-  assert.match(JSON.stringify(DIALOGUES), /zumo/);
-  assert.match(JSON.stringify(DIALOGUES), /necesitáis|Seguid|tengáis/);
-  assert.match(CARD_BY_ID.a6_el_telefono.noteEn, /móvil/);
-  assert.match(PATTERN_NOTES.find((n) => n.id === 'verb_tiles').summaryEn, /vosotros/);
-
-  // Primary card Spanish forms must not default to Latin American variants.
-  for (const card of CARDS) {
-    const lowerEl = card.el.toLowerCase();
-    assert.equal(/\bjugo\b/.test(lowerEl), false, `LatAm default jugo in ${card.id}`);
-    assert.equal(/\bcelular\b/.test(lowerEl), false, `LatAm default celular in ${card.id}`);
-    assert.equal(/\bcomputadora\b/.test(lowerEl), false, `LatAm default computadora in ${card.id}`);
-    assert.equal(/\breservación\b/.test(lowerEl), false, `LatAm default reservación in ${card.id}`);
-    assert.equal(/\bcarro\b/.test(lowerEl), false, `LatAm default carro in ${card.id}`);
-    assert.equal(/\btodo derecho\b/.test(lowerEl), false, `LatAm default todo derecho in ${card.id}`);
+  for (const d of DIALOGUES) {
+    assert.match(d.titleEl, /[\u0370-\u03FF]/);
+    for (const t of d.turns) {
+      assert.match(t.promptEl, /[\u0370-\u03FF]/);
+      for (const ch of t.choices) {
+        assert.match(ch.textEl, /[\u0370-\u03FF]/);
+      }
+    }
   }
-  assert.equal(/\bel coche\b/.test(JSON.stringify(MINIMAL_PAIRS)), true);
 });
 
 test('PHRASES and DIALOGUES are structurally sound', () => {

@@ -181,7 +181,7 @@ test('session constants, default shapes, zero reward bloat, and zero DOM referen
 
 test('Leitner SRS: GAP, 2-visit confirmation, miss-then-hit guard, never downgrade', () => {
   let state = defaultState('adult');
-  const id = 'a1_cafe_con_leche';
+  const id = 'a1_kafes';
   assert.equal(masteryLevel(state.cards[id]), 'new');
 
   // markHeard moves new -> heard (box 0), immutably.
@@ -440,9 +440,9 @@ test('planListenRound, planMatchRound, planBuildRound, and planDialogueRound edg
   assert.equal(planDialogueRound('dlg_missing'), null);
 
   // pickDistractors respects symmetric TOO_ALIKE pairs and avoids duplicates.
-  const distractors = pickDistractors('a1_con_hielo', ['a1_con_hielo', 'a1_caliente', 'a1_para_llevar', 'a1_para_llevar', 'a1_la_cuenta'], 2, 7);
-  assert.deepEqual(distractors.includes('a1_con_hielo'), false);
-  assert.deepEqual(distractors.includes('a1_caliente'), false);
+  const distractors = pickDistractors('a1_pagos', ['a1_pagos', 'a1_zesto', 'a1_gia_exo', 'a1_gia_exo', 'a1_logariasmos'], 2, 7);
+  assert.deepEqual(distractors.includes('a1_pagos'), false);
+  assert.deepEqual(distractors.includes('a1_zesto'), false);
   assert.equal(distractors.length, 2);
 });
 
@@ -456,8 +456,8 @@ test('readState and readPrefs defensively handle corruption and prototype pollut
     '{bad json',
     JSON.stringify({ v: 2, track: 'adult', cards: {} }),
     JSON.stringify({ v: '1', track: 'adult', cards: {} }),
-    '{"v":1,"track":"adult","cards":{"a1_caliente":{"box":2,"lastSeen":NaN}}}',
-    '{"v":1,"track":"adult","__proto__":{"polluted":true},"cards":{"constructor":{"box":5},"a1_cafe_con_leche":{"box":99},"a1_con_hielo":{"box":-1},"a1_sin_azucar":{"box":1.5},"a1_para_llevar":{"box":"3"},"a1_la_cuenta":{"box":true},"c1_hola":{"box":4},"fake_id":{"box":5},"a1_caliente":{"box":2,"wins":9,"nextDue":-5,"hits":"2","misses":null,"missed":"yes"}},"unitsCompleted":["a1","a1","c1","bogus",123],"coins":999,"streak":50}',
+    '{"v":1,"track":"adult","cards":{"a1_zesto":{"box":2,"lastSeen":NaN}}}',
+    '{"v":1,"track":"adult","__proto__":{"polluted":true},"cards":{"constructor":{"box":5},"a1_kafes":{"box":99},"a1_pagos":{"box":-1},"a1_xoris_zahari":{"box":1.5},"a1_gia_exo":{"box":"3"},"a1_logariasmos":{"box":true},"c1_hola":{"box":4},"fake_id":{"box":5},"a1_zesto":{"box":2,"wins":9,"nextDue":-5,"hits":"2","misses":null,"missed":"yes"}},"unitsCompleted":["a1","a1","c1","bogus",123],"coins":999,"streak":50}',
   ];
 
   for (const input of corruptInputs) {
@@ -475,14 +475,14 @@ test('readState and readPrefs defensively handle corruption and prototype pollut
       track: 'adult',
       cards: {
         constructor: { box: 5 },
-        a1_cafe_con_leche: { box: 99 },
-        a1_con_hielo: { box: -1 },
-        a1_sin_azucar: { box: 1.5 },
-        a1_para_llevar: { box: '3' },
-        a1_la_cuenta: { box: true },
+        a1_kafes: { box: 99 },
+        a1_pagos: { box: -1 },
+        a1_xoris_zahari: { box: 1.5 },
+        a1_gia_exo: { box: '3' },
+        a1_logariasmos: { box: true },
         c1_hola: { box: 4 },
         fake_id: { box: 5 },
-        a1_caliente: {
+        a1_zesto: {
           box: 2,
           wins: 9,
           nextDue: -5,
@@ -498,8 +498,8 @@ test('readState and readPrefs defensively handle corruption and prototype pollut
     },
     'adult'
   );
-  assert.deepEqual(Object.keys(parsed.cards), ['a1_caliente']);
-  assert.deepEqual(parsed.cards.a1_caliente, {
+  assert.deepEqual(Object.keys(parsed.cards), ['a1_zesto']);
+  assert.deepEqual(parsed.cards.a1_zesto, {
     box: 2,
     wins: 1,
     nextDue: 0,
@@ -511,7 +511,7 @@ test('readState and readPrefs defensively handle corruption and prototype pollut
   assert.deepEqual(parsed.unitsCompleted, ['a1']);
 
   const parsedJson = readState(corruptInputs[corruptInputs.length - 1], 'adult');
-  assert.deepEqual(Object.keys(parsedJson.cards), ['a1_caliente']);
+  assert.deepEqual(Object.keys(parsedJson.cards), ['a1_zesto']);
   assert.deepEqual(parsedJson.unitsCompleted, ['a1']);
 
   const badPrefs = readPrefs({
@@ -538,29 +538,29 @@ test('cross-tab safe merge writes and in-memory fallback when storage throws', (
   assert.equal(hasStorage(makeThrowingStorage()), false);
 
   let tabA = defaultState('adult');
-  tabA = recordAnswer(tabA, 'a1_cafe_con_leche', true).state;
+  tabA = recordAnswer(tabA, 'a1_kafes', true).state;
   tabA = { ...tabA, visit: 3 };
-  tabA = recordAnswer(tabA, 'a1_cafe_con_leche', true).state; // lastSeen 3, box 1, wins 1
+  tabA = recordAnswer(tabA, 'a1_kafes', true).state; // lastSeen 3, box 1, wins 1
   saveTrackState(tabA, { storage: store, now: 100 });
 
   // Tab B loaded earlier and learned a different card at visit 2.
   let tabB = defaultState('adult');
   tabB = { ...tabB, visit: 2 };
-  tabB = recordAnswer(tabB, 'a1_con_hielo', true).state;
-  tabB = recordAnswer(tabB, 'a1_cafe_con_leche', false).state; // Older visit 2 miss
+  tabB = recordAnswer(tabB, 'a1_pagos', true).state;
+  tabB = recordAnswer(tabB, 'a1_kafes', false).state; // Older visit 2 miss
   const merged = saveTrackState(tabB, { storage: store, now: 200 });
 
   assert.equal(merged.visit, 3);
-  assert.equal(merged.cards.a1_cafe_con_leche.lastSeen, 3);
-  assert.equal(merged.cards.a1_cafe_con_leche.wins, 1);
-  assert.equal(merged.cards.a1_con_hielo.box, 1);
+  assert.equal(merged.cards.a1_kafes.lastSeen, 3);
+  assert.equal(merged.cards.a1_kafes.wins, 1);
+  assert.equal(merged.cards.a1_pagos.box, 1);
 
   // Newer visit demotion in Tab B overrides older visit in storage.
   let tabBNewer = { ...tabB, visit: 5 };
-  tabBNewer = recordAnswer(tabBNewer, 'a1_cafe_con_leche', false).state;
+  tabBNewer = recordAnswer(tabBNewer, 'a1_kafes', false).state;
   const merged2 = saveTrackState(tabBNewer, { storage: store, now: 300 });
-  assert.equal(merged2.cards.a1_cafe_con_leche.lastSeen, 5);
-  assert.equal(merged2.cards.a1_cafe_con_leche.missed, true);
+  assert.equal(merged2.cards.a1_kafes.lastSeen, 5);
+  assert.equal(merged2.cards.a1_kafes.missed, true);
 
   // Explicit replace resets cleanly.
   const reset = saveTrackState(defaultState('adult'), { storage: store, replace: true, now: 400 });
@@ -569,9 +569,9 @@ test('cross-tab safe merge writes and in-memory fallback when storage throws', (
 
   // Throwing storage falls back cleanly to memory.
   const broken = makeThrowingStorage();
-  let memState = recordAnswer(defaultState('adult'), 'a1_cafe_con_leche', true).state;
+  let memState = recordAnswer(defaultState('adult'), 'a1_kafes', true).state;
   saveTrackState(memState, { storage: broken, replace: true, now: 500 });
-  assert.equal(loadTrackState('adult', broken).cards.a1_cafe_con_leche.box, 1);
+  assert.equal(loadTrackState('adult', broken).cards.a1_kafes.box, 1);
 
   const prefs = { ...defaultPrefs(), chimes: false };
   savePrefs(prefs, { storage: broken });
@@ -580,7 +580,7 @@ test('cross-tab safe merge writes and in-memory fallback when storage throws', (
 
 test('MGG1. UTF-8 backup round-trip and strict invalid payload rejection', () => {
   let adult = defaultState('adult');
-  adult = recordAnswer(adult, 'a1_cafe_con_leche', true).state;
+  adult = recordAnswer(adult, 'a1_kafes', true).state;
   adult = finishVisit(adult, 'a1');
 
   const prefs = { ...defaultPrefs(), chimes: false };
@@ -624,7 +624,7 @@ test('MGG1. UTF-8 backup round-trip and strict invalid payload rejection', () =>
     encodeJson(
       JSON.stringify({
         ...validObj,
-        adult: { ...adult, cards: { a1_cafe_con_leche: { box: 6 } } },
+        adult: { ...adult, cards: { a1_kafes: { box: 6 } } },
       })
     ),
     encodeJson(

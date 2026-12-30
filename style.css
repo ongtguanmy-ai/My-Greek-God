@@ -888,10 +888,11 @@ pre,
   color: var(--ink);
 }
 
-/* Gender cues (always paired with explicit el/la/un/una text) */
+/* Gender cues (always paired with explicit ο/η/το or ένας/μία/ένα text) */
 .article-cue,
 .gender-m,
-.gender-f {
+.gender-f,
+.gender-n {
   font-weight: 700;
 }
 
@@ -917,6 +918,15 @@ pre,
 
 .article-cue--f {
   background-color: var(--surface-rose);
+}
+
+.article-cue--n,
+.gender-n {
+  color: #265D43;
+}
+
+.article-cue--n {
+  background-color: #E6F2EC;
 }
 
 .gender-mark {

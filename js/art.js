@@ -1,6 +1,6 @@
 // My Greek God inline SVG art library & pictures/manifest.json upgrade hook.
 // Pure ES module, Node-importable. Zero external URLs, zero leading-slash paths, zero em-dashes.
-// Target dialect context: Spain Spanish (el-GR). Palette matches style.css.
+// Target language context: Modern Greek (el-GR). Palette matches style.css.
 
 const C = Object.freeze({
   crema: '#FAF3E8',
@@ -1042,14 +1042,14 @@ const ART = {
 const ART_LABELS = Object.freeze({
   logo_greek: 'Greek temple framed by laurel branches',
   unit_sound: 'Sound waves and musical note',
-  unit_a1: 'Iced Spanish latte glass',
+  unit_a1: 'Iced Greek coffee glass',
   unit_a2: 'Two speech bubbles',
   unit_a3: 'Helpful lifebuoy ring',
   unit_a4: 'Shopping bag, clock and coin',
   unit_a5: 'Travel suitcase',
   unit_a6: 'Interlocking pattern blocks',
-  scene_cafe: 'Cosy Spanish café counter',
-  scene_help_street: 'Spanish street corner with signpost',
+  scene_cafe: 'Cosy Greek café counter',
+  scene_help_street: 'Greek street corner with signpost',
   count_1: 'One dot',
   count_2: 'Two dots',
   count_3: 'Three dots',

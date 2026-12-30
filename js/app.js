@@ -74,7 +74,7 @@ function splitArticle(card) {
   }
   return { art: '', rest: card.el };
 }
-function genderClass(g) { return g === 'm' ? 'gender-m' : g === 'f' ? 'gender-f' : ''; }
+function genderClass(g) { return g === 'm' ? 'gender-m' : g === 'f' ? 'gender-f' : g === 'n' ? 'gender-n' : ''; }
 function wordHtml(card) {
   const { art: a, rest } = splitArticle(card);
   const cls = genderClass(card.gender);
