@@ -63,3 +63,48 @@ Building **My Greek God**, an adults-only Modern Greek (`el-GR`) learning PWA co
    - Multi-word phrases mark tones on every stressed word in `stress`; double-check natural rhythm on unstressed clitics.
 8. **`dlg_a1_t3` price (`Δύο ευρώ`)**: 2 euros for a takeaway coffee (reasonable in many parts of Greece, though prices vary).
 9. **Sound Lab minimal pairs (`MINIMAL_PAIRS`)**: Double-check English glosses and contrast clarity for `μπάλα/πάλα`, `ντάμα/τάμα`, `κόρη/κούρα`, and `χωρίς/χορός`. (`νόμος/νομός` and `πόλη/πολύ` are standard textbook pairs.)
+
+## Audio generation (Modern Greek, `el-GR`) — Done
+
+**What was generated**
+- 168 clips, each normal and slow (336 MP3s, about 4.9 MB), from 157 unique recordings (repeated lines share one take).
+- Format `mp3_44100_64`, loudness-normalised with ffmpeg. Slow versions are made locally with `atempo=0.75` at no credit cost.
+- Model `eleven_multilingual_v2`.
+- `adult` voice: Alexandra (`iD1CdT9HdIBnt5baHaQ0`). `barista` voice: Stavros (`3NIJOdpOh5ailCXf4Qmi`). Both were chosen from their library descriptions.
+
+**How it was generated**
+- The ElevenLabs connector was used, not `tools/generate_audio.py`'s API calls, because the API key saved for this environment is a key ID, not a key (the API rejects it).
+- The manifest uses the script's own cache hashes, so a later run of the script with the same two voices should skip unchanged lines.
+
+**Cost**
+- 2,293 characters sent for the 157 recordings (`totalCharacterCost` in the manifest).
+- Credits: 1,146.5 for those recordings plus 5 for one test clip. The account's usage counter rose by 1,140 (27,862 to 29,002 of 36,685).
+
+**Test results after adding audio**
+- `node --test tests/*.test.js`: 22 pass, 0 fail (`assets.test.js` now validates the real MP3s).
+- `python3 -m unittest tests.tools_test`: 18 tests, OK.
+- `python3 tests/e2e_greek_smoke.py`: 26 pass, 0 fail.
+
+## Pronunciation spot-check — needs a human ear
+
+**Nobody has listened to these clips.** The check was automatic speech-to-text (Whisper `medium` on every clip, then `large-v3` on the doubtful ones). It often mishears single words and letter names, so a flag means "listen to this", not "this is wrong". A pass does not prove the stress or accent is good.
+
+Minimal pairs:
+
+| Pair | Result |
+|---|---|
+| `μπάλα` / `πάλα` | **Listen first:** `μπάλα` heard as `βάλα` by both models. `πάλα` fine. |
+| `ντάμα` / `τάμα` | **Listen first:** `ντάμα` heard as `δάμα` by both; `τάμα` heard with extra sounds. |
+| `νόμος` / `νομός` | Check the stress on `νομός` (one model heard `νόμος`). |
+| `πόλη` / `πολύ` | Check the stress on `πόλη` (heard as `πολύ` by one model). |
+| `κόρη` / `κούρα` | No clear problem. |
+| `χωρίς` / `χορός` | No clear problem. |
+
+Other clips to listen to:
+- `a4_peninta` (`πενήντα`): misheard by both models.
+- `dlg_a3_t3_ok`: the first word `Εντάξει` may be clipped or unclear.
+- `dlg_a1_t3_reply`: `ή` may sound like `είμαι`.
+- `dlg_a1_t4`: the final `ς` of `καφές` may be faint.
+- Sound Lab letter and letter-pair clips (`ph_*`): many are misheard, especially `ph_mu`, `ph_nu`, `ph_sigma`, `ph_ai`, `ph_ei`, `ph_oi`, `ph_mp`, `ph_nt`, `ph_tz`. Short letter names are hard for both speech synthesis and speech-to-text.
+
+The `a1` café cards raised no flags.
