@@ -13,7 +13,7 @@ An adults-only, offline-ready Modern Greek (`el-GR`) learning web app (PWA) desi
 - **Card format**: Monotonic Modern Greek (`lang="el"`) with gender colour cues (`ο` blue, `η` rose, `το` green), syllable colours, a simple pronunciation guide with the stressed syllable in CAPS, and British English.
 - **Sound Lab (`#/sound`)**: All 24 Greek alphabet letters (`Αα`–`Ωω`) plus 9 key letter pairs (`ου, αι, ει, οι, μπ, ντ, γκ, τσ, τζ`), 6 minimal pairs, and a letter-matching game (`#/sound/match`).
 - **Practice modes**: Discover, Listen & Tap, Match Pairs, Phrase Build (8 exercises), Dialogues (3 conversations), and Pattern Notes (6 grammar notes).
-- **Audio**: Uses the device's Greek voice (`el-GR` -> `el`). `audio/manifest.json` intentionally starts with an empty clip list (`clips: {}`); no audio recordings were generated.
+- **Audio**: 168 ElevenLabs recordings in Greek, each with a slow version (`audio/`), saved for offline use once played. If a recording cannot play, the device's Greek voice (`el-GR` -> `el`) is used. The recordings have not yet been checked by ear; see PROGRESS.md.
 - **Typography**: Self-hosted **Noto Sans** (OFL) with `latin`, `latin-ext`, and `greek` subsets (weights 400 and 700). Andika was replaced because it lacks Greek glyphs.
 - **Offline & isolation**: Service worker (`sw.js`) caches under `my-greek-god-<version>` and only cleans up its own stale caches. Storage keys are `mgg1-adult` and `mgg1-prefs`; backups use prefix `MGG1.`. Subpath `/My-Greek-God/` is supported.
 
@@ -21,7 +21,7 @@ An adults-only, offline-ready Modern Greek (`el-GR`) learning web app (PWA) desi
 ```bash
 python3 tools/build.py                   # Rebuild sw.js
 node --test tests/*.test.js              # JS unit tests (22/22 pass)
-python3 -m unittest tests.tools_test     # Python tool tests (17 run, 1 live-API skipped)
+python3 -m unittest tests.tools_test     # Python tool tests (18/18 pass)
 python3 tests/e2e_greek_smoke.py         # Playwright E2E at / and /My-Greek-God/ (26/26 pass)
 ```
 
