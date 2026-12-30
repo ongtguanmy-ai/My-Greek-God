@@ -9,7 +9,7 @@ Building **My Greek God**, an adults-only Modern Greek (`el-GR`) learning PWA co
 - [x] **Stage 2: Content** (`d92abbb`)
 - [x] **Stage 3: Sound Lab** (`8918ca9`)
 - [x] **Stage 4: Tests** (committed & pushed)
-- [ ] **Stage 5: Documents** (update `README.md`, `PROJECT.md`, `docs/PLAN.md`, `docs/LEARNINGS.md`, `TEST_INFRA.md`, `TEST_READY.md`, final `PROGRESS.md`)
+- [x] **Stage 5: Documents** (done — `af60dec`)
 
 ## Stage 1: Copy and clean-up — Done (`8c9e365`)
 - Copied latest `main` of `spanish-latte` (excluding `.git` and `audio/*.mp3`).
