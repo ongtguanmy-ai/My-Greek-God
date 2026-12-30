@@ -1,29 +1,17 @@
-# Spanish Latte: browser test suite
+# Test Readiness — My Greek God
 
-**203** Python Playwright tests in 4 tiers (84 / 84 / 25 / 10) run against the finished app at phone and desktop size, online and offline.
+## Latest Real Results
+- **`python3 tools/build.py`**: `Built sw.js: version=5a4e800a77a8 precache=25 files`
+- **`node --test tests/*.test.js`**: **22 tests, 22 pass, 0 fail**
+  - `tests/assets.test.js`: 4/4 pass
+  - `tests/session.test.js`: 9/9 pass
+  - `tests/words.test.js`: 9/9 pass
+- **`python3 -m unittest tests.tools_test`**: **17 tests run, OK (1 skipped — live API integration test)**
+- **`python3 tests/e2e_greek_smoke.py`**: **26 tests, 26 pass, 0 fail**
+  - 13/13 pass at `/`
+  - 13/13 pass at `/My-Greek-God/`
+  - Confirmed `Noto Sans:400` and `Noto Sans:700` loaded, `390x844` single-screen layout with zero overflow, `spanish-latte-keep-me` foreign cache preserved on SW activate, `my-greek-god-stale-old` deleted, offline reload succeeded, zero console/page errors.
 
-## Results
-
-| Address | Result |
-|---|---|
-| `/` | 203 of 203 passed |
-| `/spanish-latte/` (as on GitHub Pages) | 203 of 203 passed |
-
-## Running it
-
-Needs Python Playwright and Chromium (`pip install playwright`, then `playwright install chromium`).
-
-```bash
-python3 tests/e2e/run_e2e.py
-python3 tests/e2e/run_e2e.py --subpath /spanish-latte/
-python3 tests/e2e/run_e2e.py --tier 3
-python3 tests/e2e/run_e2e.py --test "T1-F12-*" --verbose
-python3 tests/e2e/run_e2e.py --list
-```
-
-## Good to know
-
-- The app plays recorded clips first and the browser voice only as a fallback. Most tests are served an empty clip list, so they check the fallback through `window.__speechLog`.
-- To test the real recordings, open the page with `env.open_page(recorded_audio=True)`. See `T3-21` and `T3-22`.
-- `goto_route` waits for the `data-route` stamp that both pages set once they have finished drawing.
-- Downloads cancelled by a page change (`ERR_ABORTED`) are ignored. Missing files still fail a test.
+## Known Gaps
+- The inherited 203-test Spanish Latte Playwright suite in `tests/e2e/tier*.py` has not yet been ported case-by-case to Greek/adults-only.
+- No audio recordings are bundled (`audio/manifest.json` has `clips: {}`); playback relies on the device's `el-GR` / `el` browser voice.
