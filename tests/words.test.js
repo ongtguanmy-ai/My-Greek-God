@@ -80,10 +80,10 @@ test('locale, tracks, and curriculum counts match Modern Greek contract', () => 
   assert.deepEqual([...TRACKS], ['adult']);
   assert.equal(UNITS.length, 6);
   assert.equal(UNITS.filter((u) => u.track === 'adult').length, 6);
-  assert.equal(CARDS.length, 74);
-  assert.equal(CARDS.filter((c) => c.track === 'adult').length, 60);
-  assert.equal(CARDS.filter((c) => c.track === 'shared').length, 14);
-  assert.equal(PHONICS_IDS.length, 14);
+  assert.equal(CARDS.length, 93);
+  assert.equal(CARDS.filter((c) => c.track === 'adult').length, 93);
+  assert.equal(CARDS.filter((c) => c.unitId === 'sound').length, 33);
+  assert.equal(PHONICS_IDS.length, 33);
   assert.equal(DIALOGUES.length, 3);
 
   const noteIds = new Set(PATTERN_NOTES.map((n) => n.id));
@@ -184,8 +184,8 @@ test('zero duplicate IDs and valid unit/card/dialogue/pattern references', () =>
   }
 
   for (const card of CARDS) {
-    if (card.track === 'shared') {
-      assert.equal(card.unitId, 'sound', card.id);
+    if (card.unitId === 'sound') {
+      assert.equal(card.track, 'adult', card.id);
       assert.equal(PHONICS_IDS.includes(card.id), true, card.id);
     } else {
       assert.equal(unitIds.has(card.unitId), true, card.id);
@@ -266,13 +266,24 @@ test('Greek noun genders use ο/η/το and adult cards contain Greek script', (
   assert.equal(CARD_BY_ID.a6_provlima.gender, 'n');
   assert.equal(CARD_BY_ID.a6_provlima.article, 'το');
 
-  const adultCards = CARDS.filter((c) => c.track === 'adult');
+  const adultCards = CARDS.filter((c) => c.track === 'adult' && c.unitId !== 'sound');
   assert.equal(adultCards.length, 60);
   for (const card of adultCards) {
     assert.match(card.el, /[\u0370-\u03FF]/, `Expected Greek letters in ${card.id}: ${card.el}`);
     assert.ok(card.phonetic && card.phonetic.length > 0, `Missing phonetic guide for ${card.id}`);
     assert.match(card.phonetic, /(?:^|[\s-])[A-Z]+(?:$|[\s-.,!?])/, `Expected CAPS stressed syllable in ${card.id}: ${card.phonetic}`);
     assert.ok(card.en && card.en.length > 0, `Missing English translation for ${card.id}`);
+  }
+
+  const phCards = PHONICS_IDS.map((id) => CARD_BY_ID[id]);
+  assert.equal(phCards.filter((c) => c.group === 'vowel' || c.group === 'consonant').length, 24);
+  const pairTexts = new Set(phCards.filter((c) => c.group === 'pair').map((c) => c.el));
+  for (const req of ['ου', 'αι', 'ει', 'οι', 'μπ', 'ντ', 'γκ', 'τσ', 'τζ']) {
+    assert.equal(pairTexts.has(req), true, `Missing required Greek letter pair ${req}`);
+  }
+  for (const mp of MINIMAL_PAIRS) {
+    assert.match(mp.a, /[\u0370-\u03FF]/);
+    assert.match(mp.b, /[\u0370-\u03FF]/);
   }
 });
 

@@ -984,59 +984,46 @@ const ART = {
     `<path d="M84 26L94 24L92 34Z" fill="${C.sage}" stroke="${C.ink}" stroke-width="2"/>`,
   ].join(''),
 
-  ph_a: () => phBadge('A', C.terraSoft, C.cinnamon,
-    `<path d="M78 36Q96 58 78 78Q92 70 94 57Q92 44 78 36Z" fill="${C.cinnamon}" opacity="0.25"/><path d="M78 46Q90 58 78 70" fill="none" stroke="${C.cinnamon}" stroke-width="3"/>`,
-    `<ellipse cx="86" cy="58" rx="11" ry="15" fill="${C.rose}" stroke="${C.ink}" stroke-width="2.6"/><ellipse cx="86" cy="60" rx="6.5" ry="9.5" fill="${C.espresso}"/>`),
-
-  ph_e: () => phBadge('E', C.cobaltSoft, C.cobalt,
-    `<path d="M74 82Q86 70 98 82" fill="none" stroke="${C.cobalt}" stroke-width="3"/>`,
-    `<ellipse cx="86" cy="58" rx="14" ry="8.5" fill="${C.rose}" stroke="${C.ink}" stroke-width="2.6"/><line x1="75" y1="58" x2="97" y2="58" stroke="${C.cream}" stroke-width="3"/>`),
-
-  ph_i: () => phBadge('I', C.sageSoft, C.sage,
-    spark(86, 30, 5.5, C.sun),
-    `<path d="M73 56Q86 68 99 56Q86 48 73 56Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="2.6"/><line x1="76" y1="57" x2="96" y2="57" stroke="${C.sage}" stroke-width="2.5"/>`),
-
-  ph_o: () => phBadge('O', C.caramelSoft, C.caramelDark,
-    `<circle cx="86" cy="84" r="7" fill="${C.sun}" stroke="${C.ink}" stroke-width="2"/>`,
-    `<circle cx="86" cy="56" r="11.5" fill="${C.rose}" stroke="${C.ink}" stroke-width="2.6"/><circle cx="86" cy="56" r="6" fill="${C.espresso}"/>`),
-
-  ph_u: () => phBadge('U', C.plumSoft, C.plum,
-    `<path d="M84 78A9 9 0 1 0 92 92A7 7 0 1 1 84 78Z" fill="${C.sun}" stroke="${C.ink}" stroke-width="2"/>`,
-    `<circle cx="86" cy="56" r="8" fill="${C.rose}" stroke="${C.ink}" stroke-width="2.6"/><circle cx="86" cy="56" r="3.4" fill="${C.espresso}"/>`),
-
-  ph_enie: () => phBadge('Ñ', C.terraSoft, C.cinnamon,
-    `<path d="M74 36Q82 23 89 36T101 36" fill="none" stroke="${C.cinnamon}" stroke-width="4.2"/><circle cx="86" cy="64" r="11.5" fill="${C.skin1}" stroke="${C.ink}" stroke-width="2.4"/>` + eyeDot(82, 62, 1.8) + eyeDot(90, 62, 1.8) + `<path d="M82 68Q86 72 90 68" fill="none" stroke="${C.ink}" stroke-width="2"/>`),
-
-  ph_ll: () => phBadge('LL', C.cobaltSoft, C.cobalt,
-    `<path d="M74 48Q74 34 88 34Q102 34 102 48Z" fill="${C.cobalt}" stroke="${C.ink}" stroke-width="2.5"/><path d="M88 48V74Q88 80 82 80" fill="none" stroke="${C.ink}" stroke-width="2.8"/><path d="M76 58L74 64M98 58L96 64" stroke="${C.cobaltLight}" stroke-width="2.8"/>`),
-
-  ph_rr: () => phBadge('RR', C.caramelSoft, C.cinnamon,
-    `<path d="M72 44Q77 32 82 44T92 44T102 44" fill="none" stroke="${C.cinnamon}" stroke-width="3.6"/><path d="M72 58Q77 46 82 58T92 58T102 58" fill="none" stroke="${C.caramelDark}" stroke-width="3.6"/><path d="M76 74Q88 88 100 74" fill="none" stroke="${C.ink}" stroke-width="2.6"/>`),
-
-  ph_j: () => phBadge('J', C.roseSoft, C.rose,
-    `<path d="M74 44H94Q102 44 98 34" fill="none" stroke="${C.cinnamon}" stroke-width="3.4"/><path d="M74 58H98Q106 58 102 68" fill="none" stroke="${C.rose}" stroke-width="3.4"/><circle cx="88" cy="80" r="8" fill="${C.red}" stroke="${C.ink}" stroke-width="2.2"/>`),
-
-  ph_h: () => [
-    halo(C.latte, 48, 46, 60, 62),
-    `<rect x="18" y="20" width="52" height="52" rx="16" fill="${C.cream}" stroke="${C.inkSoft}" stroke-width="2.8" stroke-dasharray="6 5"/>`,
-    `<text x="44" y="57" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="33" fill="${C.inkSoft}" opacity="0.45">H</text>`,
-    `<path d="M78 46Q78 30 92 34Q102 36 98 54L92 70H80Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="2.4"/>`,
-    `<path d="M82 60Q88 64 94 60" fill="none" stroke="${C.inkSoft}" stroke-width="2"/>`,
-    `<line x1="86" y1="42" x2="86" y2="54" stroke="${C.cobalt}" stroke-width="3"/>`,
-    `<circle cx="86" cy="82" r="8" fill="${C.roseLight}" stroke="${C.ink}" stroke-width="2.2"/>`,
-  ].join(''),
-
-  ph_c: () => phBadge('C', C.cobaltSoft, C.ink,
-    `<path d="M74 36L96 36Q102 36 102 44L98 50H74Z" fill="${C.cinnamon}" stroke="${C.ink}" stroke-width="2.2"/><text x="88" y="47" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="11" fill="${C.cream}">k</text><path d="M74 62L96 62Q102 62 102 70L98 76H74Z" fill="${C.cobalt}" stroke="${C.ink}" stroke-width="2.2"/><text x="88" y="73" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="11" fill="${C.cream}">th</text>`),
-
-  ph_g: () => phBadge('G', C.sageSoft, C.sage,
-    `<circle cx="84" cy="36" r="5" fill="${C.cobalt}" stroke="${C.ink}" stroke-width="2"/><circle cx="96" cy="36" r="5" fill="${C.cobalt}" stroke="${C.ink}" stroke-width="2"/><text x="90" y="64" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="26" fill="${C.sage}">ü</text><path d="M74 78Q86 88 98 78" fill="none" stroke="${C.sage}" stroke-width="3"/>`),
-
-  ph_qu: () => phBadge('QU', C.caramelSoft, C.caramelDark,
-    `<path d="M74 78L94 60L104 72V84Z" fill="${C.sun}" stroke="${C.ink}" stroke-width="2.4"/><circle cx="92" cy="76" r="2.5" fill="${C.caramel}"/><text x="88" y="46" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="15" fill="${C.ink}">= k</text>`),
-
-  ph_z: () => phBadge('Z', C.terraSoft, C.cinnamon,
-    `<path d="M76 34Q92 32 96 48Q82 52 76 34Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="2.2"/><path d="M78 36L92 46" stroke="${C.cobalt}" stroke-width="1.8"/><rect x="78" y="60" width="18" height="24" rx="4" fill="${C.orange}" stroke="${C.ink}" stroke-width="2.4"/><rect x="81" y="63" width="12" height="5" fill="${C.cream}" opacity="0.55"/><text x="87" y="57" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="10" fill="${C.cinnamon}">th</text>`),
+  ...Object.fromEntries([
+    ['ph_alpha', 'Αα', 'vowel', 'ah'],
+    ['ph_beta', 'Ββ', 'consonant', 'v'],
+    ['ph_gamma', 'Γγ', 'consonant', 'gh/y'],
+    ['ph_delta', 'Δδ', 'consonant', 'th'],
+    ['ph_epsilon', 'Εε', 'vowel', 'eh'],
+    ['ph_zeta', 'Ζζ', 'consonant', 'z'],
+    ['ph_eta', 'Ηη', 'vowel', 'ee'],
+    ['ph_theta', 'Θθ', 'consonant', 'th'],
+    ['ph_iota', 'Ιι', 'vowel', 'ee'],
+    ['ph_kappa', 'Κκ', 'consonant', 'k'],
+    ['ph_lambda', 'Λλ', 'consonant', 'l'],
+    ['ph_mu', 'Μμ', 'consonant', 'm'],
+    ['ph_nu', 'Νν', 'consonant', 'n'],
+    ['ph_xi', 'Ξξ', 'consonant', 'ks'],
+    ['ph_omicron', 'Οο', 'vowel', 'o'],
+    ['ph_pi', 'Ππ', 'consonant', 'p'],
+    ['ph_rho', 'Ρρ', 'consonant', 'r'],
+    ['ph_sigma', 'Σσ', 'consonant', 's'],
+    ['ph_tau', 'Ττ', 'consonant', 't'],
+    ['ph_upsilon', 'Υυ', 'vowel', 'ee'],
+    ['ph_phi', 'Φφ', 'consonant', 'f'],
+    ['ph_chi', 'Χχ', 'consonant', 'kh'],
+    ['ph_psi', 'Ψψ', 'consonant', 'ps'],
+    ['ph_omega', 'Ωω', 'vowel', 'o'],
+    ['ph_ou', 'ου', 'pair', 'oo'],
+    ['ph_ai', 'αι', 'pair', 'eh'],
+    ['ph_ei', 'ει', 'pair', 'ee'],
+    ['ph_oi', 'οι', 'pair', 'ee'],
+    ['ph_mp', 'μπ', 'pair', 'b'],
+    ['ph_nt', 'ντ', 'pair', 'd'],
+    ['ph_gk', 'γκ', 'pair', 'g'],
+    ['ph_ts', 'τσ', 'pair', 'ts'],
+    ['ph_tz', 'τζ', 'pair', 'dz'],
+  ].map(([id, glyph, grp, hint]) => {
+    const bg = grp === 'vowel' ? C.cobaltSoft : grp === 'pair' ? C.terraSoft : C.sageSoft;
+    const fg = grp === 'vowel' ? C.cobalt : grp === 'pair' ? C.cinnamon : C.sage;
+    const sub = `<text x="88" y="54" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="14" fill="${fg}">${hint}</text>`;
+    return [id, () => phBadge(glyph, bg, fg, sub)];
+  })),
 };
 
 const ART_LABELS = Object.freeze({
