@@ -8,7 +8,7 @@ const C = Object.freeze({
   latte: '#F3EADC',
   latteMid: '#E9DCC8',
   latteDark: '#C9AD8D',
-  ink: '#2B1B12',
+  ink: '#16213A',
   inkSoft: '#634B3E',
   cinnamon: '#B84724',
   cinnamonDeep: '#9B3A1B',
@@ -212,12 +212,12 @@ function personBust({ skin = C.skin1, shirt = C.cobalt, hair = C.espresso, hairB
 
 const ART = {
   logo_greek: () => [
-    halo(C.cobaltSoft, 48, 48, 60, 62),
+    halo(C.caramelSoft, 48, 48, 60, 62),
     gShadow(60, 100, 38, 5),
     // Laurel branches
     `<path d="M24 92C12 76 14 54 28 40" fill="none" stroke="${C.ink}" stroke-width="3.2"/>`,
     `<path d="M96 92C108 76 106 54 92 40" fill="none" stroke="${C.ink}" stroke-width="3.2"/>`,
-    `<g fill="${C.sage}" stroke="${C.ink}" stroke-width="2">` +
+    `<g fill="${C.caramel}" stroke="${C.ink}" stroke-width="2">` +
       '<ellipse cx="14" cy="76" rx="4.5" ry="8" transform="rotate(-28 14 76)"/><ellipse cx="15" cy="62" rx="4.5" ry="8" transform="rotate(-10 15 62)"/><ellipse cx="22" cy="49" rx="4.5" ry="8" transform="rotate(18 22 49)"/>' +
       '<ellipse cx="106" cy="76" rx="4.5" ry="8" transform="rotate(28 106 76)"/><ellipse cx="105" cy="62" rx="4.5" ry="8" transform="rotate(10 105 62)"/><ellipse cx="98" cy="49" rx="4.5" ry="8" transform="rotate(-18 98 49)"/></g>',
     // Temple: steps, columns, entablature, pediment
@@ -226,7 +226,7 @@ const ART = {
     `<g fill="${C.cream}" stroke="${C.ink}" stroke-width="3"><rect x="38" y="52" width="9" height="27"/><rect x="55.5" y="52" width="9" height="27"/><rect x="73" y="52" width="9" height="27"/></g>`,
     `<path d="M40 56V77M57.5 56V77M75 56V77" stroke="${C.cobaltSoft}" stroke-width="2"/>`,
     `<rect x="32" y="44" width="56" height="8" rx="2" fill="${C.caramel}" stroke="${C.ink}" stroke-width="3"/>`,
-    `<path d="M30 44L60 22L90 44Z" fill="${C.cobalt}" stroke="${C.ink}" stroke-width="3.2"/>`,
+    `<path d="M30 44L60 22L90 44Z" fill="${C.caramel}" stroke="${C.ink}" stroke-width="3.2"/>`,
     `<circle cx="60" cy="38" r="4" fill="${C.sun}" stroke="${C.ink}" stroke-width="2"/>`,
   ].join(''),
 

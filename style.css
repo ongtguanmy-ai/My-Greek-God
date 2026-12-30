@@ -1,5 +1,5 @@
 /* My Greek God Design System
- * Warm daylight crema palette with calm editorial borders. Adults only.
+ * White marble and gold leaf by day, deep Aegean blue and gold by night. Adults only.
  * Zero leading slashes so GitHub Pages subpaths (/My-Greek-God/) resolve cleanly.
  */
 
@@ -62,48 +62,69 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "GFS Didot";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/gfs-didot-greek-400-normal.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+
+@font-face {
+  font-family: "GFS Didot";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/gfs-didot-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg-crema: #faf3e8;
-  --bg-adult: #f7f1e7;
-  --bg: var(--bg-crema);
+  /* Surfaces: Pentelic marble, not cream */
+  --bg-marble: #f6f6f3;
+  --bg-adult: var(--bg-marble);
+  --bg: var(--bg-marble);
   --surface-card: #ffffff;
-  --surface-soft: #f3eadc;
-  --surface-cobalt: #eaf3f9;
-  --surface-rose: #fbecef;
-  --surface-sage: #ebf4ee;
-  --surface-cinnamon: #f9ebe5;
-  --surface-caramel: #fbf2e1;
-  --surface-plum: #f4eef6;
+  --surface-soft: #efede6;
+  --surface-cobalt: #e8eef8;
+  --surface-rose: #f9eaee;
+  --surface-sage: #e9f2ec;
+  --surface-cinnamon: #f8f0d8;
+  --surface-caramel: #f8f0d8;
+  --surface-plum: #f1ecf6;
+  --niche: #f3f1ea; /* behind illustrations, light in both views */
 
   /* Ink */
-  --ink: #2b1b12;
-  --ink-muted: #634b3e;
+  --ink: #16213a;
+  --ink-muted: #4a536b;
+  --on-fill: #ffffff; /* text on a solid colour fill */
+  --on-gold: #16213a;
 
-  /* Semantic accents (text inks AA >= 4.5:1 on all light surfaces and #FFFFFF;
-   * --cinnamon is 4.44:1 on --surface-soft, so use it for fills/borders only and
-   * use --cinnamon-deep at 5.84:1 min for text).
+  /* Accents. The "cinnamon" and "caramel" names are inherited; both are gold here.
+   * --gold / --cinnamon are fills (pair with --on-gold); the -deep and -ink golds are text.
    */
-  --cinnamon: #b84724;
-  --cinnamon-deep: #9b3a1b;
-  --cobalt: #1f5e8c;
-  --cobalt-deep: #184b70;
-  --rose: #a83b4a;
-  --rose-deep: #892e3b;
-  --sage: #2f6b48;
-  --sage-deep: #245438;
-  --caramel-fill: #b87a14; /* Non-text UI accents or paired with --ink (#2B1B12, 4.60:1) ONLY */
-  --caramel-ink: #8a5808;  /* AA text on all light surfaces and solid fill with #FFFFFF (6.03:1) */
-  --caramel-deep: #7d4d04;
-  --plum-ink: #6e4178;
+  --gold: #c9a227;
+  --cinnamon: var(--gold);
+  --cinnamon-deep: #735500;
+  --cobalt: #234f8f;
+  --cobalt-deep: #1b3f75;
+  --rose: #a2354e;
+  --rose-deep: #84293f;
+  --sage: #2c6a4c;
+  --sage-deep: #21523a;
+  --caramel-fill: #c9a227;
+  --caramel-ink: #735500;
+  --caramel-deep: #5c4300;
+  --plum-ink: #654284;
 
   /* Borders, tracks, and tactile lip shadows */
-  --divider-soft: #e4d7c5; /* Decorative rules only */
-  --track-bg: #e6dac8;     /* Unfilled progress bar track */
-  --border-ui: #8f7868;    /* >= 3.48:1 on --surface-soft, >= 3.01:1 on --track-bg (WCAG 1.4.11) */
-  --border-adult: #8a7160; /* 4.05:1 on #F7F1E7, 4.55:1 on #FFFFFF (WCAG 1.4.11) */
+  --divider-soft: #e6dcb8;
+  --track-bg: #e8e4d6;
+  --border-ui: #8a7738;
+  --border-adult: #9a822f;
   --border-card: var(--ink);
   --border-width: 2px;
   --border-width-strong: 2.5px;
@@ -113,15 +134,16 @@
   --focus-ring: var(--cobalt);
 
   /* Syllable palette (6 AA-passing inks, cycled by index) */
-  --syl-0: #a43d1d;
-  --syl-1: #1f5e8c;
-  --syl-2: #2f6b48;
-  --syl-3: #a83b4a;
-  --syl-4: #8a5808;
-  --syl-5: #6e4178;
+  --syl-0: #735500;
+  --syl-1: #234f8f;
+  --syl-2: #2c6a4c;
+  --syl-3: #a2354e;
+  --syl-4: #654284;
+  --syl-5: #0b6673;
 
   /* Typography: 1 webfont family + 3 body steps (plus exempt brand wordmark & stage display) */
   --font-sans: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "GFS Didot", "Noto Serif", Georgia, serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-brand: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
@@ -168,8 +190,8 @@
   --border-width-strong: 2px;
   --radius-md: 0.875rem;
   --radius-lg: 1.125rem;
-  --shadow-lip: 0 2px 0 0 rgba(43, 27, 18, 0.22);
-  --shadow-lip-sm: 0 1px 0 0 rgba(43, 27, 18, 0.16);
+  --shadow-lip: 0 2px 0 0 var(--divider-soft);
+  --shadow-lip-sm: 0 1px 0 0 var(--divider-soft);
   --shadow-lip-active: 0 0 0 0 transparent;
 }
 
@@ -209,8 +231,8 @@ body.page-check {
   --border-card: var(--border-adult);
   --border-width: 1.5px;
   --border-width-strong: 2px;
-  --shadow-lip: 0 2px 0 0 rgba(43, 27, 18, 0.18);
-  --shadow-lip-sm: 0 1px 0 0 rgba(43, 27, 18, 0.14);
+  --shadow-lip: 0 2px 0 0 var(--divider-soft);
+  --shadow-lip-sm: 0 1px 0 0 var(--divider-soft);
   -webkit-user-select: text;
   user-select: text;
   touch-action: auto;
@@ -312,7 +334,7 @@ pre,
   min-block-size: var(--target-min);
   padding: var(--space-2) var(--space-4);
   background-color: var(--ink);
-  color: #ffffff;
+  color: var(--on-fill);
   font-weight: 700;
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -536,45 +558,45 @@ pre,
 .btn-primary {
   background-color: var(--cinnamon);
   border-color: var(--cinnamon-deep);
-  color: #ffffff;
+  color: var(--on-gold);
 }
 
 .btn-primary:hover {
   background-color: var(--cinnamon-deep);
-  color: #ffffff;
+  color: var(--on-gold);
 }
 
 .btn-sage {
   background-color: var(--sage);
   border-color: var(--sage-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-sage:hover {
   background-color: var(--sage-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-cobalt {
   background-color: var(--cobalt);
   border-color: var(--cobalt-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-cobalt:hover {
   background-color: var(--cobalt-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-caramel {
   background-color: var(--caramel-ink);
   border-color: var(--caramel-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-caramel:hover {
   background-color: var(--caramel-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-danger {
@@ -587,7 +609,7 @@ pre,
 .btn-danger[data-sure="true"] {
   background-color: var(--rose);
   border-color: var(--rose-deep);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 .btn-quiet {
@@ -605,7 +627,7 @@ pre,
 .btn-toggle[aria-pressed="true"] {
   background-color: var(--ink);
   border-color: var(--ink);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 /* Connected segmented group */
@@ -644,7 +666,7 @@ pre,
 .seg-item[aria-pressed="true"],
 .seg-item[aria-current="page"] {
   background-color: var(--ink);
-  color: #ffffff;
+  color: var(--on-fill);
 }
 
 /* Page headings (landing and check page) */
@@ -827,7 +849,7 @@ pre,
 .mode-tab[aria-current="page"],
 .mode-tab[aria-pressed="true"] {
   background-color: var(--cinnamon);
-  color: #ffffff;
+  color: var(--on-gold);
 }
 
 /* Flashcard / Discover stage */
@@ -922,11 +944,11 @@ pre,
 
 .article-cue--n,
 .gender-n {
-  color: #265D43;
+  color: var(--sage-deep);
 }
 
 .article-cue--n {
-  background-color: #E6F2EC;
+  background-color: var(--surface-sage);
 }
 
 .gender-mark {
@@ -2330,4 +2352,94 @@ h2[tabindex="-1"]:focus { outline: none; }
   max-inline-size: 6.5rem;
   block-size: auto;
   margin-inline: auto;
+}
+
+/* Night view: Aegean night, gold and ivory */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-marble: #0b1430;
+  --surface-card: #142148;
+  --surface-soft: #1c2b57;
+  --surface-cobalt: #1b2f60;
+  --surface-rose: #3a2244;
+  --surface-sage: #15374a;
+  --surface-cinnamon: #2f2c3a;
+  --surface-caramel: #2f2c3a;
+  --surface-plum: #2a2556;
+  --niche: #ece8dc;
+  --ink: #f4f1e6;
+  --ink-muted: #bcc3da;
+  --on-fill: #0b1430;
+  --on-gold: #0b1430;
+  --gold: #e3c067;
+  --cinnamon-deep: #efd07c;
+  --cobalt: #9cc0f4;
+  --cobalt-deep: #bcd5fa;
+  --rose: #f2a3b6;
+  --rose-deep: #f8c0cd;
+  --sage: #8fd0ac;
+  --sage-deep: #b2e2c6;
+  --caramel-fill: #e3c067;
+  --caramel-ink: #e9c973;
+  --caramel-deep: #f3dc9c;
+  --plum-ink: #cdb0ee;
+  --divider-soft: #3b4368;
+  --track-bg: #27355f;
+  --border-ui: #9a8a55;
+  --border-adult: #8f7c3e;
+  --syl-0: #efd07c;
+  --syl-1: #9cc0f4;
+  --syl-2: #8fd0ac;
+  --syl-3: #f2a3b6;
+  --syl-4: #cdb0ee;
+  --syl-5: #7fd6e0;
+}
+
+/* Inscriptions: headings and the Greek word on a card, in a Greek Didot */
+h1,
+h2,
+.brand-title,
+.unit-title,
+.flashcard .word-el,
+p.word-el,
+.unit-el {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.brand-title { font-size: calc(var(--text-brand) * 1.2); }
+.unit-title { font-size: calc(var(--text-heading) * 1.15); }
+.unit-el { font-size: 1.125rem; }
+p.word-el .syl--stressed { text-underline-offset: 0.2em; }
+
+/* Gold Greek-key frieze under the header */
+.site-header { border-block-end: 0; }
+.site-header::after {
+  content: "";
+  display: block;
+  block-size: 12px;
+  background-color: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 11H13V1H3V8H9V5H6' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M13 11H16' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 16px 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 11H13V1H3V8H9V5H6' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M13 11H16' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 16px 12px;
+}
+
+/* Temple niches: arched frames around illustrations */
+.unit-art,
+.flashcard-art,
+.art-wrap {
+  background-color: var(--niche);
+}
+
+.unit-art,
+.flashcard-art {
+  border: 1.5px solid var(--gold);
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+}
+
+.unit-art { padding: var(--space-3) var(--space-2) var(--space-1); inline-size: 5rem; }
+
+.theme-toggle {
+  background: none;
+  border-color: var(--border-ui);
+  cursor: pointer;
 }

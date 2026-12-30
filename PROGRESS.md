@@ -112,3 +112,10 @@ Other clips to listen to:
 - Sound Lab letter and letter-pair clips (`ph_*`): many are misheard, especially `ph_mu`, `ph_nu`, `ph_sigma`, `ph_ai`, `ph_ei`, `ph_oi`, `ph_mp`, `ph_nt`, `ph_tz`. Short letter names are hard for both speech synthesis and speech-to-text.
 
 The `a1` café cards raised no flags.
+
+## White and gold redesign with day and night views — Done
+- Colours: marble white, navy ink and gold by day; Aegean blue, ivory and gold by night (`style.css` tokens).
+- Sun/moon button on the home and Progress screens (`js/theme.js`). Follows the device setting until chosen, then remembers it (`mgg1-theme`).
+- Gold Greek-key band under the header, arched picture frames, GFS Didot (OFL) for headings and Greek card words.
+- New app icons in gold.
+- Tests after the change: Node 22/22, Python 18/18, Greek end-to-end 26/26.

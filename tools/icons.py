@@ -2,7 +2,7 @@
 """Render My Greek God PWA app icons from js/art.js (logo_greek) using Playwright Chromium.
 
 Outputs:
-  icons/icon-180.png           (180x180, Apple touch icon, full crema #FAF3E8 backdrop)
+  icons/icon-180.png           (180x180, Apple touch icon, full marble #F7F7F4 backdrop)
   icons/icon-192.png           (192x192, standard PWA icon)
   icons/icon-512.png           (512x512, standard PWA icon)
   icons/icon-maskable-512.png  (512x512, maskable icon with safe-zone padding)
@@ -20,8 +20,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS_DIR = ROOT / "icons"
-CREMA = "#FAF3E8"
-CINNAMON = "#B84724"
+MARBLE = "#F7F7F4"
+GOLD = "#C9A227"
 
 ICON_SPECS = [
     {"filename": "icon-180.png", "size": 180, "padding_pct": 6.0, "framed": False},
@@ -55,7 +55,7 @@ def build_icon_html(svg: str, size: int, padding_pct: float, framed: bool) -> st
     border_width = max(2, round(size * 0.025))
     radius = round(size * 0.20)
     frame_css = (
-        f"box-shadow: inset 0 0 0 {border_width}px {CINNAMON}; border-radius: {radius}px;"
+        f"box-shadow: inset 0 0 0 {border_width}px {GOLD}; border-radius: {radius}px;"
         if framed
         else ""
     )
@@ -65,9 +65,9 @@ def build_icon_html(svg: str, size: int, padding_pct: float, framed: bool) -> st
         "<head><meta charset='utf-8'>"
         "<style>"
         f"* {{ box-sizing: border-box; margin: 0; padding: 0; }}"
-        f"html, body {{ width: {size}px; height: {size}px; background: {CREMA}; overflow: hidden; }}"
+        f"html, body {{ width: {size}px; height: {size}px; background: {MARBLE}; overflow: hidden; }}"
         f".canvas {{ width: {size}px; height: {size}px; display: flex; align-items: center; "
-        f"justify-content: center; padding: {pad_px}px; background: {CREMA}; {frame_css} }}"
+        f"justify-content: center; padding: {pad_px}px; background: {MARBLE}; {frame_css} }}"
         ".canvas svg { width: 100%; height: 100%; display: block; }"
         "</style></head>"
         f"<body><div class='canvas'>{svg}</div></body></html>"

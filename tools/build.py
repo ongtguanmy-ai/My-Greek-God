@@ -23,6 +23,7 @@ EXPECTED_FILES = [
     "js/record.js",
     "js/art.js",
     "js/app.js",
+    "js/theme.js",
     "js/check.js",
     "audio/manifest.json",
     "pictures/manifest.json",
