@@ -1,4 +1,4 @@
-// Grown-ups & audio check: progress, clip QA, microphone test, backup, reset.
+// Progress & audio check: progress, clip QA, microphone test, backup, reset.
 import { CARDS, PHRASES, DIALOGUES, MINIMAL_PAIRS } from './words.js';
 import {
   loadTrackState, saveTrackState, loadPrefs, savePrefs, trackSummary, encodeBackup,

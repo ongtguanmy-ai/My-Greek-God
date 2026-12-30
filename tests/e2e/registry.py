@@ -1,4 +1,4 @@
-"""Test case registry and decorator for Spanish Latte opaque-box E2E tests."""
+"""Test case registry and decorator for My Greek God opaque-box E2E tests."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ VALID_TIERS = frozenset({1, 2, 3, 4})
 VALID_FEATURES = frozenset(f"F{i}" for i in range(1, 17))
 
 FEATURE_NAMES: dict[str, str] = {
-    "F1": "Dual-Door Landing",
-    "F2": "Children Track (C1-C6, 66 cards)",
+    "F1": "Single-Track Hub & Navigation",
+    "F2": "Removed (Children Track)",
     "F3": "Adult Track (A1-A6, 60 cards)",
     "F4": "Discover Mode",
     "F5": "Shared Phonics & Tricky Sounds Lab",
@@ -22,7 +22,7 @@ FEATURE_NAMES: dict[str, str] = {
     "F8": "Build the Phrase Mode",
     "F9": "Real-Life Mini-Dialogues",
     "F10": "Minimal Reward System (Anti-Bloat)",
-    "F11": "Persistence, Dual Profiles & LATTE1. Backup/Restore",
+    "F11": "Persistence & MGG1. Backup/Restore",
     "F12": "Grown-Ups & Audio QA Console (check.html)",
     "F13": "Audio Fallback & SFX Resilience",
     "F14": "Responsive Mobile & Desktop Layout",

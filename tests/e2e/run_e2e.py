@@ -1,4 +1,4 @@
-"""Zero-pytest CLI runner for Spanish Latte opaque-box Playwright E2E tests (Tiers 1-4)."""
+"""Zero-pytest CLI runner for My Greek God opaque-box Playwright E2E tests (Tiers 1-4)."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def _parse_positive_int(raw: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="run_e2e.py",
-        description="Spanish Latte opaque-box Playwright E2E runner (Tiers 1-4).",
+        description="My Greek God opaque-box Playwright E2E runner (Tiers 1-4).",
     )
     parser.add_argument(
         "--tier",
@@ -81,7 +81,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--subpath",
         default=None,
-        help="Mount subpath such as / or /spanish-latte/ (default: / or --base-url path).",
+        help="Mount subpath such as / or /My-Greek-God/ (default: / or --base-url path).",
     )
     parser.add_argument(
         "--list",

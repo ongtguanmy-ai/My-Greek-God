@@ -61,26 +61,26 @@ def make_http_error(url: str, code: int, body: str, headers: dict | None = None)
 
 
 class TestGenerateAudio(unittest.TestCase):
-    def test_extract_curriculum_clips_all_291_nfc_unique(self):
+    def test_extract_curriculum_clips_all_168_nfc_unique(self):
         locale, clips = generate_audio.extract_curriculum_clips(REPO_ROOT)
-        self.assertEqual(locale, "es-ES")
-        self.assertEqual(len(clips), 291)
+        self.assertEqual(locale, "el-GR")
+        self.assertEqual(len(clips), 168)
         ids = [c["id"] for c in clips]
         self.assertEqual(len(ids), len(set(ids)))
         total_chars = sum(len(c["text"]) for c in clips)
-        self.assertEqual(total_chars, 5192)
+        self.assertEqual(total_chars, 2495)
         by_kind: dict[str, int] = {}
         for c in clips:
             by_kind[c["kind"]] = by_kind.get(c["kind"], 0) + 1
-        self.assertEqual(by_kind["card"], 140)
-        self.assertEqual(by_kind["minimal_pair"], 18)
-        self.assertEqual(by_kind["phrase"], 18)
-        self.assertEqual(by_kind["dialogue_prompt"], 23)
-        self.assertEqual(by_kind["dialogue_choice"], 69)
-        self.assertEqual(by_kind["dialogue_reply"], 23)
+        self.assertEqual(by_kind["card"], 93)
+        self.assertEqual(by_kind["minimal_pair"], 12)
+        self.assertEqual(by_kind["phrase"], 8)
+        self.assertEqual(by_kind["dialogue_prompt"], 11)
+        self.assertEqual(by_kind["dialogue_choice"], 33)
+        self.assertEqual(by_kind["dialogue_reply"], 11)
         # Phonics card uses carrierText rather than bare letter.
-        ph_enie = next(c for c in clips if c["id"] == "ph_enie")
-        self.assertEqual(ph_enie["text"], "eñe, niño, mañana")
+        ph_alpha = next(c for c in clips if c["id"] == "ph_alpha")
+        self.assertEqual(ph_alpha["text"], "άλφα, αγάπη")
 
     def test_validate_nfc_rejects_nfd_and_combining_marks(self):
         self.assertEqual(generate_audio.validate_nfc_text("ok_1", "café"), "café")
@@ -180,7 +180,7 @@ class TestGenerateAudio(unittest.TestCase):
 
             with mock.patch.dict(os.environ, {"ELEVENLABS_API_KEY": fake_key}):
                 rc = generate_audio.main(
-                    ["--root", str(root), "--only", "c1_hola,c1_adios", "--delay", "0"],
+                    ["--root", str(root), "--only", "a1_kafes,a1_gala", "--delay", "0"],
                     opener=fake_opener,
                     sleep_fn=lambda _: None,
                 )
@@ -190,7 +190,7 @@ class TestGenerateAudio(unittest.TestCase):
                 self.assertNotIn("language_code", post_calls[0]["payload"])
 
                 manifest = json.loads((root / "audio" / "manifest.json").read_text(encoding="utf-8"))
-                self.assertEqual(set(manifest["clips"].keys()), {"c1_hola", "c1_adios"})
+                self.assertEqual(set(manifest["clips"].keys()), {"a1_kafes", "a1_gala"})
                 for cid, entry in manifest["clips"].items():
                     self.assertTrue(entry["audioUrl"].startswith("audio/"))
                     self.assertFalse(entry["audioUrl"].startswith("/"))
@@ -199,22 +199,22 @@ class TestGenerateAudio(unittest.TestCase):
                 # Second run hits SHA-256 cache -> 0 new POST calls.
                 post_calls.clear()
                 rc2 = generate_audio.main(
-                    ["--root", str(root), "--only", "c1_hola,c1_adios", "--delay", "0"],
+                    ["--root", str(root), "--only", "a1_kafes,a1_gala", "--delay", "0"],
                     opener=fake_opener,
                     sleep_fn=lambda _: None,
                 )
                 self.assertEqual(rc2, 0)
                 self.assertEqual(len(post_calls), 0)
 
-                # --force regenerates; --max-chars stops before exceeding budget ("¡Hola!" = 6, "¡Adiós!" = 7).
+                # --force regenerates; --max-chars stops before exceeding budget ("ένας καφές" = 10, "το γάλα" = 7).
                 rc3 = generate_audio.main(
-                    ["--root", str(root), "--only", "c1_hola,c1_adios", "--force", "--max-chars", "8", "--delay", "0"],
+                    ["--root", str(root), "--only", "a1_kafes,a1_gala", "--force", "--max-chars", "12", "--delay", "0"],
                     opener=fake_opener,
                     sleep_fn=lambda _: None,
                 )
                 self.assertEqual(rc3, 0)
                 self.assertEqual(len(post_calls), 1)
-                self.assertEqual(post_calls[0]["payload"]["text"], "¡Hola!")
+                self.assertEqual(post_calls[0]["payload"]["text"], "ένας καφές")
 
     def test_flash_v2_5_sends_language_code_and_handles_rejection(self):
         seen_payloads: list[dict] = []
@@ -276,7 +276,7 @@ class TestGenerateAudio(unittest.TestCase):
             with mock.patch.dict(os.environ, {"ELEVENLABS_API_KEY": fake_key}):
                 with mock.patch("sys.stderr", err_buf):
                     rc = generate_audio.main(
-                        ["--root", str(root), "--only", "c1_hola,c1_adios", "--delay", "0"],
+                        ["--root", str(root), "--only", "a1_kafes,a1_gala", "--delay", "0"],
                         opener=quota_opener,
                         sleep_fn=lambda _: None,
                     )
@@ -285,8 +285,8 @@ class TestGenerateAudio(unittest.TestCase):
             manifest_text = (root / "audio" / "manifest.json").read_text(encoding="utf-8")
             self.assertNotIn(fake_key, manifest_text)
             manifest = json.loads(manifest_text)
-            self.assertEqual(list(manifest["clips"].keys()), ["c1_hola"])
-            self.assertTrue((root / "audio" / "c1_hola.mp3").is_file())
+            self.assertEqual(list(manifest["clips"].keys()), ["a1_kafes"])
+            self.assertTrue((root / "audio" / "a1_kafes.mp3").is_file())
 
     def test_429_retries_with_backoff_and_rejects_invalid_mp3(self):
         attempts = {"n": 0}
@@ -362,11 +362,10 @@ class TestGenerateImages(unittest.TestCase):
         art_ids = {it["artId"] for it in items}
         for n in range(1, 11):
             self.assertNotIn(f"count_{n}", art_ids)
-            self.assertIn(f"count_{n}", excluded)
-        self.assertIn("logo_latte", art_ids)
+        self.assertIn("logo_greek", art_ids)
         self.assertIn("cafe_con_leche", art_ids)
         self.assertIn("scene_cafe", art_ids)
-        self.assertEqual(len(items), 149)
+        self.assertEqual(len(items), 103)
 
     def test_v1beta_payload_parameters_and_header_auth(self):
         payload = generate_images.build_request_payload("Test subject", style_anchor_bytes=b"pngbytes")

@@ -404,7 +404,7 @@ class StaticAppServer:
             target=httpd.serve_forever,
             kwargs={"poll_interval": 0.1},
             daemon=True,
-            name=f"spanish-latte-e2e-server-{self.port}",
+            name=f"my-greek-god-e2e-server-{self.port}",
         )
         self._thread = thread
         thread.start()
