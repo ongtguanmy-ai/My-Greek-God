@@ -80,6 +80,10 @@ Building **My Greek God**, an adults-only Modern Greek (`el-GR`) learning PWA co
 - 2,293 characters sent for the 157 recordings (`totalCharacterCost` in the manifest).
 - Credits: 1,146.5 for those recordings plus 5 for one test clip. The account's usage counter rose by 1,140 (27,862 to 29,002 of 36,685).
 
+**Retakes**
+- Three new takes each of `μπάλα`, `ντάμα`, `τάμα`, `πενήντα` and `Εντάξει, ευχαριστώ πολύ!`, scored with both speech-to-text models. Four were swapped in; `ντάμα` kept its original.
+- Cost 66 credits (usage 29,002 to 29,068).
+
 **Test results after adding audio**
 - `node --test tests/*.test.js`: 22 pass, 0 fail (`assets.test.js` now validates the real MP3s).
 - `python3 -m unittest tests.tools_test`: 18 tests, OK.
@@ -93,16 +97,16 @@ Minimal pairs:
 
 | Pair | Result |
 |---|---|
-| `μπάλα` / `πάλα` | **Listen first:** `μπάλα` heard as `βάλα` by both models. `πάλα` fine. |
-| `ντάμα` / `τάμα` | **Listen first:** `ντάμα` heard as `δάμα` by both; `τάμα` heard with extra sounds. |
+| `μπάλα` / `πάλα` | `μπάλα` re-recorded: the larger model now hears `μπάλα`, the smaller still hears `βάλα`. Listen. `πάλα` fine. |
+| `ντάμα` / `τάμα` | **Listen first:** `ντάμα` is still heard as `δάμα` (three new takes did no better, so the original is kept). `τάμα` re-recorded and both models now hear it correctly. |
 | `νόμος` / `νομός` | Check the stress on `νομός` (one model heard `νόμος`). |
 | `πόλη` / `πολύ` | Check the stress on `πόλη` (heard as `πολύ` by one model). |
 | `κόρη` / `κούρα` | No clear problem. |
 | `χωρίς` / `χορός` | No clear problem. |
 
 Other clips to listen to:
-- `a4_peninta` (`πενήντα`): misheard by both models.
-- `dlg_a3_t3_ok`: the first word `Εντάξει` may be clipped or unclear.
+- `a4_peninta` (`πενήντα`): re-recorded. Heard as `Παινίντα`/`Πενίντα`, which sound the same as `πενήντα`.
+- `dlg_a3_t3_ok`: re-recorded; both models now hear the whole line.
 - `dlg_a1_t3_reply`: `ή` may sound like `είμαι`.
 - `dlg_a1_t4`: the final `ς` of `καφές` may be faint.
 - Sound Lab letter and letter-pair clips (`ph_*`): many are misheard, especially `ph_mu`, `ph_nu`, `ph_sigma`, `ph_ai`, `ph_ei`, `ph_oi`, `ph_mp`, `ph_nt`, `ph_tz`. Short letter names are hard for both speech synthesis and speech-to-text.

@@ -15,7 +15,7 @@
       "tier": "explicit_override"
     }
   },
-  "generatedAt": "2026-12-30T15:52:15Z",
+  "generatedAt": "2026-12-30T17:57:29Z",
   "totalCharacterCost": 2293,
   "clips": {
     "a1_kafes": {
@@ -334,9 +334,9 @@
       "voice": "adult",
       "audioUrl": "audio/a4_peninta.mp3",
       "slowUrl": "audio/a4_peninta_slow.mp3",
-      "bytes": 8821,
+      "bytes": 8403,
       "characterCost": 7,
-      "requestId": "uuDmvQt4XbuWhPggyqBo"
+      "requestId": "sag0SyS9XwQQz9F7n6lA"
     },
     "a4_ekato": {
       "hash": "8aca64c5e1552054e09efcda01285e316199ec77bdf672b937abed9e57cd0f7f",
@@ -954,9 +954,9 @@
       "voice": "adult",
       "audioUrl": "audio/mp_mpala.mp3",
       "slowUrl": "audio/mp_mpala_slow.mp3",
-      "bytes": 7149,
+      "bytes": 8403,
       "characterCost": 5,
-      "requestId": "MVr8JN0cIwICFBnet0ur"
+      "requestId": "krAnARmG138oszjEEuk5"
     },
     "mp_pala": {
       "hash": "ea6b18cfe8fce3b36f16b4e9c39f49d8e3de8c9156996fdc366bbebdc9201854",
@@ -986,7 +986,7 @@
       "slowUrl": "audio/mp_tama_slow.mp3",
       "bytes": 7149,
       "characterCost": 4,
-      "requestId": "fbWtHbYjbbeLoKLfah4F"
+      "requestId": "h7KJDaNlXQ2R1CDBNU2H"
     },
     "mp_nomos_a": {
       "hash": "f1b7dd97ba8dfa7021e85e3f69cbd736c308814e946ad714c3d8091f6d31bebe",
@@ -1664,9 +1664,9 @@
       "voice": "adult",
       "audioUrl": "audio/dlg_a3_t3_ok.mp3",
       "slowUrl": "audio/dlg_a3_t3_ok_slow.mp3",
-      "bytes": 14254,
+      "bytes": 13836,
       "characterCost": 24,
-      "requestId": "AFw2PCUtVHxC8Gboyidn"
+      "requestId": "3DUXfW4rTpKNg0bngDOm"
     },
     "dlg_a3_t3_reply": {
       "hash": "d432797f517d0c4de28c793481ef96c24b383b2ee8dc29a956edaab455923c1f",
