@@ -61,41 +61,9 @@ PRIORITY_UNIT_ORDER = [
 ]
 CORE_PRIORITY_UNITS = {"c1", "a1", "sound"}
 
-CASTILIAN_KEYWORDS = (
-    "peninsular",
-    "castilian",
-    "castellano",
-    "spain",
-    "madrid",
-    "iberian",
-    "european spanish",
-    "spanish (spain)",
-    "españa",
-    "espana",
-    "es-es",
-)
-LATAM_KEYWORDS = (
-    "latin american",
-    "latin america",
-    "latam",
-    "mexican",
-    "mexico",
-    "argentin",
-    "colombian",
-    "chilean",
-    "peruvian",
-    "venezuelan",
-    "cuban",
-    "puerto rican",
-    "neutral latin",
-    "es-mx",
-    "es-419",
-    "es-ar",
-    "es-co",
-    "es-cl",
-    "es-pe",
-    "es-us",
-)
+GREEK_LANGUAGE_CODES = ("el", "ell", "gre")
+GREEK_ACCENT_KEYWORDS = ("greek", "greece", "hellenic", "el-gr", "ελλην")
+NATIVE_GREEK_TIERS = ("native_el_GR", "native_el")
 
 EXTRACT_JS = r"""
 import { pathToFileURL } from 'node:url';
@@ -148,21 +116,15 @@ for (const p of PHRASES) {
   pushItem({
     id: p.audioId,
     text: p.el,
-    voice: p.track === 'child' ? 'child' : 'adult',
+    voice: 'adult',
     unitId: p.unitId,
     kind: 'phrase',
   });
 }
 
 for (const d of DIALOGUES) {
-  const trackVoice = d.track === 'child' ? 'child' : 'adult';
   for (const t of d.turns) {
-    const speakerVoice =
-      t.speaker === 'barista'
-        ? 'barista'
-        : t.speaker === 'child_friend'
-          ? 'child'
-          : 'adult';
+    const speakerVoice = t.speaker === 'barista' ? 'barista' : 'adult';
     pushItem({
       id: t.audioId,
       text: t.promptEl,
@@ -174,7 +136,7 @@ for (const d of DIALOGUES) {
       pushItem({
         id: ch.audioId,
         text: ch.textEl,
-        voice: trackVoice,
+        voice: 'adult',
         unitId: d.unitId,
         kind: 'dialogue_choice',
       });
@@ -287,7 +249,7 @@ def extract_curriculum_clips(root: Path) -> tuple[str, list[dict]]:
         seen.add(cid)
         text = validate_nfc_text(cid, raw["text"])
         voice = raw.get("voice") or "adult"
-        if voice not in ("child", "adult", "barista"):
+        if voice not in ("adult", "barista"):
             voice = "adult"
         items.append(
             {
@@ -398,115 +360,65 @@ def _contains_any(haystack: str, needles: tuple[str, ...]) -> bool:
     return any(n in haystack for n in needles)
 
 
+def _is_greek_code(value: str) -> bool:
+    return value.split("-")[0].split("_")[0] in GREEK_LANGUAGE_CODES
+
+
 def score_voice(voice: dict, role: str, model_id: str = DEFAULT_MODEL) -> tuple[int, str]:
-    """Rank ElevenLabs voices preferring genuine Spain/Castilian (es-ES)."""
+    """Rank ElevenLabs voices preferring native Modern Greek (el-GR)."""
     labels = voice.get("labels") or {}
     if not isinstance(labels, dict):
         labels = {}
-    name = str(voice.get("name") or "")
-    desc = str(voice.get("description") or "")
+    desc = str(voice.get("description") or "").lower()
     accent = str(labels.get("accent") or "").lower()
     lang = str(labels.get("language") or "").lower()
+    locale = str(labels.get("locale") or "").lower()
     age = str(labels.get("age") or "").lower()
-    gender = str(labels.get("gender") or "").lower()
-    descriptive = str(labels.get("descriptive") or "").lower()
-    use_case = str(labels.get("use_case") or "").lower()
-    combined_primary = " ".join([accent, name.lower(), desc.lower()])
-    combined_style = " ".join([descriptive, use_case, desc.lower()])
-
-    primary_castilian = _contains_any(accent, CASTILIAN_KEYWORDS) or (
-        (lang == "es" or "spanish" in combined_primary)
-        and _contains_any(combined_primary, CASTILIAN_KEYWORDS)
+    style = " ".join(
+        [str(labels.get("descriptive") or "").lower(), str(labels.get("use_case") or "").lower(), desc]
     )
-    primary_latam = _contains_any(accent, LATAM_KEYWORDS) or (
-        (lang == "es" or "spanish" in combined_primary)
-        and _contains_any(combined_primary, LATAM_KEYWORDS)
-    )
-    primary_spanish = lang == "es" or "spanish" in accent or "español" in desc.lower()
 
-    verified_castilian = False
-    verified_castilian_model = False
-    verified_spanish = False
-    verified_latam_only = False
-    saw_es_verified = False
-    saw_es_non_latam = False
-    verified_list = voice.get("verified_languages") or []
-    if isinstance(verified_list, list):
-        for entry in verified_list:
-            if not isinstance(entry, dict):
-                continue
-            v_lang = str(entry.get("language") or "").lower()
-            v_loc = str(entry.get("locale") or "").lower()
-            v_acc = str(entry.get("accent") or "").lower()
-            v_mod = str(entry.get("model_id") or "").lower()
-            if v_lang.startswith("es") or v_loc.startswith("es"):
-                saw_es_verified = True
-                verified_spanish = True
-                is_cast = v_loc == "es-es" or _contains_any(v_acc, CASTILIAN_KEYWORDS)
-                is_lat = v_loc in ("es-mx", "es-419", "es-ar", "es-co", "es-cl", "es-pe", "es-us") or _contains_any(
-                    v_acc, LATAM_KEYWORDS
-                )
-                if is_cast:
-                    verified_castilian = True
-                    saw_es_non_latam = True
-                    if v_mod == model_id.lower():
-                        verified_castilian_model = True
-                elif not is_lat:
-                    saw_es_non_latam = True
-        if saw_es_verified and not saw_es_non_latam:
-            verified_latam_only = True
+    native = _is_greek_code(lang) or _is_greek_code(locale) or _contains_any(accent, GREEK_ACCENT_KEYWORDS)
 
-    score = 0
-    tier = "multilingual_fallback"
+    verified = False
+    verified_locale = False
+    verified_model = False
+    for entry in voice.get("verified_languages") or []:
+        if not isinstance(entry, dict):
+            continue
+        v_lang = str(entry.get("language") or "").lower()
+        v_loc = str(entry.get("locale") or "").lower()
+        if not (_is_greek_code(v_lang) or _is_greek_code(v_loc)):
+            continue
+        verified = True
+        verified_locale = verified_locale or v_loc.replace("_", "-") == "el-gr"
+        verified_model = verified_model or str(entry.get("model_id") or "").lower() == model_id.lower()
 
-    if primary_castilian:
-        score += 220
-        tier = "native_es_ES"
-    elif primary_spanish and not primary_latam:
-        score += 130
-        tier = "native_es_general"
-        if verified_castilian:
-            score += 40
-            tier = "native_es_verified_es_ES"
-    elif verified_castilian and not primary_latam:
-        score += 100
-        tier = "verified_es_ES"
-    elif primary_latam:
-        score += 75
-        tier = "native_es_latam"
-    elif verified_spanish and not verified_latam_only:
-        score += 45
-        tier = "verified_es_general"
-    elif verified_latam_only:
-        score += 20
-        tier = "verified_es_latam"
+    if native and (verified_locale or locale.replace("_", "-") == "el-gr"):
+        score, tier = 220, "native_el_GR"
+    elif native:
+        score, tier = 180, "native_el"
+    elif verified_locale:
+        score, tier = 110, "verified_el_GR"
+    elif verified:
+        score, tier = 80, "verified_el"
+    else:
+        score, tier = 0, "multilingual_fallback"
 
-    if verified_castilian_model:
+    if verified_model:
         score += 15
-    if primary_latam and not primary_castilian:
-        score -= 35
-
     hq_models = voice.get("high_quality_base_model_ids") or []
     if isinstance(hq_models, list) and model_id in hq_models:
         score += 12
 
-    # Role suitability adjustments (smaller than dialect tier so es-ES always wins).
-    if role == "child":
-        if any(k in age for k in ("child", "kid")):
-            score += 25
-        elif "young" in age:
-            score += 16
-        if any(k in combined_style for k in ("friendly", "bright", "cheerful", "playful", "animated", "warm", "gentle", "young", "story")):
-            score += 10
-        if gender == "female":
-            score += 3
-    elif role == "adult":
+    # Role suitability adjustments (smaller than the language tier so Greek always wins).
+    if role == "adult":
         if any(k in age for k in ("middle", "young", "adult")):
             score += 10
-        if any(k in combined_style for k in ("calm", "clear", "educational", "narration", "conversational", "informative", "warm", "pleasant")):
+        if any(k in style for k in ("calm", "clear", "educational", "narration", "conversational", "informative", "warm", "pleasant")):
             score += 10
     elif role == "barista":
-        if any(k in combined_style for k in ("conversational", "friendly", "warm", "cheerful", "upbeat", "social", "bright", "casual")):
+        if any(k in style for k in ("conversational", "friendly", "warm", "cheerful", "upbeat", "social", "bright", "casual")):
             score += 14
         if "young" in age or "middle" in age:
             score += 6
@@ -519,14 +431,15 @@ def select_voices(
     model_id: str = DEFAULT_MODEL,
     overrides: dict[str, str | None] | None = None,
 ) -> tuple[dict[str, dict], list[str]]:
-    """Choose best voices for adult, child, and barista roles with clear warnings."""
+    """Choose distinct voices for the adult and barista roles, warning on non-Greek fallback."""
     overrides = overrides or {}
     by_id = {str(v.get("voice_id")): v for v in voices if v.get("voice_id")}
     selected: dict[str, dict] = {}
     warnings: list[str] = []
-    used_ids: set[str] = set()
+    # Reserve explicit choices first so the other role does not pick the same voice.
+    used_ids = {(v or "").strip() for v in overrides.values() if (v or "").strip()}
 
-    for role in ("adult", "barista", "child"):
+    for role in ("adult", "barista"):
         override_id = (overrides.get(role) or "").strip()
         if override_id:
             match = by_id.get(override_id, {"voice_id": override_id, "name": override_id, "labels": {}})
@@ -536,11 +449,7 @@ def select_voices(
                 "tier": "explicit_override",
                 "labels": match.get("labels") or {},
             }
-            used_ids.add(override_id)
             continue
-
-        if not voices:
-            raise RuntimeError("No voices returned by ElevenLabs /v1/voices")
 
         ranked = []
         for v in voices:
@@ -549,18 +458,18 @@ def select_voices(
                 continue
             sc, tier = score_voice(v, role, model_id=model_id)
             ranked.append((sc, tier, vid, v))
+        if not ranked:
+            raise RuntimeError("No voices returned by ElevenLabs /v1/voices")
         ranked.sort(key=lambda t: (t[0], t[2]), reverse=True)
 
-        best_score, best_tier, best_id, best_voice = ranked[0]
-        # Prefer a distinct voice if another candidate is in the same dialect quality band.
-        chosen = (best_score, best_tier, best_id, best_voice)
-        if best_id in used_ids:
+        chosen = ranked[0]
+        if chosen[2] in used_ids:
+            # Use a second voice only if it is no worse for Greek than the best one.
+            best_native = chosen[1] in NATIVE_GREEK_TIERS
             for cand in ranked[1:]:
-                c_score, c_tier, c_id, c_voice = cand
-                if c_id not in used_ids and c_tier == best_tier and (best_score - c_score) <= 25:
-                    chosen = cand
-                    break
-                if c_id not in used_ids and best_tier in ("native_es_ES", "native_es_verified_es_ES", "verified_es_ES") and c_tier in ("native_es_ES", "native_es_verified_es_ES", "verified_es_ES"):
+                if cand[2] in used_ids:
+                    continue
+                if cand[1] == chosen[1] or (best_native and cand[1] in NATIVE_GREEK_TIERS):
                     chosen = cand
                     break
 
@@ -573,9 +482,9 @@ def select_voices(
             "labels": c_voice.get("labels") or {},
         }
         used_ids.add(c_id)
-        if "es_ES" not in c_tier:
+        if c_tier not in NATIVE_GREEK_TIERS:
             warnings.append(
-                f"Role '{role}' fell back to '{selected[role]['name']}' ({c_tier}) because no higher-ranked Castilian (es-ES) voice was available in /v1/voices."
+                f"Role '{role}' fell back to '{selected[role]['name']}' ({c_tier}) because no native Greek (el-GR) voice was available in /v1/voices."
             )
 
     return selected, warnings
@@ -678,12 +587,12 @@ def build_tts_payload(
         "text": text,
         "model_id": model_id,
         "voice_settings": {
-            "stability": 0.52 if role == "child" else 0.58,
+            "stability": 0.58,
             "similarity_boost": 0.78,
         },
     }
     if include_language_code and model_id not in ("eleven_english_v1", "eleven_flash_v2"):
-        payload["language_code"] = "es"
+        payload["language_code"] = "el"
     # Never send speed to eleven_v4 / eleven_v4_turbo (and generate 1.0x only).
     assert "speed" not in payload or model_id not in MODELS_NO_SPEED
     return payload
@@ -922,7 +831,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"ElevenLabs output format (default: {DEFAULT_OUTPUT_FORMAT})",
     )
     parser.add_argument("--voice-adult", default=None, help="Explicit ElevenLabs voice_id for adult role")
-    parser.add_argument("--voice-child", default=None, help="Explicit ElevenLabs voice_id for child role")
     parser.add_argument("--voice-barista", default=None, help="Explicit ElevenLabs voice_id for barista role")
     parser.add_argument("--force", action="store_true", help="Regenerate cached clips even if SHA-256 matches")
     parser.add_argument("--env-file", default=None, help="Optional .env file path (values are never logged)")
@@ -1000,7 +908,6 @@ def main(argv: list[str] | None = None, *, opener=urllib.request.urlopen, sleep_
             model_id=args.model,
             overrides={
                 "adult": args.voice_adult,
-                "child": args.voice_child,
                 "barista": args.voice_barista,
             },
         )
@@ -1039,6 +946,16 @@ def main(argv: list[str] | None = None, *, opener=urllib.request.urlopen, sleep_
             and mp3_path.stat().st_size > 1000
         ):
             cached_count += 1
+            slow_rel = f"audio/{item['id']}_slow.mp3"
+            slow_path = root / slow_rel
+            if (
+                args.generate_slow
+                and not args.dry_run
+                and not (existing.get("slowUrl") == slow_rel and slow_path.is_file())
+                and make_slow_clip(mp3_path, slow_path, ffmpeg_info)
+            ):
+                existing["slowUrl"] = slow_rel
+                atomic_write_json(manifest_path, manifest)
             continue
         to_generate.append({**item, "voiceId": voice_id, "hash": h})
 

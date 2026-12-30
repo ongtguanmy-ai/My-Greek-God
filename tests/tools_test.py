@@ -91,59 +91,52 @@ class TestGenerateAudio(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_audio.validate_nfc_text("bad_empty", "   ")
 
-    def test_castilian_es_es_voice_ranking(self):
+    def test_greek_el_gr_voice_ranking(self):
+        def native(voice_id, name, **labels):
+            return {
+                "voice_id": voice_id,
+                "name": name,
+                "labels": {"language": "el", "accent": "standard", **labels},
+                "verified_languages": [{"language": "el", "locale": "el-GR", "model_id": "eleven_multilingual_v2"}],
+            }
+
+        english = {
+            "voice_id": "v_en",
+            "name": "English Narrator",
+            "labels": {"language": "en", "accent": "american", "age": "middle_aged", "use_case": "narration"},
+            "high_quality_base_model_ids": ["eleven_multilingual_v2"],
+        }
+        verified_only = {
+            "voice_id": "v_en_el",
+            "name": "Multilingual Verified",
+            "labels": {"language": "en", "accent": "british", "age": "young", "descriptive": "friendly"},
+            "verified_languages": [{"language": "el", "locale": "el-GR"}],
+        }
         voices = [
-            {
-                "voice_id": "v_en",
-                "name": "English Narrator",
-                "labels": {"language": "en", "accent": "american", "age": "middle_aged"},
-                "verified_languages": [{"language": "es", "locale": "es-MX", "accent": "mexican"}],
-            },
-            {
-                "voice_id": "v_mx",
-                "name": "Mateo MX",
-                "labels": {"language": "es", "accent": "mexican", "age": "young", "use_case": "conversational"},
-                "verified_languages": [{"language": "es", "locale": "es-MX", "accent": "mexican"}],
-            },
-            {
-                "voice_id": "v_es_gen",
-                "name": "Sofia Spanish",
-                "labels": {"language": "es", "accent": "spanish", "age": "young"},
-                "verified_languages": [],
-            },
-            {
-                "voice_id": "v_es_es_adult",
-                "name": "Carmen Madrid",
-                "labels": {"language": "es", "accent": "peninsular", "age": "middle_aged", "use_case": "narration"},
-                "verified_languages": [{"language": "es", "locale": "es-ES", "accent": "peninsular", "model_id": "eleven_multilingual_v2"}],
-            },
-            {
-                "voice_id": "v_es_es_barista",
-                "name": "Pablo Spain",
-                "labels": {"language": "es", "accent": "castilian", "age": "young", "descriptive": "friendly", "use_case": "conversational"},
-                "verified_languages": [{"language": "es", "locale": "es-ES", "accent": "castilian", "model_id": "eleven_multilingual_v2"}],
-            },
-            {
-                "voice_id": "v_es_es_child",
-                "name": "Lola Spain",
-                "labels": {"language": "es", "accent": "spain", "age": "young", "gender": "female", "descriptive": "bright"},
-                "verified_languages": [{"language": "es", "locale": "es-ES", "accent": "peninsular", "model_id": "eleven_multilingual_v2"}],
-            },
+            english,
+            verified_only,
+            native("v_el_adult", "Eleni", age="middle_aged", use_case="narration"),
+            native("v_el_barista", "Nikos", age="young", descriptive="friendly", use_case="conversational"),
         ]
-        chosen, warnings = generate_audio.select_voices(voices, model_id="eleven_multilingual_v2")
+        chosen, warnings = generate_audio.select_voices(voices)
         self.assertEqual(warnings, [])
-        self.assertIn(chosen["adult"]["voiceId"], {"v_es_es_adult", "v_es_es_barista", "v_es_es_child"})
-        self.assertIn(chosen["barista"]["voiceId"], {"v_es_es_adult", "v_es_es_barista", "v_es_es_child"})
-        self.assertIn(chosen["child"]["voiceId"], {"v_es_es_adult", "v_es_es_barista", "v_es_es_child"})
-        # Distinct Castilian voices selected across all 3 roles.
-        self.assertEqual(
-            len({chosen["adult"]["voiceId"], chosen["barista"]["voiceId"], chosen["child"]["voiceId"]}),
-            3,
-        )
-        # Fallback warning emitted when only LatAm voice is available.
-        chosen_fb, warnings_fb = generate_audio.select_voices([voices[1]])
-        self.assertEqual(chosen_fb["adult"]["voiceId"], "v_mx")
-        self.assertTrue(len(warnings_fb) >= 1)
+        self.assertEqual(set(chosen), {"adult", "barista"})
+        self.assertEqual({chosen["adult"]["voiceId"], chosen["barista"]["voiceId"]}, {"v_el_adult", "v_el_barista"})
+        self.assertEqual(chosen["adult"]["tier"], "native_el_GR")
+
+        # One native voice is shared rather than giving a role to a non-native one.
+        shared, shared_warnings = generate_audio.select_voices([english, voices[3]])
+        self.assertEqual({v["voiceId"] for v in shared.values()}, {"v_el_barista"})
+        self.assertEqual(shared_warnings, [])
+
+        # An explicit override is not reused for the other role.
+        over, _ = generate_audio.select_voices(voices, overrides={"barista": "v_el_adult"})
+        self.assertEqual(over["adult"]["voiceId"], "v_el_barista")
+
+        # Without a native Greek voice, verified Greek wins and both roles warn.
+        fallback, fallback_warnings = generate_audio.select_voices([english, verified_only])
+        self.assertEqual(fallback["adult"]["voiceId"], "v_en_el")
+        self.assertEqual(len(fallback_warnings), 2)
 
     def test_dry_run_no_tts_posts(self):
         with mock.patch.dict(os.environ, {}, clear=False):
@@ -170,7 +163,7 @@ class TestGenerateAudio(unittest.TestCase):
                     return FakeResponse(json.dumps({"tier": "creator", "status": "active", "character_count": 100, "character_limit": 10000}).encode())
                 if "/v1/voices" in url:
                     return FakeResponse(json.dumps({"voices": [
-                        {"voice_id": "v_cast", "name": "Carmen", "labels": {"language": "es", "accent": "peninsular"}}
+                        {"voice_id": "v_cast", "name": "Eleni", "labels": {"language": "el", "accent": "greek"}}
                     ]}).encode())
                 if "/v1/text-to-speech/" in url:
                     payload = json.loads(req.data.decode("utf-8"))
@@ -229,7 +222,7 @@ class TestGenerateAudio(unittest.TestCase):
         audio, _meta, used_lang = generate_audio.synthesize_clip(
             api_key="sk_" + "a" * 30,
             voice_id="v1",
-            text="¡Hola!",
+            text="Γεια σας",
             role="adult",
             model_id="eleven_flash_v2_5",
             output_format="mp3_44100_64",
@@ -239,7 +232,7 @@ class TestGenerateAudio(unittest.TestCase):
         )
         self.assertTrue(generate_audio.is_valid_mp3(audio))
         self.assertFalse(used_lang)
-        self.assertEqual(seen_payloads[0].get("language_code"), "es")
+        self.assertEqual(seen_payloads[0].get("language_code"), "el")
         self.assertNotIn("language_code", seen_payloads[1])
 
     def test_401_and_quota_exceeded_abort_preserving_partial_manifest_no_key_leak(self):
@@ -259,7 +252,7 @@ class TestGenerateAudio(unittest.TestCase):
                     return FakeResponse(json.dumps({"character_count": 0, "character_limit": 1000}).encode())
                 if "/v1/voices" in url:
                     return FakeResponse(json.dumps({"voices": [
-                        {"voice_id": "v1", "name": "Carmen", "labels": {"language": "es", "accent": "peninsular"}}
+                        {"voice_id": "v1", "name": "Eleni", "labels": {"language": "el", "accent": "greek"}}
                     ]}).encode())
                 if "/v1/text-to-speech/" in url:
                     count["tts"] += 1
@@ -301,7 +294,7 @@ class TestGenerateAudio(unittest.TestCase):
         audio, _meta, _ = generate_audio.synthesize_clip(
             api_key="sk_" + "z" * 24,
             voice_id="v1",
-            text="Buenos días",
+            text="Καλημέρα",
             role="adult",
             model_id="eleven_multilingual_v2",
             output_format="mp3_44100_64",
@@ -316,6 +309,37 @@ class TestGenerateAudio(unittest.TestCase):
         self.assertFalse(generate_audio.is_valid_mp3(b'{"error":"bad"}'))
         self.assertFalse(generate_audio.is_valid_mp3(b"ID3" + b"\x00" * 50))
         self.assertTrue(generate_audio.is_valid_mp3(b"\xff\xfb\x90\x00" + b"\x00" * 1200))
+
+    def test_cache_hit_rebuilds_missing_slow_clip_without_tts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "js").mkdir()
+            (root / "js" / "words.js").write_text(
+                (REPO_ROOT / "js" / "words.js").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            posts = []
+
+            def fake_opener(req, timeout=30):
+                if "/v1/user/subscription" in req.full_url:
+                    return FakeResponse(b"{}")
+                if "/v1/voices" in req.full_url:
+                    return FakeResponse(json.dumps({"voices": [{"voice_id": "v1", "labels": {"language": "el"}}]}).encode())
+                posts.append(req.full_url)
+                return FakeResponse(make_fake_mp3())
+
+            def fake_slow(src, dst, info):
+                dst.write_bytes(make_fake_mp3())
+                return True
+
+            args = ["--root", str(root), "--only", "a1_gala", "--delay", "0"]
+            with mock.patch.dict(os.environ, {"ELEVENLABS_API_KEY": "sk_" + "k" * 24}):
+                self.assertEqual(generate_audio.main(args, opener=fake_opener), 0)
+                with mock.patch.object(generate_audio, "make_slow_clip", fake_slow):
+                    self.assertEqual(generate_audio.main(args + ["--generate-slow"], opener=fake_opener), 0)
+            self.assertEqual(len(posts), 1)
+            entry = json.loads((root / "audio" / "manifest.json").read_text(encoding="utf-8"))["clips"]["a1_gala"]
+            if generate_audio.detect_ffmpeg_audio_filters()["atempo"]:
+                self.assertEqual(entry["slowUrl"], "audio/a1_gala_slow.mp3")
 
     def test_ffmpeg_without_atempo_handled_gracefully(self):
         fake_proc = mock.Mock(stdout=" ... video_only_filter\n", stderr="")
