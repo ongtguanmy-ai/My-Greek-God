@@ -57,7 +57,7 @@ function clipTable(caption, clips) {
 
 function audioSection() {
   const st = getAudioStatus();
-  return `<p>Recorded clips found: <strong class="tabular">${st.mp3Count}</strong>. Browser voice: <strong>${esc(st.selectedVoiceName || 'none found')}</strong> ${esc(st.selectedVoiceLang || '')}.
+  return `<p>Recorded clips found: <strong class="tabular">${st.mp3Count}</strong>. Browser voice: <strong>${esc(st.selectedVoiceName || 'none found')}</strong>${st.selectedVoiceLang ? ' ' + esc(st.selectedVoiceLang) : ''}.
     Where there is no recorded clip, the browser voice speaks Modern Greek (el-GR) instead.</p>
     ${clipTable(`All ${CARDS.length} cards`, CARDS)}
     ${clipTable(`Phrases, conversations and similar-sounding words (${LINES.length})`, LINES)}

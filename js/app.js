@@ -170,7 +170,7 @@ function renderHub(track) {
     return `<a class="unit-card${p.pctReady === 100 ? ' unit-card--complete' : ''}" href="#/${u.id}/discover">
       <div class="unit-art">${art(u.iconId)}</div>
       <div class="unit-body">
-        <h3 class="unit-title">${esc(u.titleEn)}</h3>
+        <h2 class="unit-title">${esc(u.titleEn)}</h2>
         <p class="unit-el" lang="el">${esc(u.titleEl)}</p>
         <p class="unit-meta">${esc(u.subtitle)}</p>
       </div>
@@ -183,14 +183,14 @@ function renderHub(track) {
   app.innerHTML = `
     <section>
       <header class="hub-header">
-        <h1>My Greek God</h1>
-        <p class="hub-summary tabular">${s.ready} of ${s.total} ready · ${s.practiced} practised · ${s.heard} heard</p>
+        <h1 class="visually-hidden">My Greek God</h1>
+        <p class="hub-summary tabular">${s.ready} of ${s.total} words ready, ${s.practiced} practised, ${s.heard} heard</p>
       </header>
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/sound">
           <div class="unit-art">${art('unit_sound')}</div>
           <div class="unit-body">
-            <h3 class="unit-title">Sound Lab</h3>
+            <h2 class="unit-title">Sound Lab</h2>
             <p class="unit-el" lang="el">Το αλφάβητο</p>
             <p class="unit-meta">The Greek alphabet and letter pairs such as ου, αι, ει, οι, μπ, ντ, γκ, τσ and τζ.</p>
           </div>

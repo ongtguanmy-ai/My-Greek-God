@@ -119,3 +119,9 @@ The `a1` café cards raised no flags.
 - Gold Greek-key band under the header, arched picture frames, GFS Didot (OFL) for headings and Greek card words.
 - New app icons in gold.
 - Tests after the change: Node 22/22, Python 18/18, Greek end-to-end 26/26.
+
+## De-slop pass (unslop + frontend-design) — Done
+- Fixed: unreadable skip link on hover, skipped heading level on the hub, left-bar callout, stray space on the Progress page, `·`-joined copy.
+- Phone layout: compact unit rows; app name no longer shown twice; "on" toggles are a soft tint.
+- Left on purpose: GFS Didot headings (Greek inscription face), coloured edge on Build blocks (marks the word's role), the hand-drawn SVG illustrations.
+- Tests after the change: Node 22/22, Python 18/18, Greek end-to-end 26/26.

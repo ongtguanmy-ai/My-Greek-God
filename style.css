@@ -1531,7 +1531,7 @@ pre,
   padding: var(--space-4);
   background-color: var(--surface-caramel);
   border-radius: var(--radius-md);
-  border-inline-start: 4px solid var(--caramel-ink);
+  border: 1px solid var(--divider-soft);
 }
 
 .pattern-pair {
@@ -2443,3 +2443,28 @@ p.word-el .syl--stressed { text-underline-offset: 0.2em; }
   border-color: var(--border-ui);
   cursor: pointer;
 }
+
+/* De-slop pass: compact unit rows, quieter toggles, readable skip link */
+@media (width <= 40rem) {
+  .unit-card {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    align-content: start;
+  }
+
+  .unit-card .unit-art { inline-size: 4.25rem; align-self: start; }
+  .unit-card > :last-child { grid-column: 1 / -1; }
+}
+
+/* An "on" setting is a soft gold tint, so it no longer competes with the main action */
+.btn-toggle[aria-pressed="true"],
+.btn-toggle[aria-pressed="true"]:hover {
+  background-color: var(--surface-caramel);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.skip-link:hover { color: var(--on-fill); }
+
+/* GFS Didot on headings is a chosen Greek inscription face, not editorial dressing (unslop 35) */
