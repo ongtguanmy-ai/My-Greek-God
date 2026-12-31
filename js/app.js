@@ -218,9 +218,8 @@ function talkCards() {
     .map((x) => `<a class="nav-link" href="#/speak/${x.route}">Do lesson ${x.n} again</a>`).join(' ');
   const links = again ? `<p class="lesson-again">${again}</p>` : '';
   if (!next) return talk('') + links;
-  const blurb = next.n === 1 ? 'New to Greek? Six first words' : 'Six phrases for when you get stuck';
   return `<a class="talk-card" href="#/speak/${next.route}"><h2>${next.n === 1 ? 'Start here: lesson 1' : `Next: lesson ${next.n}`}</h2>
-    <p>${blurb}, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}${links}`;
+    <p>${next.blurb}, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}${links}`;
 }
 
 /* ---------- unit shell ---------- */

@@ -13,7 +13,7 @@ An adults-only, offline-ready Modern Greek (`el-GR`) learning web app (PWA) desi
 - **Card format**: Monotonic Modern Greek (`lang="el"`) with gender colour cues (`ο` blue, `η` rose, `το` green), syllable colours, a simple pronunciation guide with the stressed syllable in CAPS, and British English.
 - **Sound Lab (`#/sound`)**: All 24 Greek alphabet letters (`Αα`–`Ωω`) plus 9 key letter pairs (`ου, αι, ει, οι, μπ, ντ, γκ, τσ, τζ`), 6 minimal pairs, and a letter-matching game (`#/sound/match`).
 - **Practice modes**: Discover, Listen & Tap, Match Pairs, Phrase Build (8 exercises), Dialogues (3 conversations), and Pattern Notes (6 grammar notes).
-- **Lessons 1 and 2**: a start for complete beginners. First words (`#/speak/start`) and getting unstuck (`#/speak/lesson2`); each is heard, repeated, recognised, then said from memory.
+- **Lessons 1 to 3**: a start for complete beginners. First words (`#/speak/start`) getting unstuck (`#/speak/lesson2`) and coffee (`#/speak/lesson3`); each is heard, repeated, recognised, then said from memory.
 - **Talk to your colleague**: 25 lines for a real chat (hello, work, coffee and food, Greece), with her likely replies. You see the English, say it aloud, then check. Five new lines a day, and lines come back after 1, 2, 4 and 7 days. Written for a man speaking informally to a woman.
 - **Photos**: openly licensed photos from Wikimedia Commons (`pictures/`), credited on the Progress & audio page. Words no photo can show keep a drawing.
 - **Audio**: 214 ElevenLabs recordings in Greek, each with a slow version (`audio/`), saved for offline use once played. If a recording cannot play, the device's Greek voice (`el-GR` -> `el`) is used. The recordings have not yet been checked by ear; see PROGRESS.md.

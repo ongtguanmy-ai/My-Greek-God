@@ -20,10 +20,20 @@ const LESSON2 = Object.freeze([
   word('tk_say', 'Πώς το λένε στα ελληνικά;', 'POS to LE-ne sta e-li-ni-KA?', 'How do you say it in Greek?', 'Point at something while you ask.'),
 ]);
 
+const LESSON3 = Object.freeze([
+  word('tk_coffee', 'Θέλεις καφέ;', 'THE-lis ka-FE?', 'Do you want a coffee?', 'This is the one to ask your colleague.'),
+  word('phr_a1_coffee', 'Έναν καφέ με πάγο, παρακαλώ', 'E-nan ka-FE me PA-gho, pa-ra-ka-LO', 'An iced coffee, please'),
+  word('dlg_a1_t2_ok', 'Χωρίς ζάχαρη, παρακαλώ', 'ho-RIS ZA-ha-ri, pa-ra-ka-LO', 'No sugar, please'),
+  word('a1_poso_kanei', 'Πόσο κάνει;', 'PO-so KA-ni?', 'How much is it?'),
+  word('a4_dehaste_karta', 'Δέχεστε κάρτα;', 'THE-he-ste KAR-ta?', 'Do you take card?'),
+  word('phr_a1_bill', 'Τον λογαριασμό, παρακαλώ', 'ton lo-gha-ryaz-MO, pa-ra-ka-LO', 'The bill, please'),
+]);
+
 /** `route` follows #/speak/, `flag` is what gets saved once the lesson is finished. */
 export const LESSONS = Object.freeze([
-  Object.freeze({ n: 1, route: 'start', flag: 'lesson1', title: 'First words', words: LESSON1 }),
-  Object.freeze({ n: 2, route: 'lesson2', flag: 'lesson2', title: 'Getting unstuck', words: LESSON2 }),
+  Object.freeze({ n: 1, route: 'start', flag: 'lesson1', title: 'First words', blurb: 'New to Greek? Six first words', words: LESSON1 }),
+  Object.freeze({ n: 2, route: 'lesson2', flag: 'lesson2', title: 'Getting unstuck', blurb: 'Six phrases for when you get stuck', words: LESSON2 }),
+  Object.freeze({ n: 3, route: 'lesson3', flag: 'lesson3', title: 'Coffee', blurb: 'Six phrases for the coffee shop', words: LESSON3 }),
 ]);
 
 /** Two words at a time: hear and repeat both, pick their meanings, then say them from English. */
