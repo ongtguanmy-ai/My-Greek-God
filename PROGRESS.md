@@ -131,3 +131,7 @@ The `a1` café cards raised no flags.
 - 46 recordings added (your lines male voice, her replies female), with slow versions. Speech recognition flagged five; three were re-recorded and now match, two were same-sounding spellings. Not checked by ear or by a Greek speaker.
 - Photos for 46 word, unit and scene pictures; the rest keep drawings.
 - Tests: Node 26/26, Python 18/18, Greek end-to-end 26/26, plus a browser run of the practice screens in day and night views.
+
+## Lesson 1 — Done
+- `js/lesson.js`, route `#/speak/start`, modelled on French Bread's lesson 1. Uses recordings the app already had (female voice). Finishing it is saved with speaking progress.
+- Tests: Node 30/30, Python 18/18, Greek end-to-end 26/26, plus browser runs of the lesson in day and night views.

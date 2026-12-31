@@ -189,7 +189,7 @@ function renderHub(track) {
         <h1 class="visually-hidden">My Greek God</h1>
         <p class="hub-summary tabular">${s.ready} of ${s.total} words ready, ${s.practiced} practised, ${s.heard} heard</p>
       </header>
-      ${talkCard()}
+      ${talkCards()}
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/sound">
           <div class="unit-art">${art('unit_sound')}</div>
@@ -205,12 +205,16 @@ function renderHub(track) {
     </section>`;
 }
 
-function talkCard() {
+function talkCards() {
   let raw = null;
   try { raw = localStorage.getItem(SPEAK_KEY); } catch { /* storage blocked */ }
-  const n = planSpeak(readSpeak(raw), today()).length;
-  return `<a class="talk-card" href="#/speak"><h2>Talk to your colleague</h2>
+  const state = readSpeak(raw);
+  const n = planSpeak(state, today()).length;
+  const talk = (cls) => `<a class="talk-card${cls}" href="#/speak"><h2>Talk to your colleague</h2>
     <p>${n ? `${n} lines to say out loud today` : 'Today is done. Rehearse a chat any time.'}</p></a>`;
+  if (state.lesson1) return `${talk('')}<p><a class="nav-link" href="#/speak/start">Do lesson 1 again</a></p>`;
+  return `<a class="talk-card" href="#/speak/start"><h2>Start here: lesson 1</h2>
+    <p>New to Greek? Six first words, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}`;
 }
 
 /* ---------- unit shell ---------- */

@@ -1,5 +1,6 @@
 // Speaking practice: see the English, say it aloud, then check. Spaced over days (Leitner boxes).
 import { TALK_LINES, TALK_TOPICS } from './talk.js';
+import { LESSON1, planLesson, meaningChoices } from './lesson.js';
 import { playClip, stopAudio, unlockAudio } from './audio.js';
 import { isMicSupported, startRecording, playLastEcho } from './record.js';
 
@@ -21,6 +22,7 @@ export function readSpeak(raw) {
       out.lines[id] = { box: Math.max(0, Math.min(GAPS.length, e.box)), due: e.due, first: e.first };
     }
   }
+  if (data && data.lesson1 === true) out.lesson1 = true;
   return out;
 }
 
@@ -35,7 +37,7 @@ export function planSpeak(state, day) {
 export function gradeSpeak(state, id, good, day) {
   const old = state.lines[id] || { box: 0, first: day };
   const box = good ? Math.min(GAPS.length, old.box + 1) : 0;
-  return { v: 1, lines: { ...state.lines, [id]: { box, due: good ? day + GAPS[box - 1] : day, first: old.first } } };
+  return { ...state, lines: { ...state.lines, [id]: { box, due: good ? day + GAPS[box - 1] : day, first: old.first } } };
 }
 
 function load() {
@@ -51,6 +53,7 @@ const say = (id, text, slow = false) => { unlockAudio(); playClip(id, { text, sl
 
 let state = load();
 let run = null; // { queue, pos, graded, shown }
+let lesson = null; // { steps, pos, shown, picked }
 let root = null;
 let mic = null;
 
@@ -62,6 +65,8 @@ export function renderSpeak(app, sub) {
   root = app;
   state = load();
   run = null;
+  lesson = null;
+  if (sub === 'start') { lesson = { steps: planLesson(), pos: 0, shown: false, picked: null }; return drawLesson(); }
   if (sub === 'lines') return renderList();
   if (sub === 'today') return start(planSpeak(state, today()), true);
   const topic = TALK_TOPICS.find((t) => t.id === sub);
@@ -84,6 +89,66 @@ function renderList() {
     TALK_LINES.filter((l) => l.topic === t.id).map((l) => `<li><button type="button" data-speak="play" data-id="${l.id}">
       <span class="speak-cue">${esc(l.cue)}</span><span class="speak-el" lang="el">${esc(l.el)}</span><span class="phonetic-guide">${esc(l.phonetic)}</span></button></li>`).join('')
   }</ul>`).join('')}</section>`;
+}
+
+function drawLesson() {
+  stopAudio();
+  const step = lesson.steps[lesson.pos];
+  if (!step) {
+    state = { ...state, lesson1: true };
+    save(state);
+    root.innerHTML = `<section class="speak">${top('Lesson 1 done', '#/', 'Home')}
+      <p>You can now say:</p>
+      <ul class="speak-list">${LESSON1.map((w) => `<li><button type="button" data-speak="word" data-id="${w.id}">
+        <span class="speak-el" lang="el">${esc(w.el)}</span><span class="speak-cue">${esc(w.en)}</span></button></li>`).join('')}</ul>
+      <a class="btn btn-primary speak-main" href="#/speak">Next: talk to your colleague</a></section>`;
+    return undefined;
+  }
+  const w = step.word;
+  const teach = step.kind === 'listen' || step.kind === 'repeat';
+  const greek = `<p class="speak-el speak-el--big" lang="el">${esc(w.el)}</p><p class="phonetic-guide">${esc(w.phonetic)}</p>`;
+  const audio = `<div class="audio-controls">${btn('word', 'Hear it', 'btn-primary', `data-id="${w.id}"`)}${btn('word-slow', 'Slow', 'btn-quiet', `data-id="${w.id}"`)}</div>`;
+  let title; let body; let actions;
+  if (teach) {
+    title = step.kind === 'listen' ? 'Listen' : 'Say it with the voice';
+    body = `<p class="speak-ask">${step.kind === 'listen' ? 'Nothing to answer yet. Play it as often as you like.' : 'Say it out loud with the slow voice, then at normal speed.'}</p>
+      ${greek}<p class="speak-cue">${esc(w.en)}</p>${audio}
+      ${w.note ? `<p class="speak-ask">${esc(w.note)}</p>` : ''}
+      ${lesson.pos === 0 ? '<p class="speak-ask">The line under the Greek shows how to say it. Say the CAPITALS a little more strongly.</p>' : ''}`;
+    actions = btn('forward', step.kind === 'listen' ? 'Next' : 'I said it', 'btn-sage speak-main');
+  } else if (step.kind === 'recognise') {
+    title = 'What does it mean?';
+    const done = lesson.picked !== null;
+    body = `${greek}${audio}
+      <div class="speak-choices">${meaningChoices(w, lesson.pos).map((c) => `<button type="button" class="btn ${done && c.id === w.id ? 'btn-sage' : 'btn-quiet'}" data-speak="pick" data-id="${c.id}" ${done ? 'disabled' : ''}>${esc(c.en)}</button>`).join('')}</div>
+      <p class="feedback-line" role="status">${done ? (lesson.picked === w.id ? 'Yes.' : `Not that one. It means "${esc(w.en)}".`) : ''}</p>`;
+    actions = done ? btn('forward', 'Next', 'btn-sage speak-main') : '';
+  } else {
+    title = 'Now from memory';
+    body = `<p class="speak-ask">Say this in Greek, out loud:</p><p class="speak-cue speak-cue--big">${esc(w.en)}</p>${lesson.shown ? greek + audio : ''}`;
+    actions = lesson.shown ? btn('forward', 'Next', 'btn-sage speak-main') : btn('reveal', 'Show me', 'btn-primary speak-main');
+  }
+  root.innerHTML = `<section class="speak">${top('Lesson 1', '#/', 'Home')}
+    <p class="speak-count tabular">${lesson.pos + 1} of ${lesson.steps.length}</p>
+    <div class="speak-card"><h2>${title}</h2>${body}</div>
+    <div class="speak-actions">${actions}</div></section>`;
+  const focus = root.querySelector('.speak-actions button');
+  if (focus) focus.focus({ preventScroll: true });
+  return undefined;
+}
+
+function lessonClick(a, el) {
+  const step = lesson.steps[lesson.pos];
+  const w = LESSON1.find((x) => x.id === el.dataset.id) || (step && step.word);
+  if (a === 'word' || a === 'word-slow') { say(w.id, w.el, a === 'word-slow'); return; }
+  if (!step) return;
+  if (a === 'pick') { lesson.picked = el.dataset.id; drawLesson(); say(step.word.id, step.word.el); }
+  else if (a === 'reveal') { lesson.shown = true; drawLesson(); say(step.word.id, step.word.el); }
+  else if (a === 'forward') {
+    lesson.pos += 1; lesson.shown = false; lesson.picked = null; drawLesson();
+    const n = lesson.steps[lesson.pos];
+    if (n && n.kind !== 'say') say(n.word.id, n.word.el, n.kind === 'repeat');
+  }
 }
 
 function start(queue, graded, title = "Today's lines") {
@@ -142,6 +207,7 @@ export function handleSpeakClick(e) {
   const el = e.target.closest('[data-speak]');
   if (!el || el.disabled) return;
   const a = el.dataset.speak;
+  if (lesson) { lessonClick(a, el); return; }
   if (a === 'play' || a === 'slow') { const l = BY_ID[el.dataset.id]; say(l.id, l.el, a === 'slow'); return; }
   const l = run && BY_ID[run.queue[run.pos]];
   if (!l) return;

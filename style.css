@@ -2479,6 +2479,11 @@ p.word-el .syl--stressed { text-underline-offset: 0.2em; }
   color: var(--on-gold);
   text-decoration: none;
 }
+.talk-card--later { background: none; color: var(--ink); border: 1px solid var(--divider-soft); }
+.talk-card--later:hover { color: var(--ink); }
+.speak-choices { display: flex; flex-direction: column; gap: var(--space-2); }
+.speak-choices .btn { justify-content: center; }
+.speak-choices .btn:disabled { opacity: 1; }
 .talk-card h2 { color: inherit; font-size: var(--text-title); }
 .talk-card:hover { color: var(--on-gold); }
 .speak { display: flex; flex-direction: column; gap: var(--space-3); max-inline-size: 34rem; inline-size: 100%; margin-inline: auto; }

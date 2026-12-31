@@ -26,6 +26,7 @@ EXPECTED_FILES = [
     "js/theme.js",
     "js/talk.js",
     "js/speak.js",
+    "js/lesson.js",
     "js/check.js",
     "audio/manifest.json",
     "pictures/manifest.json",
