@@ -11,6 +11,7 @@ import {
 import { initAudio, unlockAudio, playClip, stopAudio, playSfx } from './audio.js';
 import { isMicSupported, startRecording, playLastEcho, stopAll as stopMic } from './record.js';
 import { renderArt, loadPicturesManifest, attachArtFallbacks } from './art.js';
+import { LESSONS } from './lesson.js';
 import { renderSpeak, handleSpeakClick, planSpeak, readSpeak, today, SPEAK_KEY } from './speak.js';
 
 const app = document.getElementById('app');
@@ -212,9 +213,14 @@ function talkCards() {
   const n = planSpeak(state, today()).length;
   const talk = (cls) => `<a class="talk-card${cls}" href="#/speak"><h2>Talk to your colleague</h2>
     <p>${n ? `${n} lines to say out loud today` : 'Today is done. Rehearse a chat any time.'}</p></a>`;
-  if (state.lesson1) return `${talk('')}<p><a class="nav-link" href="#/speak/start">Do lesson 1 again</a></p>`;
-  return `<a class="talk-card" href="#/speak/start"><h2>Start here: lesson 1</h2>
-    <p>New to Greek? Six first words, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}`;
+  const next = LESSONS.find((x) => !state[x.flag]);
+  const again = LESSONS.filter((x) => state[x.flag])
+    .map((x) => `<a class="nav-link" href="#/speak/${x.route}">Do lesson ${x.n} again</a>`).join(' ');
+  const links = again ? `<p class="lesson-again">${again}</p>` : '';
+  if (!next) return talk('') + links;
+  const blurb = next.n === 1 ? 'New to Greek? Six first words' : 'Six phrases for when you get stuck';
+  return `<a class="talk-card" href="#/speak/${next.route}"><h2>${next.n === 1 ? 'Start here: lesson 1' : `Next: lesson ${next.n}`}</h2>
+    <p>${blurb}, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}${links}`;
 }
 
 /* ---------- unit shell ---------- */

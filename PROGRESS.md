@@ -135,3 +135,6 @@ The `a1` café cards raised no flags.
 ## Lesson 1 — Done
 - `js/lesson.js`, route `#/speak/start`, modelled on French Bread's lesson 1. Uses recordings the app already had (female voice). Finishing it is saved with speaking progress.
 - Tests: Node 30/30, Python 18/18, Greek end-to-end 26/26, plus browser runs of the lesson in day and night views.
+
+## Lesson 2 — Done
+- "Getting unstuck", route `#/speak/lesson2`: six phrases, all using recordings the app already had. The home card offers the first unfinished lesson.
