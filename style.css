@@ -2534,3 +2534,135 @@ p.word-el .syl--stressed { text-underline-offset: 0.2em; }
 #app .lesson .flashcard-art img { inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 @media (width <= 40rem) { .unit-card .unit-art:has(img) { block-size: 4.25rem; } }
 .speak-card .feedback-line:empty { display: none; }
+
+/* ---------- Apple look: system type, grouped surfaces, white and gold ----------
+ * San Francisco on Apple devices; the self-hosted Noto Sans elsewhere. */
+/* Only Apple's engine knows this value; other browsers also match the -apple-system family name. */
+@supports (font: -apple-system-body) {
+  :root { --font-sans: -apple-system, "Noto Sans", sans-serif; }
+}
+:root {
+  --bg-marble: #f2f2f7;
+  --surface-card: #ffffff;
+  --surface-soft: #e9e9ee;
+  --niche: #ffffff;
+  --ink: #1c1c1e;
+  --ink-muted: #5b5b60;
+  --on-gold: #1c1c1e;
+  --divider-soft: #d9d9de;
+  --track-bg: #e3e3e8;
+  --border-ui: #86868b;
+  --fill: rgb(118 118 128 / 0.14);
+  --thumb: #ffffff;
+  --glass: rgb(249 249 251 / 0.72);
+}
+
+:root[data-theme="dark"] {
+  --bg-marble: #000000;
+  --surface-card: #1c1c1e;
+  --surface-soft: #2c2c2e;
+  --surface-cobalt: #16283f;
+  --surface-rose: #3a1f27;
+  --surface-sage: #15301f;
+  --surface-cinnamon: #332b12;
+  --surface-caramel: #332b12;
+  --surface-plum: #2a2138;
+  --niche: #ececf0;
+  --ink: #f5f5f7;
+  --ink-muted: #aeaeb2;
+  --on-fill: #000000;
+  --on-gold: #1c1c1e;
+  --divider-soft: #38383a;
+  --track-bg: #3a3a3c;
+  --border-ui: #7c7c80;
+  --fill: rgb(118 118 128 / 0.28);
+  --thumb: #636366;
+  --glass: rgb(22 22 23 / 0.72);
+}
+
+[data-track="adult"],
+body.page-check {
+  --border-card: var(--divider-soft);
+  --border-width: 1px;
+  --border-width-strong: 1px;
+  --shadow-lip: none;
+  --shadow-lip-sm: none;
+  --shadow-lip-active: none;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+/* One typeface; only the wordmark keeps its Greek Didot */
+h1, h2, h3, .unit-title, .unit-el, .flashcard .word-el, p.word-el, .speak-el { font-family: var(--font-sans); }
+h1 { font-weight: 700; letter-spacing: -0.022em; }
+h2, h3, .unit-title { font-weight: 600; letter-spacing: -0.012em; }
+.unit-title { font-size: var(--text-heading); }
+.unit-el { font-size: var(--text-body); font-weight: 400; }
+.flashcard .word-el, p.word-el { font-weight: 600; }
+
+/* Frosted top bar; solid where blur is unsupported or unwanted */
+.site-header { background-color: var(--bg); }
+.site-header::after { display: none; }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-block-end: 0.5px solid var(--divider-soft);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background-color: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.nav-link, .icon-btn { font-weight: 400; font-size: var(--text-body); color: var(--cinnamon-deep); border-radius: var(--radius-md); }
+.nav-link:hover, .icon-btn:hover { border-color: transparent; background-color: var(--fill); color: var(--cinnamon-deep); }
+.theme-toggle { border-color: transparent; }
+a { color: var(--cinnamon-deep); }
+
+/* Buttons: filled or tinted, no outlines */
+.btn { min-block-size: 3rem; font-weight: 600; border-color: transparent; box-shadow: none; }
+.btn:active:not(:disabled) { opacity: 0.7; }
+.btn-quiet, .btn-quiet:hover { background-color: var(--fill); border-color: transparent; }
+.btn-primary, .btn-sage, .btn-cobalt, .btn-caramel { border-color: transparent; }
+.btn-toggle[aria-pressed="true"], .btn-toggle[aria-pressed="true"]:hover { border-color: transparent; }
+
+/* Segmented controls */
+.mode-bar, .seg-group { border: 0; background-color: var(--fill); }
+.mode-tab, .seg-item { font-weight: 600; }
+.mode-tab:hover { background-color: transparent; }
+.mode-tab[aria-current="page"], .mode-tab[aria-pressed="true"],
+.seg-item[aria-current="page"], .seg-item[aria-pressed="true"] {
+  background-color: var(--thumb);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.14);
+}
+
+/* Cards sit on the grouped background without outlines */
+.unit-card, .flashcard, .speak-card { border: 0; box-shadow: none; }
+.unit-card:active { opacity: 0.7; }
+.unit-card:hover { border-color: transparent; }
+.unit-card--complete { background-color: var(--surface-sage); }
+.unit-art, .flashcard-art { border: 0; border-radius: var(--radius-md); }
+.progress-bar { block-size: 0.375rem; border: 0; }
+
+.talk-card { padding: var(--space-4) var(--space-5); }
+.talk-card h2 { font-size: var(--text-heading); }
+.talk-card--later, .talk-card--later:hover { background: var(--surface-card); border: 0; }
+.lesson-pick { border: 0; background: var(--surface-card); font-weight: 600; }
+.lesson-pick.is-done { background: var(--gold); color: var(--on-gold); }
+
+/* Large titles under the back link */
+.speak .lesson-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.speak .lesson-top h1 { font-size: 2rem; text-align: start; }
+.speak .lesson-top .nav-link { padding-inline-start: 0; }
+
+/* Inset grouped list */
+.speak-list { gap: 0; overflow: hidden; border-radius: var(--radius-lg); background-color: var(--surface-card); }
+.speak-list button { border: 0; border-radius: 0; padding: var(--space-3) var(--space-4); }
+.speak-list li + li button { border-block-start: 0.5px solid var(--divider-soft); }
+.speak-list button:focus-visible { outline-offset: -3px; }
+
+/* On/off switches that share a row are tinted when on, unlike a pick-one control */
+.card-options .seg-item[aria-pressed="true"] { background-color: var(--surface-caramel); color: var(--ink); box-shadow: none; }

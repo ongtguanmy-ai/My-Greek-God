@@ -21,7 +21,7 @@
     var theme = chosen || (media.matches ? 'dark' : 'light');
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1430' : '#F7F7F4');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F2F2F7');
     if (button) {
       var label = theme === 'dark' ? 'Switch to day view' : 'Switch to night view';
       button.innerHTML = theme === 'dark' ? SUN : MOON;

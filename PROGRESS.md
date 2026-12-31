@@ -145,3 +145,6 @@ The `a1` café cards raised no flags.
 ## Lessons 4 to 9 — Done
 - Work day, lunch and coffee, quick answers, her and Greece, getting around, shopping: all from existing recordings, no ElevenLabs use. A numbered row on the home screen opens any lesson.
 - Further topics (numbers, days, family, good night, nice to meet you) need new recordings. Ask the owner first.
+
+## Apple look — Done
+- System type (San Francisco on Apple devices), grouped surfaces, large titles, segmented controls, frosted top bar where it stays on screen (wider screens). White and gold and the day/night toggle kept; night view is now black rather than navy. Greek-key frieze and arched picture frames removed. Styles are the "Apple look" block at the end of `style.css`.
