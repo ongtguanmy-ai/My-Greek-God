@@ -214,9 +214,9 @@ function talkCards() {
   const talk = (cls) => `<a class="talk-card${cls}" href="#/speak"><h2>Talk to your colleague</h2>
     <p>${n ? `${n} lines to say out loud today` : 'Today is done. Rehearse a chat any time.'}</p></a>`;
   const next = LESSONS.find((x) => !state[x.flag]);
-  const again = LESSONS.filter((x) => state[x.flag])
-    .map((x) => `<a class="nav-link" href="#/speak/${x.route}">Do lesson ${x.n} again</a>`).join(' ');
-  const links = again ? `<p class="lesson-again">${again}</p>` : '';
+  const list = LESSONS.map((x) => `<a class="lesson-pick${state[x.flag] ? ' is-done' : ''}" href="#/speak/${x.route}"
+    aria-label="Lesson ${x.n}: ${esc(x.title)}${state[x.flag] ? ', done' : ''}">${x.n}</a>`).join('');
+  const links = `<nav class="lesson-picks" aria-label="All lessons"><span>Lessons</span>${list}</nav>`;
   if (!next) return talk('') + links;
   return `<a class="talk-card" href="#/speak/${next.route}"><h2>${next.n === 1 ? 'Start here: lesson 1' : `Next: lesson ${next.n}`}</h2>
     <p>${next.blurb}, about five minutes. You hear each one before you have to say it.</p></a>${talk(' talk-card--later')}${links}`;

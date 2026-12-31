@@ -2481,7 +2481,10 @@ p.word-el .syl--stressed { text-underline-offset: 0.2em; }
 }
 .talk-card--later { background: none; color: var(--ink); border: 1px solid var(--divider-soft); }
 .talk-card--later:hover { color: var(--ink); }
-.lesson-again { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.lesson-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block-end: var(--space-3); }
+.lesson-picks > span { flex-basis: 100%; color: var(--ink-muted); font-size: var(--text-sm); }
+.lesson-pick { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--divider-soft); border-radius: 50%; color: var(--ink); text-decoration: none; font-weight: 700; }
+.lesson-pick.is-done { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .speak-choices { display: flex; flex-direction: column; gap: var(--space-2); }
 .speak-choices .btn { justify-content: center; }
 .speak-choices .btn:disabled { opacity: 1; }
